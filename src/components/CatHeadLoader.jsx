@@ -1,26 +1,26 @@
 const SIZE_MAP = {
-  sm: { w: 20,  h: 16  },
-  md: { w: 56,  h: 45  },
-  lg: { w: 112, h: 90  },
+  sm: { w: 20, h: 16 },
+  md: { w: 56, h: 45 },
+  lg: { w: 112, h: 90 },
 };
 
 const STELLAR_NODES = [
-  { cx: 12,  cy: 6,   r: 1.6, delay: '0s',    label: 'ear-left'    },
-  { cx: 68,  cy: 6,   r: 1.6, delay: '0.8s',  label: 'ear-right'   },
-  { cx: 40,  cy: 47,  r: 1.4, delay: '1.6s',  label: 'chin'        },
-  { cx: 22,  cy: 20,  r: 0.9, delay: '0.3s',  label: 'ear-base-l'  },
-  { cx: 58,  cy: 20,  r: 0.9, delay: '1.1s',  label: 'ear-base-r'  },
-  { cx: 40,  cy: 33,  r: 0.8, delay: '0.6s',  label: 'nose'        },
-  { cx: 10,  cy: 37,  r: 0.7, delay: '1.3s',  label: 'whisker-ll'  },
-  { cx: 22,  cy: 38,  r: 0.5, delay: '1.5s',  label: 'whisker-lm'  },
-  { cx: 70,  cy: 37,  r: 0.7, delay: '0.4s',  label: 'whisker-rr'  },
-  { cx: 58,  cy: 38,  r: 0.5, delay: '0.2s',  label: 'whisker-rm'  },
+  { cx: 12, cy: 6, r: 1.6, delay: '0s', label: 'ear-left' },
+  { cx: 68, cy: 6, r: 1.6, delay: '0.8s', label: 'ear-right' },
+  { cx: 40, cy: 47, r: 1.4, delay: '1.6s', label: 'chin' },
+  { cx: 22, cy: 20, r: 0.9, delay: '0.3s', label: 'ear-base-l' },
+  { cx: 58, cy: 20, r: 0.9, delay: '1.1s', label: 'ear-base-r' },
+  { cx: 40, cy: 33, r: 0.8, delay: '0.6s', label: 'nose' },
+  { cx: 10, cy: 37, r: 0.7, delay: '1.3s', label: 'whisker-ll' },
+  { cx: 22, cy: 38, r: 0.5, delay: '1.5s', label: 'whisker-lm' },
+  { cx: 70, cy: 37, r: 0.7, delay: '0.4s', label: 'whisker-rr' },
+  { cx: 58, cy: 38, r: 0.5, delay: '0.2s', label: 'whisker-rm' },
 ];
 
 export default function CatHeadLoader({ size = 'md', className = '' }) {
   const { w, h } = SIZE_MAP[size] ?? SIZE_MAP.md;
 
-  const filterId  = `mystic-cat-glow-${size}`;
+  const filterId = `mystic-cat-glow-${size}`;
   const glowStarId = `mystic-star-glow-${size}`;
 
   return (
