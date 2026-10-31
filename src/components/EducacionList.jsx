@@ -105,20 +105,21 @@ const TIPO_THEME = {
 
 const getTheme = (tipo) => TIPO_THEME[tipo] || TIPO_THEME['Curso'];
 
+const parseMaterias = (descripcion) => {
+  if (!descripcion) return [];
+  return descripcion
+    .split(/(?:\s*•\s*|\n+|\s+-\s+)/)
+    .map((s) => s.trim().replace(/^[-•]\s*/, ''))
+    .filter(Boolean);
+};
+
 // ─── COMPONENTE: NIVEL 1 · CARRERA HERO CARD (MAYOR JERARQUÍA) ───
 function CarreraHeroCard({ edu }) {
   const theme = getTheme(edu.tipo);
   const [isExpanded, setIsExpanded] = useState(false);
   const isEnCurso = edu.rango.toLowerCase().includes('actualidad') || edu.rango.toLowerCase().includes('curso');
 
-  // Separar materias o núcleos si vienen separados por guión
-  const materias = useMemo(() => {
-    if (!edu.descripcion) return [];
-    return edu.descripcion
-      .split(/\s*-\s+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-  }, [edu.descripcion]);
+  const materias = useMemo(() => parseMaterias(edu.descripcion), [edu.descripcion]);
 
   return (
     <motion.article
@@ -181,7 +182,7 @@ function CarreraHeroCard({ edu }) {
               <button
                 type="button"
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="inline-flex items-center gap-2.5 text-xs font-mono-hud tracking-[0.2em] uppercase text-violet-300 hover:text-white transition-all cursor-pointer group/btn"
+                className="inline-flex items-center gap-2 text-xs font-mono-hud tracking-[0.16em] uppercase text-violet-300 hover:text-white transition-all cursor-pointer group/btn"
                 aria-expanded={isExpanded}
               >
                 <span
@@ -192,7 +193,7 @@ function CarreraHeroCard({ edu }) {
                   ◊
                 </span>
                 <span>
-                  {isExpanded ? 'Ocultar núcleos y competencias' : 'Revelar materias clave & núcleos temáticos'}
+                  {isExpanded ? 'Ocultar materias troncales' : 'Materias y ejes troncales'}
                 </span>
                 <span className="text-violet-400/60 text-[11px] font-sans">
                   [{isExpanded ? '−' : '+'}]
@@ -253,13 +254,7 @@ function FormacionCard({ edu }) {
   const theme = getTheme(edu.tipo);
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const items = useMemo(() => {
-    if (!edu.descripcion) return [];
-    return edu.descripcion
-      .split(/\s*-\s+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-  }, [edu.descripcion]);
+  const items = useMemo(() => parseMaterias(edu.descripcion), [edu.descripcion]);
 
   return (
     <motion.article
@@ -267,9 +262,9 @@ function FormacionCard({ edu }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className={`relative flex flex-col justify-between overflow-hidden bg-[#0c0918]/80 backdrop-blur-xl border ${theme.cardBorder} ${theme.cardGlow} transition-all duration-300 p-5 md:p-6 rounded-none shadow-[0_6px_24px_rgba(0,0,0,0.4)]`}
+      className={`relative flex flex-col justify-start overflow-hidden bg-[#0c0918]/80 backdrop-blur-xl border ${theme.cardBorder} ${theme.cardGlow} transition-all duration-300 p-5 md:p-6 rounded-none shadow-[0_6px_24px_rgba(0,0,0,0.4)]`}
     >
-      <div>
+      <div className="w-full">
         <div className="flex items-start gap-4">
           <div
             className={`w-11 h-11 shrink-0 rotate-45 border ${theme.iconBorder} flex items-center justify-center bg-[#0d091a]/90 mt-1`}
@@ -308,7 +303,7 @@ function FormacionCard({ edu }) {
             <button
               type="button"
               onClick={() => setIsExpanded(!isExpanded)}
-              className="inline-flex items-center gap-2.5 text-xs font-mono-hud tracking-[0.18em] uppercase text-fuchsia-300 hover:text-white transition-all cursor-pointer group/btn"
+              className="inline-flex items-center gap-2 text-xs font-mono-hud tracking-[0.16em] uppercase text-fuchsia-300 hover:text-white transition-all cursor-pointer group/btn"
               aria-expanded={isExpanded}
             >
               <span
@@ -318,7 +313,7 @@ function FormacionCard({ edu }) {
               >
                 ◊
               </span>
-              <span>{isExpanded ? 'Ocultar materias y competencias' : 'Revelar materias clave & competencias'}</span>
+              <span>{isExpanded ? 'Ocultar competencias' : 'Competencias clave'}</span>
               <span className="text-fuchsia-400/60 text-[11px] font-sans">
                 [{isExpanded ? '−' : '+'}]
               </span>
@@ -371,13 +366,7 @@ function CursoCompactCard({ edu }) {
   const theme = getTheme(edu.tipo);
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const items = useMemo(() => {
-    if (!edu.descripcion) return [];
-    return edu.descripcion
-      .split(/\s*-\s+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-  }, [edu.descripcion]);
+  const items = useMemo(() => parseMaterias(edu.descripcion), [edu.descripcion]);
 
   const hasDescripcion = Boolean(edu.descripcion && edu.descripcion.trim());
 
@@ -387,92 +376,93 @@ function CursoCompactCard({ edu }) {
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, margin: '-20px' }}
       transition={{ duration: 0.4 }}
-      className={`relative flex flex-col justify-between p-4 bg-[#0b0916]/70 backdrop-blur-md border ${theme.cardBorder} ${theme.cardGlow} transition-all duration-200 hover:-translate-y-0.5 rounded-none`}
+      className={`relative flex flex-col justify-start p-4 bg-[#0b0916]/70 backdrop-blur-md border ${theme.cardBorder} ${theme.cardGlow} transition-all duration-200 hover:-translate-y-0.5 rounded-none`}
     >
-      <div className="flex items-start gap-3.5">
-        {/* Insignia Compacta */}
-        <div
-          className={`w-9 h-9 shrink-0 rotate-45 border ${theme.iconBorder} flex items-center justify-center bg-[#0d091a]/80 mt-0.5`}
-          aria-hidden="true"
-        >
-          <span className={`-rotate-45 text-[9px] font-mono-hud font-bold ${theme.siglasClass}`}>
-            {edu.siglas}
-          </span>
-        </div>
+      <div className="w-full">
+        <div className="flex items-start gap-3.5">
+          <div
+            className={`w-9 h-9 shrink-0 rotate-45 border ${theme.iconBorder} flex items-center justify-center bg-[#0d091a]/80 mt-0.5`}
+            aria-hidden="true"
+          >
+            <span className={`-rotate-45 text-[9px] font-mono-hud font-bold ${theme.siglasClass}`}>
+              {edu.siglas}
+            </span>
+          </div>
 
-        <div className="flex-1 min-w-0">
-          <h5 className="font-sans-body text-xs md:text-sm font-medium text-indigo-100 leading-snug">
-            {edu.titulo}
-          </h5>
-          <div className="flex items-center gap-2 text-[11px] text-indigo-200/80 mt-1 flex-wrap font-mono-hud">
-            <span className="truncate">{edu.institucion}</span>
-            {edu.rango && edu.rango !== 'S/F' && (
-              <>
-                <span className="text-indigo-500/40" aria-hidden="true">·</span>
-                <span className="shrink-0 text-indigo-300/85">[{edu.rango}]</span>
-              </>
-            )}
+          <div className="flex-1 min-w-0">
+            <h5 className="font-sans-body text-xs md:text-sm font-medium text-indigo-100 leading-snug">
+              {edu.titulo}
+            </h5>
+            <div className="flex items-center gap-2 text-[11px] text-indigo-200/80 mt-1 flex-wrap font-mono-hud">
+              <span className="truncate">{edu.institucion}</span>
+              {edu.rango && edu.rango !== 'S/F' && (
+                <>
+                  <span className="text-indigo-500/40" aria-hidden="true">·</span>
+                  <span className="shrink-0 text-indigo-300/85">[{edu.rango}]</span>
+                </>
+              )}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Botón Revelar Materias / Temas Clave */}
-      {hasDescripcion && (
-        <div className="mt-3 pt-2.5 border-t border-indigo-500/15">
-          <button
-            type="button"
-            onClick={() => setIsExpanded(!isExpanded)}
-            className="inline-flex items-center gap-2 text-[11px] font-mono-hud tracking-wider uppercase text-indigo-300 hover:text-white transition-all cursor-pointer group/btn"
-            aria-expanded={isExpanded}
-          >
-            <span
-              className={`text-amber-300 text-[10px] drop-shadow-[0_0_6px_rgba(251,191,36,0.5)] transition-transform duration-300 ${isExpanded ? 'rotate-90' : 'group-hover/btn:rotate-45'
-                }`}
-              aria-hidden="true"
+        {/* Botón Revelar Materias / Temas Clave */}
+        {hasDescripcion && (
+          <div className="mt-3 pt-2.5 border-t border-indigo-500/15">
+            <button
+              type="button"
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="inline-flex items-center gap-2 text-[11px] font-mono-hud tracking-[0.14em] uppercase text-indigo-300 hover:text-white transition-all cursor-pointer group/btn"
+              aria-expanded={isExpanded}
             >
-              ◊
-            </span>
-            <span>{isExpanded ? 'Ocultar materias clave' : 'Revelar materias clave'}</span>
-            <span className="text-indigo-400/60 text-[10px] font-sans">
-              [{isExpanded ? '−' : '+'}]
-            </span>
-          </button>
-
-          <AnimatePresence initial={false}>
-            {isExpanded && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.35, ease: 'easeOut' }}
-                className="overflow-hidden"
+              <span
+                className={`text-amber-300 text-[10px] drop-shadow-[0_0_6px_rgba(251,191,36,0.5)] transition-transform duration-300 ${isExpanded ? 'rotate-90' : 'group-hover/btn:rotate-45'
+                  }`}
+                aria-hidden="true"
               >
-                <div className="mt-2.5 pt-2 space-y-1.5 border-t border-indigo-500/10">
-                  {items.length > 1 ? (
-                    <ul className="space-y-1.5 pl-0.5">
-                      {items.map((item, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-1.5 text-xs text-indigo-100/90 leading-relaxed font-sans-body"
-                        >
-                          <span className="text-indigo-400/70 text-[9px] shrink-0 mt-1" aria-hidden="true">
-                            ◊
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-xs text-indigo-100/90 leading-relaxed font-sans-body bg-indigo-950/20 border border-indigo-500/15 p-2">
-                      {edu.descripcion}
-                    </p>
-                  )}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      )}
+                ◊
+              </span>
+              <span>{isExpanded ? 'Ocultar materias' : 'Materias clave'}</span>
+              <span className="text-indigo-400/60 text-[10px] font-sans">
+                [{isExpanded ? '−' : '+'}]
+              </span>
+            </button>
+
+            <AnimatePresence initial={false}>
+              {isExpanded && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: 'easeOut' }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-2.5 pt-2 space-y-1.5 border-t border-indigo-500/10">
+                    {items.length > 1 ? (
+                      <ul className="space-y-1.5 pl-0.5">
+                        {items.map((item, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2 text-xs text-indigo-100/90 leading-relaxed font-sans-body"
+                          >
+                            <span className="text-amber-300/70 text-[9px] shrink-0 mt-1" aria-hidden="true">
+                              ◊
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-xs text-indigo-100/90 leading-relaxed font-sans-body bg-indigo-950/20 border border-indigo-500/15 p-2">
+                        {edu.descripcion}
+                      </p>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
+      </div>
     </motion.article>
   );
 }
@@ -664,7 +654,7 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
             <div className="flex-1 h-px bg-gradient-to-r from-fuchsia-500/30 to-transparent ml-2" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
             {formacion.map((fp) => (
               <FormacionCard key={fp.id} edu={fp} />
             ))}
@@ -690,7 +680,7 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
             <div className="flex-1 h-px bg-gradient-to-r from-indigo-500/30 to-transparent ml-2" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-start">
             {cursos.map((curso) => (
               <CursoCompactCard key={curso.id} edu={curso} />
             ))}
