@@ -148,21 +148,16 @@ function CarreraHeroCard({ edu }) {
           </div>
         </div>
 
-        {/* Contenido Principal */}
         <div className="flex-1 min-w-0">
-
-          {/* Título de la Carrera */}
           <h3 className="font-serif text-xl md:text-2xl text-white font-medium leading-snug tracking-wide">
             {edu.titulo}
           </h3>
 
-          {/* Institución */}
           <p className="flex items-center gap-2 text-sm md:text-base text-violet-100/90 mt-1 font-sans-body">
             <span className="text-violet-400 text-xs shrink-0" aria-hidden="true">◊</span>
             <span className="font-medium">{edu.institucion}</span>
           </p>
 
-          {/* Header de Metadatos */}
           {edu.rango && edu.rango !== 'S/F' && (
             <div className="flex items-center gap-2.5 flex-wrap mb-2">
               <span
@@ -276,7 +271,6 @@ function FormacionCard({ edu }) {
     >
       <div>
         <div className="flex items-start gap-4">
-          {/* Insignia Fucsia */}
           <div
             className={`w-11 h-11 shrink-0 rotate-45 border ${theme.iconBorder} flex items-center justify-center bg-[#0d091a]/90 mt-1`}
             style={{ boxShadow: theme.iconGlow }}
@@ -288,7 +282,6 @@ function FormacionCard({ edu }) {
           </div>
 
           <div className="flex-1 min-w-0">
-            {/* Metadatos */}
             {edu.rango && edu.rango !== 'S/F' && (
               <div className="flex items-center gap-2 flex-wrap mb-1.5">
                 <span className="text-[11px] font-mono-hud text-fuchsia-200/70 tracking-wider">
@@ -297,12 +290,10 @@ function FormacionCard({ edu }) {
               </div>
             )}
 
-            {/* Título */}
             <h4 className="font-serif text-lg text-white font-medium leading-snug">
               {edu.titulo}
             </h4>
 
-            {/* Institución */}
             <p className="flex items-center gap-1.5 text-xs md:text-sm text-fuchsia-100/90 mt-0.5 font-medium">
               <span className="text-fuchsia-400 text-xs shrink-0" aria-hidden="true">◊</span>
               <span>{edu.institucion}</span>
@@ -313,7 +304,7 @@ function FormacionCard({ edu }) {
         {/* Descripción / Contenidos */}
         {edu.descripcion && (
           <div className="mt-4 pt-3 border-t border-fuchsia-500/15">
-            {/* Botón de Despliegue con estilo Grimorio */}
+            {/* Botón de Despliegue */}
             <button
               type="button"
               onClick={() => setIsExpanded(!isExpanded)}
@@ -321,9 +312,8 @@ function FormacionCard({ edu }) {
               aria-expanded={isExpanded}
             >
               <span
-                className={`text-amber-300 text-xs drop-shadow-[0_0_8px_rgba(251,191,36,0.5)] transition-transform duration-300 ${
-                  isExpanded ? 'rotate-90' : 'group-hover/btn:rotate-45'
-                }`}
+                className={`text-amber-300 text-xs drop-shadow-[0_0_8px_rgba(251,191,36,0.5)] transition-transform duration-300 ${isExpanded ? 'rotate-90' : 'group-hover/btn:rotate-45'
+                  }`}
                 aria-hidden="true"
               >
                 ◊
@@ -436,9 +426,8 @@ function CursoCompactCard({ edu }) {
             aria-expanded={isExpanded}
           >
             <span
-              className={`text-amber-300 text-[10px] drop-shadow-[0_0_6px_rgba(251,191,36,0.5)] transition-transform duration-300 ${
-                isExpanded ? 'rotate-90' : 'group-hover/btn:rotate-45'
-              }`}
+              className={`text-amber-300 text-[10px] drop-shadow-[0_0_6px_rgba(251,191,36,0.5)] transition-transform duration-300 ${isExpanded ? 'rotate-90' : 'group-hover/btn:rotate-45'
+                }`}
               aria-hidden="true"
             >
               ◊
@@ -538,7 +527,6 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
   if (loading) {
     return (
       <div className="w-full space-y-8 py-6">
-        {/* Skeleton Carrera */}
         <div className="w-full p-6 border border-violet-500/20 bg-violet-950/10 animate-pulse flex flex-col md:flex-row gap-6">
           <div className="w-14 h-14 rotate-45 border border-violet-400/20 bg-violet-950/30 shrink-0" />
           <div className="flex-1 space-y-3">
@@ -548,7 +536,6 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
           </div>
         </div>
 
-        {/* Skeleton Formación */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {Array.from({ length: 2 }).map((_, i) => (
             <div key={i} className="p-5 border border-fuchsia-500/15 bg-fuchsia-950/10 animate-pulse flex gap-4">
@@ -697,7 +684,7 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
                 id="heading-cursos"
                 className="font-serif text-lg md:text-xl text-white font-semibold tracking-wide uppercase"
               >
-                Cursos & Certificaciones Continuas
+                Cursos & Certificaciones
               </h3>
             </div>
             <div className="flex-1 h-px bg-gradient-to-r from-indigo-500/30 to-transparent ml-2" />

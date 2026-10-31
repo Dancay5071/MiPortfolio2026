@@ -80,7 +80,6 @@ function TabPanel({ children, maxWidth = 'max-w-4xl', className = '', glow = nul
 
 
 
-//App 
 const PUBLIC_SECTIONS = ['inicio', 'experiencia', 'educacion', 'proyectos'];
 
 const SECTIONS = [...PUBLIC_SECTIONS, 'admin'];
@@ -204,7 +203,6 @@ function App() {
 
   const [totalVisits, setTotalVisits] = useState(null);
 
-  // Auth
   useEffect(() => {
     supabase.auth.getSession()
       .then(({ data: { session } = {} }) => {
@@ -434,7 +432,6 @@ function App() {
                 <span className="text-indigo-300/60">Daniela Cabrera</span>
               </p>
 
-              {/* Stack */}
               <div className="flex items-center gap-3" aria-label="Stack tecnológico">
                 {['React', 'Supabase', 'Vite'].map((tech, i) => (
                   <span key={tech} className="flex items-center gap-3 text-[9px] text-indigo-200/40 tracking-[0.2em] uppercase">

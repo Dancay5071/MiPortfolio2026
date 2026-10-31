@@ -1,5 +1,3 @@
-//Constelación Felina 
-
 const SIZE_MAP = {
   sm: { w: 20,  h: 16  },
   md: { w: 56,  h: 45  },
@@ -7,15 +5,12 @@ const SIZE_MAP = {
 };
 
 const STELLAR_NODES = [
-  //estrellas grandes
   { cx: 12,  cy: 6,   r: 1.6, delay: '0s',    label: 'ear-left'    },
   { cx: 68,  cy: 6,   r: 1.6, delay: '0.8s',  label: 'ear-right'   },
   { cx: 40,  cy: 47,  r: 1.4, delay: '1.6s',  label: 'chin'        },
-  //estrellas medianas
   { cx: 22,  cy: 20,  r: 0.9, delay: '0.3s',  label: 'ear-base-l'  },
   { cx: 58,  cy: 20,  r: 0.9, delay: '1.1s',  label: 'ear-base-r'  },
   { cx: 40,  cy: 33,  r: 0.8, delay: '0.6s',  label: 'nose'        },
-  //estrellas pequeñas
   { cx: 10,  cy: 37,  r: 0.7, delay: '1.3s',  label: 'whisker-ll'  },
   { cx: 22,  cy: 38,  r: 0.5, delay: '1.5s',  label: 'whisker-lm'  },
   { cx: 70,  cy: 37,  r: 0.7, delay: '0.4s',  label: 'whisker-rr'  },
@@ -85,31 +80,18 @@ export default function CatHeadLoader({ size = 'md', className = '' }) {
         strokeLinejoin="round"
         className="mystic-cat-silhouette"
       >
-        {/* Cabeza */}
         <ellipse cx="40" cy="30" rx="18" ry="14" />
-
-        {/* Oreja izquierda */}
         <polyline points="22,20 12,6 28,18" />
-
-        {/* Oreja derecha */}
         <polyline points="58,20 68,6 52,18" />
-
-        {/* Nariz */}
         <polygon
           points="40,33 38.2,35.2 41.8,35.2"
           stroke="rgba(216,180,254,0.60)"
           strokeWidth="0.6"
         />
-
-        {/* Bigotes izquierda */}
         <line x1="10" y1="37" x2="26" y2="38" strokeOpacity="0.55" />
         <line x1="12" y1="41" x2="26" y2="40" strokeOpacity="0.40" />
-
-        {/* Bigotes derecha */}
         <line x1="70" y1="37" x2="54" y2="38" strokeOpacity="0.55" />
         <line x1="68" y1="41" x2="54" y2="40" strokeOpacity="0.40" />
-
-        {/* Línea de conexión sutil entre bases de orejas */}
         <path
           d="M 22,20 Q 40,15 58,20"
           strokeWidth="0.4"

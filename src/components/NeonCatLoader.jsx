@@ -27,27 +27,15 @@ export default function NeonCatLoader({ size = 'md', className = '' }) {
         </filter>
       </defs>
 
-      {/* Gato */}
       <g filter="url(#neon-cat-glow)" stroke="#a855f7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-
-        {/* Cabeza */}
         <ellipse cx="32" cy="22" rx="13" ry="11" />
-
-        {/* Orejas */}
         <polyline points="21,14 18,7 25,13" />
         <polyline points="43,14 46,7 39,13" />
-
-        {/* Nariz */}
         <polygon points="32,25 30.5,27 33.5,27" />
-
-        {/* Bigotes izquierda */}
         <line x1="19" y1="26" x2="29" y2="27" />
         <line x1="19" y1="29" x2="29" y2="28.5" />
-
-        {/* Bigotes derecha */}
         <line x1="45" y1="26" x2="35" y2="27" />
         <line x1="45" y1="29" x2="35" y2="28.5" />
-
       </g>
     </svg>
   );

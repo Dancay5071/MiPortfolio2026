@@ -17,7 +17,6 @@ const VEIL_VARIANTS = {
   },
 };
 
-// Contenedor de links
 const NAV_LIST_VARIANTS = {
   hidden: {},
   visible: {
@@ -31,7 +30,6 @@ const NAV_LIST_VARIANTS = {
   },
 };
 
-// Item individual
 const NAV_ITEM_VARIANTS = {
   hidden: {
     opacity: 0,
@@ -309,7 +307,6 @@ function MysticalMobileMenu({ isOpen, onClose, navItems, activeTab, setActiveTab
   );
 }
 
-//SocialIcon
 function SocialIcon({ href, children, title, hoverColor, hoverBorder, hoverShadow, onClick }) {
   return (
     <a
@@ -333,7 +330,6 @@ function SocialIcon({ href, children, title, hoverColor, hoverBorder, hoverShado
   );
 }
 
-//Desktop nav links
 function navBtnClass(isActive) {
   return [
     'relative pb-4 rounded-sm flex flex-col items-center justify-center',
@@ -346,12 +342,10 @@ function navBtnClass(isActive) {
   ].join(' ');
 }
 
-//Navbar principal
 export default function Navbar({ activeTab, setActiveTab, session, onContactClick }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Scroll listener
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -382,7 +376,6 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
 
   return (
     <>
-      {/*HEADER*/}
       <header
         className={[
           'w-full px-6 md:px-10 relative z-40',
@@ -401,8 +394,6 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
         <div className="w-full flex justify-between items-center max-w-6xl mx-auto">
 
           <div className="flex items-center gap-5">
-
-            {/* GitHub */}
             <SocialIcon
               href="https://github.com/Dancay5071"
               title="GitHub"
@@ -416,7 +407,6 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
               </svg>
             </SocialIcon>
 
-            {/* LinkedIn */}
             <SocialIcon
               href="https://www.linkedin.com/in/daniela-cabrera5071/"
               title="LinkedIn"
@@ -431,7 +421,6 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
               </svg>
             </SocialIcon>
 
-            {/* Email */}
             <SocialIcon
               href="#"
               onClick={(e) => {
@@ -450,7 +439,6 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
             </SocialIcon>
           </div>
 
-          {/* Desktop nav*/}
           <nav className="hidden lg:flex items-center gap-8" aria-label="Navegación principal">
             {navItems.map(item => {
               const isActive = activeTab === item.id;
@@ -466,7 +454,6 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
               );
             })}
 
-            {/* Admin desktop */}
             {session && (
               <button
                 onClick={() => setActiveTab('admin')}
@@ -478,10 +465,7 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
             )}
           </nav>
 
-          {/* Login + Sello hamburguesa*/}
           <div className="flex items-center gap-3">
-
-            {/* Login / Admin button */}
             <MagneticButton strength={0.2}>
               <button
                 onClick={() => setActiveTab('admin')}
@@ -507,7 +491,6 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
               </button>
             </MagneticButton>
 
-            {/*Sello de Apertura */}
             <SealButton
               isOpen={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(prev => !prev)}
@@ -516,7 +499,6 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
         </div>
       </header>
 
-      {/* Mobile menu */}
       <MysticalMobileMenu
         isOpen={isMobileMenuOpen}
         onClose={closeMobile}

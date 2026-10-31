@@ -3,7 +3,6 @@ import { supabase } from '../supabaseClient';
 const rawApiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').trim();
 const API_URL = rawApiUrl.replace(/\/+$/, '');
 
-// Obtener Perfil
 export const getProfile = async () => {
     const res = await fetch(`${API_URL}/profile`);
     if (!res.ok) throw new Error('Error al cargar perfil');
@@ -11,7 +10,6 @@ export const getProfile = async () => {
     return json.data;
 };
 
-// Obtener Proyectos
 export const getProjects = async () => {
     const res = await fetch(`${API_URL}/projects`);
     if (!res.ok) throw new Error('Error al cargar proyectos');
@@ -19,7 +17,6 @@ export const getProjects = async () => {
     return json.data;
 };
 
-// Obtener Experiencia
 export const getExperience = async () => {
     const res = await fetch(`${API_URL}/experience`);
     if (!res.ok) throw new Error('Error al cargar experiencia');
@@ -27,7 +24,6 @@ export const getExperience = async () => {
     return json.data;
 };
 
-// Obtener Educación
 export const getEducation = async () => {
     const res = await fetch(`${API_URL}/education`);
     if (!res.ok) throw new Error('Error al cargar educación');
@@ -35,7 +31,6 @@ export const getEducation = async () => {
     return json.data;
 };
 
-// Enviar Mensaje de Contacto
 export const sendContactMessage = async ({ name, email, message }) => {
     try {
         const res = await fetch(`${API_URL}/contact`, {

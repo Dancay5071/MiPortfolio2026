@@ -17,12 +17,9 @@ import {
 
 
 
-//HUD class constants
 const CX = {
-
   label: 'block text-[10px] font-medium tracking-[0.18em] uppercase text-indigo-200/90 mb-1.5 font-mono-hud flex items-center gap-1.5 before:content-["◊"] before:text-violet-400/70 before:text-[8px]',
 
-  //Inputs
   input: [
     'w-full px-4 py-3',
     'bg-white/4 backdrop-blur-sm',
@@ -36,7 +33,6 @@ const CX = {
     'disabled:opacity-40 disabled:cursor-not-allowed',
   ].join(' '),
 
-  //Select
   select: [
     'w-full px-4 py-3',
     'bg-white/4 backdrop-blur-sm',
@@ -48,14 +44,12 @@ const CX = {
     'transition-all duration-300 ease-out',
   ].join(' '),
 
-  //Heading de sección
   sectionHead: [
     'font-serif-display text-base font-semibold tracking-widest text-mystic-star',
     'border-b border-white/6 pb-2 mb-6',
     'flex items-center gap-2',
   ].join(' '),
 
-  //Panel de formulario
   formPanel: [
     'relative overflow-hidden rounded-xl',
     'bg-white/3 backdrop-blur-md',
@@ -64,7 +58,6 @@ const CX = {
     'shadow-[0_8px_32px_rgba(0,0,0,0.40),inset_0_1px_0_rgba(196,181,253,0.06)]',
   ].join(' '),
 
-  //Botón principal
   btnSave: [
     'font-sans-body font-medium text-[10px] tracking-[0.20em] uppercase',
     'px-6 py-2.5 rounded-none',
@@ -80,7 +73,6 @@ const CX = {
     'inline-flex items-center justify-center gap-2',
   ].join(' '),
 
-  //Botón guardado
   btnSaveGreen: [
     'font-sans-body font-medium text-[10px] tracking-[0.20em] uppercase',
     'px-6 py-2.5 rounded-none',
@@ -95,10 +87,8 @@ const CX = {
     'inline-flex items-center justify-center gap-2',
   ].join(' '),
 
-  //Botón cancelar
   btnCancel: 'px-3 py-1.5 text-[10px] font-sans-body tracking-[0.15em] uppercase text-indigo-200/75 hover:text-indigo-100 active:scale-[0.96] cursor-pointer transition-all duration-150',
 
-  //Botón agregar
   btnAdd: [
     'font-sans-body text-[10px] font-medium tracking-[0.20em] uppercase',
     'px-5 py-2 rounded-lg',
@@ -112,7 +102,6 @@ const CX = {
     'inline-flex items-center gap-1.5',
   ].join(' '),
 
-  //Input de archivo
   fileInput: [
     'flex-1 text-xs font-mono-hud text-indigo-300/55',
     'file:mr-4 file:py-1.5 file:px-3',
@@ -123,7 +112,6 @@ const CX = {
     'cursor-pointer',
   ].join(' '),
 
-  //Nav activa
   navActive: [
     'flex items-center justify-center md:justify-start gap-2.5',
     'px-4 py-2.5 text-[10px] font-sans-body font-medium tracking-[0.18em] uppercase',
@@ -132,7 +120,6 @@ const CX = {
     'whitespace-nowrap cursor-pointer transition-all duration-200',
   ].join(' '),
 
-  //Nav inactiva
   navInactive: [
     'flex items-center justify-center md:justify-start gap-2.5',
     'px-4 py-2.5 text-[10px] font-sans-body font-medium tracking-[0.18em] uppercase',

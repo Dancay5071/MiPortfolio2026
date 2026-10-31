@@ -80,7 +80,6 @@ const mapExperiencia = (data) => ({
   raw_tech: data.tecnologias || '',
 });
 
-//Descripción
 function DescripcionBlock({ text }) {
   if (!text) return null;
 
@@ -160,7 +159,6 @@ function TimelineItem({ exp, isLatest }) {
       initial="hidden"
       animate={inView ? 'visible' : 'hidden'}
     >
-      {/* círculo */}
       <div
         className={`stellar-node${isLatest ? ' stellar-node--active' : ''}`}
         style={exp.rango.includes('Actualidad') && isLatest ? {
@@ -172,26 +170,19 @@ function TimelineItem({ exp, isLatest }) {
         {isLatest && <span className="stellar-node-aura" style={exp.rango.includes('Actualidad') ? { borderColor: 'rgba(251, 191, 36, 0.4)' } : undefined} />}
       </div>
 
-      {/* Tarjeta */}
       <div className="stellar-card">
-
-        {/* Header */}
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
           <div className="flex flex-col gap-1">
-
-            {/* Cargo */}
             <h3 className="font-serif text-xl text-indigo-50 leading-tight tracking-wide">
               {exp.cargo}
             </h3>
 
-            {/* Empresa */}
             <p className="flex items-center gap-1.5 text-sm text-indigo-200/90 font-medium">
               <span className="text-indigo-400/60 text-xs" aria-hidden="true">◊</span>
               {exp.empresa}
             </p>
           </div>
 
-          {/* fecha*/}
           <span
             className={[
               'self-start sm:self-auto shrink-0 text-[11px] tracking-wider whitespace-nowrap',
@@ -205,7 +196,6 @@ function TimelineItem({ exp, isLatest }) {
           </span>
         </div>
 
-        {/* Botón Sello de Apertura (Mobile Only) */}
         <button
           onClick={() => setIsExpanded(!isExpanded)}
           className="md:hidden mt-4 text-xs tracking-widest uppercase text-indigo-300/70 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0914] rounded-sm transition-colors hover:text-indigo-200"
@@ -215,12 +205,10 @@ function TimelineItem({ exp, isLatest }) {
           {isExpanded ? 'Ocultar' : 'Revelar detalles'}
         </button>
 
-        {/* Descripción (Desktop siempre visible) */}
         <div className="hidden md:block">
           <DescripcionBlock text={exp.descripcion} />
         </div>
 
-        {/* Descripción (Mobile) */}
         <div className="block md:hidden">
           <AnimatePresence initial={false}>
             {isExpanded && (
@@ -237,7 +225,6 @@ function TimelineItem({ exp, isLatest }) {
           </AnimatePresence>
         </div>
 
-        {/* Tecnologías */}
         {exp.tecnologias.length > 0 && (
           <div className="relative z-10 flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-white/5">
             {exp.tecnologias.map((tech, idx) => (
@@ -282,7 +269,6 @@ function TimelineView({ data }) {
   );
 }
 
-//Componente principal
 export default function ExperienciaList({ isAdmin = false, onEdit, onDelete }) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);

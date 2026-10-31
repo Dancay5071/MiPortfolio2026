@@ -91,7 +91,6 @@ export default function MouseGlowLayout({ children, className = '' }) {
 
       {!isTouch && (
         <>
-          {/* Halo principal */}
           <div
             ref={glowRef}
             aria-hidden="true"
@@ -106,7 +105,6 @@ export default function MouseGlowLayout({ children, className = '' }) {
             }}
           />
 
-          {/* Corona secundaria */}
           <div
             ref={coreRef}
             aria-hidden="true"

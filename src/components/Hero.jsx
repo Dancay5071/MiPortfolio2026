@@ -14,7 +14,6 @@ const STAGE = {
   },
 };
 
-// Marco de Avatar
 function AvatarFrame({ imgUrl, name }) {
   const [loaded, setLoaded] = useState(false);
   const [prevUrl, setPrevUrl] = useState(imgUrl);
@@ -41,13 +40,11 @@ function AvatarFrame({ imgUrl, name }) {
         aria-hidden="true"
       />
 
-      {/* Anillo base - animado en desktop, estático o invisible en móvil */}
       <div
         className="hidden md:block absolute inset-[-6px] rounded-full border border-indigo-300/10 animate-[glow-spin_24s_linear_infinite] motion-reduce:animate-none pointer-events-none transition-[border-color] duration-[2000ms] ease-in-out group-hover:border-indigo-300/28"
         aria-hidden="true"
       />
 
-      {/* Anillo de hover - oculto en móvil */}
       <div
         className={[
           'hidden md:block absolute inset-[-12px] rounded-full pointer-events-none',
@@ -60,7 +57,6 @@ function AvatarFrame({ imgUrl, name }) {
         aria-hidden="true"
       />
 
-      {/* Círculo principal*/}
       <div
         className={[
           'relative rounded-full border border-indigo-300/30 overflow-hidden bg-[#0B0914]',
@@ -152,7 +148,6 @@ export default function Hero({ profile, onContactClick, onCvClick }) {
       initial="hidden"
       animate="visible"
     >
-      {/*Contenedor Principal*/}
       <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14 lg:gap-20 py-2 md:py-4 px-4 md:px-8 w-full">
 
         <motion.div variants={DYNAMIC_PHASE_AVATAR}>
@@ -180,7 +175,6 @@ export default function Hero({ profile, onContactClick, onCvClick }) {
               <span>Portfolio</span>
             </p>
 
-            {/* Nombre */}
             <h1
               className={[
                 'font-serif font-medium text-4xl sm:text-5xl leading-tight tracking-wide',
@@ -192,7 +186,6 @@ export default function Hero({ profile, onContactClick, onCvClick }) {
               {name}
             </h1>
 
-            {/* Línea divisoria */}
             <div
               className="flex items-center gap-3 w-full max-w-xs md:max-w-none"
               aria-hidden="true"
@@ -212,15 +205,12 @@ export default function Hero({ profile, onContactClick, onCvClick }) {
               </div>
             </div>
 
-            {/* Título profesional con fallback defensivo */}
             <p className="uppercase text-[13px] md:text-sm tracking-[0.22em] text-indigo-100/90 font-medium leading-relaxed">
               {title?.trim() ? title : 'Técnica en Programación & Desarrolladora de Software'}
             </p>
           </motion.div>
 
-          {/* Bloque de Contacto / Redes */}
           <motion.div variants={DYNAMIC_PHASE_SOCIAL} className="mt-5 md:mt-6 w-full flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3.5 flex-wrap">
-            {/* Botón Principal Iniciar Contacto */}
             <button
               onClick={onContactClick}
               className={[
@@ -243,7 +233,6 @@ export default function Hero({ profile, onContactClick, onCvClick }) {
               </span>
             </button>
 
-            {/* Botón ver CV */}
             <button
               type="button"
               onClick={onCvClick}

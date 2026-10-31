@@ -58,7 +58,6 @@ function ProjectPortal({ src, alt, isActive }) {
       className="relative aspect-video overflow-hidden"
       aria-hidden="true"
     >
-      {/* Placeholder*/}
       {(!hasSrc || !loaded) && (
         <div className="absolute inset-0 flex items-center justify-center bg-[#0B0914]/80 z-10 overflow-hidden">
           <div className="absolute inset-0 bg-indigo-400/5 animate-pulse" />
@@ -70,7 +69,6 @@ function ProjectPortal({ src, alt, isActive }) {
         </div>
       )}
 
-      {/* Imagen*/}
       {hasSrc && (
         <img
           src={src}
@@ -96,7 +94,6 @@ function ProjectPortal({ src, alt, isActive }) {
           <span aria-hidden="true">{CATEGORY_GLYPHS[alt] || '·'}</span>
         </span>
 
-        {/* Icono de enlace externo*/}
         <span
           className={[
             'transition-opacity duration-500',
@@ -189,7 +186,6 @@ function ProjectCard({ p, index }) {
             {p.category}
           </span>
 
-          {/* Título */}
           <h3
             className={[
               'font-serif-display',
@@ -215,12 +211,10 @@ function ProjectCard({ p, index }) {
             )}
           </h3>
 
-          {/* Descripción */}
           <p className="text-sm text-indigo-100/90 leading-relaxed line-clamp-2 font-sans-body flex-1">
             {p.description}
           </p>
 
-          {/* Tecnologías */}
           {p.tech_stack.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-1">
               {p.tech_stack.map((tech, idx) => (
@@ -234,7 +228,6 @@ function ProjectCard({ p, index }) {
             </div>
           )}
 
-          {/*Footer: links interactivos */}
           <div className="flex items-center gap-4 md:gap-6 pt-4 border-t border-white/5 mt-auto relative z-20">
             {p.github_url && (
               <a
@@ -285,9 +278,7 @@ function SkeletonGrid() {
           style={{ animationDelay: `${i * 0.08}s` }}
           aria-hidden="true"
         >
-          {/* Imagen */}
           <div className="aspect-video bg-white/3" />
-          {/* Body */}
           <div className="px-5 py-4 flex flex-col gap-3">
             <div className="h-2.5 w-16 bg-violet-500/10 rounded-full" />
             <div className="h-4 w-3/4 bg-white/5 rounded-full" />
@@ -359,7 +350,6 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
       setLoading(true);
     }
     try {
-      // Ahora consume tu Backend Node.js
       const resData = await getProjects();
 
       const mapped = (resData || []).map(mapProyecto);
@@ -408,7 +398,6 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
     );
   }
 
-  //Vista admin CRUD
   return (
     <div className="divide-y divide-indigo-500/10">
       {data.map(p => (
