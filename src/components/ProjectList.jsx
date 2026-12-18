@@ -3,7 +3,7 @@ import { useInView } from 'framer-motion';
 import TiltedScroll from './TiltedScroll';
 import CatHeadLoader from './CatHeadLoader';
 import { getProjects } from '../services/api';
-import GrimoireBook from './GrimoireBook';
+import TarotProjectCard from './TarotProjectCard';
 import GrimoireModal from './GrimoireModal';
 
 //Mapeo de datos
@@ -405,14 +405,15 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
             Sin proyectos en esta categoría
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 mt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-2">
             {filteredData.map((p, index) => (
-              <GrimoireBook
+              <TarotProjectCard
                 key={p.id}
-                category="proyectos"
-                categoryLabel={p.category}
+                index={index}
+                category={p.category}
                 title={p.title}
-                subtitle={p.description}
+                description={p.description}
+                imageUrl={getImgUrl(p)}
                 tags={p.tech_stack}
                 onClick={() => setSelectedIndex(index)}
               />
