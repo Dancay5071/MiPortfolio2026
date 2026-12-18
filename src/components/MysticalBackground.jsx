@@ -2,8 +2,8 @@
 export default function MysticalBackground() {
   return (
     <div
-      className="fixed inset-0 overflow-hidden pointer-events-none select-none"
-      style={{ zIndex: -10, background: '#07050A' }}
+      className="fixed inset-0 overflow-hidden pointer-events-none select-none transition-colors duration-300"
+      style={{ zIndex: -10, background: 'var(--bg-canvas)' }}
       aria-hidden="true"
     >
 
