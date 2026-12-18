@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import MagneticButton from './MagneticButton';
+import { useTheme } from '../hooks/useTheme';
 
 const VEIL_VARIANTS = {
   hidden: { opacity: 0 },
@@ -337,14 +338,15 @@ function navBtnClass(isActive) {
     'transition-all duration-500',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0B0914]',
     isActive
-      ? "text-white after:content-[''] after:block after:w-1 after:h-1 after:bg-amber-200 after:rounded-full after:mx-auto after:mt-1 after:shadow-[0_0_5px_rgba(251,191,36,0.8)]"
-      : 'text-indigo-200/40 hover:text-indigo-100',
+      ? "text-stone-900 dark:text-white after:content-[''] after:block after:w-1 after:h-1 after:bg-amber-600 dark:after:bg-amber-200 after:rounded-full after:mx-auto after:mt-1 after:shadow-[0_0_5px_rgba(251,191,36,0.8)]"
+      : 'text-stone-600/75 hover:text-stone-900 dark:text-indigo-200/40 dark:hover:text-indigo-100',
   ].join(' ');
 }
 
 export default function Navbar({ activeTab, setActiveTab, session, onContactClick }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { isDark, toggleTheme } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -379,13 +381,13 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
       <header
         className={[
           'w-full px-6 md:px-10 relative z-40',
-          'border-b border-indigo-300/10',
-          'transition-[padding,box-shadow,border-color,backdrop-filter] duration-500 ease-out',
+          'border-b border-[var(--nav-border)]',
+          'transition-[padding,box-shadow,border-color,backdrop-filter,background-color] duration-500 ease-out',
           'nav-glass-blur',
           scrolled ? 'py-2 scrolled' : 'py-4',
         ].join(' ')}
         style={{
-          background: scrolled ? 'rgba(11,9,20,0.70)' : 'transparent',
+          background: scrolled ? 'var(--nav-scrolled-bg)' : 'transparent',
           boxShadow: scrolled
             ? '0 2px 24px rgba(99,102,241,0.10)'
             : 'none',
@@ -466,6 +468,34 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
           </nav>
 
           <div className="flex items-center gap-3">
+            <MagneticButton strength={0.2}>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={isDark ? 'Cambiar a Manuscrito Solar (modo claro)' : 'Cambiar a Noche Cósmica (modo oscuro)'}
+                title={isDark ? 'Modo Claro · Manuscrito Solar' : 'Modo Oscuro · Noche Cósmica'}
+                className={[
+                  'w-8 h-8 rounded-full flex items-center justify-center cursor-pointer',
+                  'border transition-all duration-300',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400',
+                  isDark
+                    ? 'border-amber-200/20 text-amber-200/80 hover:text-amber-100 hover:border-amber-200/45 hover:shadow-[0_0_12px_rgba(212,180,131,0.28)]'
+                    : 'border-amber-800/25 text-amber-800 hover:text-amber-950 hover:border-amber-800/50 bg-amber-900/5',
+                ].join(' ')}
+              >
+                {isDark ? (
+                  <svg aria-hidden="true" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                  </svg>
+                ) : (
+                  <svg aria-hidden="true" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                  </svg>
+                )}
+              </button>
+            </MagneticButton>
+
             <MagneticButton strength={0.2}>
               <button
                 onClick={() => setActiveTab('admin')}

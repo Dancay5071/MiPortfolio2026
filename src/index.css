@@ -10,19 +10,61 @@
     --color-muted: rgba(196, 181, 253, 0.6);
     --color-light: #0B0914;
     --color-card: rgba(255, 255, 255, 0.025);
+
+    /* Tokens semánticos de tema (Noche Cósmica por defecto) */
+    --bg-canvas: #0B0914;
+    --bg-surface: rgba(19, 15, 34, 0.72);
+    --text-main: #E2D9FE;
+    --text-muted: rgba(196, 181, 253, 0.65);
+    --accent-metal: #D4B483;
+    --nav-scrolled-bg: rgba(11, 9, 20, 0.70);
+    --nav-border: rgba(165, 180, 252, 0.12);
+    --book-cover-exp: #131020;
+    --book-cover-edu: #101322;
+    --book-cover-proj: #1A1022;
+    --book-page: #E6D5B8;
+    --book-page-edge: #D4BE98;
+    --book-ink: #241A14;
+    --book-ink-muted: #4A382B;
+
     font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  [data-theme="light"] {
+    --color-dark: #1F1829;
+    --color-muted: rgba(55, 42, 74, 0.72);
+    --color-light: #F4EDE2;
+    --color-card: rgba(250, 245, 235, 0.82);
+
+    /* Tokens semánticos de tema (Manuscrito Solar) */
+    --bg-canvas: #F4EDE2;
+    --bg-surface: rgba(250, 245, 235, 0.88);
+    --text-main: #1F1829;
+    --text-muted: rgba(55, 42, 74, 0.72);
+    --accent-metal: #9C7A44;
+    --nav-scrolled-bg: rgba(244, 237, 226, 0.85);
+    --nav-border: rgba(156, 122, 68, 0.22);
+    --book-cover-exp: #EDE4D5;
+    --book-cover-edu: #E5E7EE;
+    --book-cover-proj: #EDE3EA;
+    --book-page: #FAF5EB;
+    --book-page-edge: #E5D9C3;
+    --book-ink: #241A14;
+    --book-ink-muted: #4A382B;
   }
 
   /* Mobile */
   html {
-    background-color: #0B0914;
+    background-color: var(--bg-canvas);
+    transition: background-color 0.35s ease;
   }
 
   body {
-    background-color: #0B0914;
-    color: #E2D9FE;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
     max-width: 100%;
     margin: 0;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 }
 
@@ -32,6 +74,12 @@
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
+}
+
+[data-theme="light"] .glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid rgba(156, 122, 68, 0.22);
+  box-shadow: 0 10px 30px rgba(36, 26, 20, 0.08);
 }
 
 .glass-panel-blur {
