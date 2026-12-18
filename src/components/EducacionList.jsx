@@ -1,8 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getEducation } from '../services/api';
-import GrimoireBook from './GrimoireBook';
-import GrimoireModal from './GrimoireModal';
+import ParchmentScroll from './ParchmentScroll';
 
 const MESES = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
 
@@ -474,7 +473,6 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [selectedIndex, setSelectedIndex] = useState(null);
 
   const fetchEducacion = async (isBackground = false) => {
     if (!isBackground) {
@@ -514,10 +512,6 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
   const cursos = useMemo(
     () => data.filter((d) => d.tipo !== 'Carrera' && d.tipo !== 'Formación Prof.'),
     [data]
-  );
-  const orderedEducacion = useMemo(
-    () => [...carreras, ...formacion, ...cursos],
-    [carreras, formacion, cursos]
   );
 
   // Skeletons de Carga Jerárquicos
@@ -614,12 +608,6 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
     );
   }
 
-  const selected = selectedIndex !== null ? orderedEducacion[selectedIndex] : null;
-  const openById = (id) => {
-    const idx = orderedEducacion.findIndex((item) => item.id === id);
-    if (idx !== -1) setSelectedIndex(idx);
-  };
-
   // ─── MODO PÚBLICO ───
   return (
     <div className="w-full space-y-12">
@@ -641,16 +629,16 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
             <div className="flex-1 h-px bg-gradient-to-r from-violet-500/30 to-transparent ml-2" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {carreras.map((carrera) => (
-              <GrimoireBook
+          <div className="grid grid-cols-1 gap-5">
+            {carreras.map((carrera, idx) => (
+              <ParchmentScroll
                 key={carrera.id}
-                category="educacion"
-                categoryLabel={carrera.tipo}
-                title={carrera.titulo}
-                subtitle={carrera.institucion}
-                period={carrera.rango}
-                onClick={() => openById(carrera.id)}
+                tipo={carrera.tipo}
+                titulo={carrera.titulo}
+                institucion={carrera.institucion}
+                rango={carrera.rango}
+                descripcion={carrera.descripcion}
+                defaultOpen={idx === 0}
               />
             ))}
           </div>
@@ -675,16 +663,15 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
             <div className="flex-1 h-px bg-gradient-to-r from-fuchsia-500/30 to-transparent ml-2" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
             {formacion.map((fp) => (
-              <GrimoireBook
+              <ParchmentScroll
                 key={fp.id}
-                category="educacion"
-                categoryLabel={fp.tipo}
-                title={fp.titulo}
-                subtitle={fp.institucion}
-                period={fp.rango}
-                onClick={() => openById(fp.id)}
+                tipo={fp.tipo}
+                titulo={fp.titulo}
+                institucion={fp.institucion}
+                rango={fp.rango}
+                descripcion={fp.descripcion}
               />
             ))}
           </div>
@@ -709,35 +696,20 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
             <div className="flex-1 h-px bg-gradient-to-r from-indigo-500/30 to-transparent ml-2" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
             {cursos.map((curso) => (
-              <GrimoireBook
+              <ParchmentScroll
                 key={curso.id}
-                category="educacion"
-                categoryLabel={curso.tipo}
-                title={curso.titulo}
-                subtitle={curso.institucion}
-                period={curso.rango}
-                onClick={() => openById(curso.id)}
+                tipo={curso.tipo}
+                titulo={curso.titulo}
+                institucion={curso.institucion}
+                rango={curso.rango}
+                descripcion={curso.descripcion}
               />
             ))}
           </div>
         </section>
       )}
-
-      <GrimoireModal
-        isOpen={selected !== null}
-        onClose={() => setSelectedIndex(null)}
-        hasPrev={selectedIndex !== null && selectedIndex > 0}
-        hasNext={selectedIndex !== null && selectedIndex < orderedEducacion.length - 1}
-        onPrev={() => setSelectedIndex((i) => (i !== null && i > 0 ? i - 1 : i))}
-        onNext={() => setSelectedIndex((i) => (i !== null && i < orderedEducacion.length - 1 ? i + 1 : i))}
-        categoryLabel={selected?.tipo || 'Educación'}
-        title={selected?.titulo}
-        subtitle={selected?.institucion}
-        period={selected?.rango}
-        description={selected?.descripcion}
-      />
     </div>
   );
 }
