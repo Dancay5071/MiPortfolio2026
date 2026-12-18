@@ -922,7 +922,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
   //LOGIN VIEW
   if (!session) {
     return (
-      <div className="w-full flex items-center justify-center p-4 relative min-h-[50vh] animate-[fadeInTab_0.4s_ease-out_forwards]">
+      <div className="admin-panel-scope w-full flex items-center justify-center p-4 relative min-h-[50vh] animate-[fadeInTab_0.4s_ease-out_forwards]">
         <div className="w-full max-w-sm">
 
           {/* Título */}
@@ -1020,7 +1020,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
     : activeSubTab;
 
   return (
-    <div className="w-full flex flex-col md:flex-row min-h-[60vh] gap-6 animate-[fadeInTab_0.4s_ease-out_forwards]">
+    <div className="admin-panel-scope w-full flex flex-col md:flex-row min-h-[60vh] gap-6 animate-[fadeInTab_0.4s_ease-out_forwards]">
 
       {/* Sidebar */}
       <aside className="w-full md:w-56 shrink-0 flex flex-col gap-1 bg-[#0B0914]/60 md:bg-transparent backdrop-blur-md p-3 md:p-0 rounded-xl border border-indigo-400/10 md:border-none">
