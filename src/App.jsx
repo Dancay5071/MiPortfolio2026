@@ -338,7 +338,7 @@ function App() {
 
                     {activeTab === 'experiencia' && (
                       <TabPanel key="experiencia" glow="experiencia">
-                        <h2 className="font-serif-display text-2xl md:text-3xl font-semibold mb-8 text-center text-glow text-white tracking-widest">
+                        <h2 className="font-serif-display text-2xl md:text-3xl font-semibold mb-8 text-center text-stone-900 dark:text-glow dark:text-white tracking-widest">
                           Experiencia Laboral
                         </h2>
                         <ExperienciaList isAdmin={false} />
@@ -347,7 +347,7 @@ function App() {
 
                     {activeTab === 'educacion' && (
                       <TabPanel key="educacion" glow="educacion">
-                        <h2 className="font-serif-display text-2xl md:text-3xl font-semibold mb-8 text-center text-glow text-white tracking-widest">
+                        <h2 className="font-serif-display text-2xl md:text-3xl font-semibold mb-8 text-center text-stone-900 dark:text-glow dark:text-white tracking-widest">
                           Educación y Títulos
                         </h2>
                         <EducacionList isAdmin={false} />
@@ -356,7 +356,7 @@ function App() {
 
                     {activeTab === 'proyectos' && (
                       <TabPanel key="proyectos" maxWidth="max-w-5xl" glow="proyectos">
-                        <h2 className="font-serif-display text-2xl md:text-3xl font-semibold mb-8 text-center text-glow text-white tracking-widest">
+                        <h2 className="font-serif-display text-2xl md:text-3xl font-semibold mb-8 text-center text-stone-900 dark:text-glow dark:text-white tracking-widest">
                           Mis Proyectos
                         </h2>
                         <ProjectList isAdmin={false} />
