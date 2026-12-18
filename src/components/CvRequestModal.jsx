@@ -85,7 +85,7 @@ export default function CvRequestModal({ isOpen, onClose }) {
               initial={{ opacity: 0, scale: 0.95, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
-              className="bg-[#0B0914]/95 border border-fuchsia-900/35 rounded-2xl p-6 md:p-8 max-w-md w-full relative shadow-[0_0_40px_rgba(192,132,252,0.12)] pointer-events-auto"
+              className="admin-panel-scope bg-[#FAF5EB] dark:bg-[#0B0914]/95 border border-[#9C7A44]/40 dark:border-fuchsia-900/35 rounded-2xl p-6 md:p-8 max-w-md w-full relative shadow-2xl dark:shadow-[0_0_40px_rgba(192,132,252,0.12)] pointer-events-auto"
             >
               {/* Botón Cerrar */}
               <button

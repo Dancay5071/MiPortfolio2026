@@ -68,7 +68,7 @@ function SealButton({ isOpen, onClick }) {
     >
       <span
         aria-hidden="true"
-        className="block h-px bg-indigo-200 rounded-full origin-right transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        className="block h-px bg-stone-800 dark:bg-indigo-200 rounded-full origin-right transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
         style={{
           width: '2rem',
           transform: isOpen
@@ -79,7 +79,7 @@ function SealButton({ isOpen, onClick }) {
       />
       <span
         aria-hidden="true"
-        className="block h-px bg-indigo-300/70 rounded-full transition-all duration-400 ease-out"
+        className="block h-px bg-stone-700/75 dark:bg-indigo-300/70 rounded-full transition-all duration-400 ease-out"
         style={{
           width: '1.5rem',
           opacity: isOpen ? 0 : 1,
@@ -88,7 +88,7 @@ function SealButton({ isOpen, onClick }) {
       />
       <span
         aria-hidden="true"
-        className="block h-px bg-indigo-200 rounded-full origin-right transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        className="block h-px bg-stone-800 dark:bg-indigo-200 rounded-full origin-right transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
         style={{
           width: '1rem',
           transform: isOpen
@@ -163,12 +163,9 @@ function MysticalMobileMenu({ isOpen, onClose, navItems, activeTab, setActiveTab
           ref={menuRef}
         >
 
-          {/*Superficie de cristal oscuro*/}
+          {/*Superficie de cristal adaptada al tema*/}
           <div
-            className="absolute inset-0 mobile-menu-glass"
-            style={{
-              background: 'rgba(11, 9, 20, 0.98)',
-            }}
+            className="absolute inset-0 mobile-menu-glass bg-[#F4EDE2]/95 dark:bg-[#0B0914]/98"
             onClick={onClose}
           />
 
@@ -199,7 +196,7 @@ function MysticalMobileMenu({ isOpen, onClose, navItems, activeTab, setActiveTab
             aria-hidden="true"
           />
           <div
-            className="relative z-10 h-full flex flex-col items-center justify-center gap-2"
+            className="admin-panel-scope relative z-10 h-full flex flex-col items-center justify-center gap-2"
             onClick={e => e.stopPropagation()}
           >
 

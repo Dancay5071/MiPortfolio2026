@@ -74,7 +74,7 @@ export default function GrimoireBook({
       onClick={onClick}
       aria-label={`Abrir libro: ${title}${subtitle ? ` - ${subtitle}` : ''}`}
       className={[
-        'group relative w-full text-left cursor-pointer',
+        'group relative w-full h-full text-left cursor-pointer',
         'rounded-r-xl rounded-l-sm overflow-visible',
         'transition-all duration-400 ease-out hover:-translate-y-1.5',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
@@ -95,7 +95,7 @@ export default function GrimoireBook({
       {/* Cuerpo del libro */}
       <div
         className={[
-          'relative z-10 flex min-h-[220px] rounded-r-xl rounded-l-sm border overflow-hidden',
+          'relative z-10 flex h-full min-h-[220px] rounded-r-xl rounded-l-sm border overflow-hidden',
           'shadow-[0_8px_24px_rgba(36,26,20,0.10)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)]',
           'transition-all duration-400',
           style.coverBg,
