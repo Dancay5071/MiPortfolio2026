@@ -515,6 +515,10 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
     () => data.filter((d) => d.tipo !== 'Carrera' && d.tipo !== 'Formación Prof.'),
     [data]
   );
+  const orderedEducacion = useMemo(
+    () => [...carreras, ...formacion, ...cursos],
+    [carreras, formacion, cursos]
+  );
 
   // Skeletons de Carga Jerárquicos
   if (loading) {
@@ -610,10 +614,6 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
     );
   }
 
-  const orderedEducacion = useMemo(
-    () => [...carreras, ...formacion, ...cursos],
-    [carreras, formacion, cursos]
-  );
   const selected = selectedIndex !== null ? orderedEducacion[selectedIndex] : null;
   const openById = (id) => {
     const idx = orderedEducacion.findIndex((item) => item.id === id);
