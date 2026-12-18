@@ -3,6 +3,8 @@ import { useInView } from 'framer-motion';
 import TiltedScroll from './TiltedScroll';
 import CatHeadLoader from './CatHeadLoader';
 import { getProjects } from '../services/api';
+import GrimoireBook from './GrimoireBook';
+import GrimoireModal from './GrimoireModal';
 
 //Mapeo de datos
 const mapProyecto = (data) => ({
@@ -344,6 +346,7 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [activeFilter, setActiveFilter] = useState('all');
+  const [selectedIndex, setSelectedIndex] = useState(null);
 
   const fetchProyectos = async (isBackground = false) => {
     if (!isBackground) {
@@ -378,22 +381,59 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
   );
 
   if (!isAdmin) {
+    const selected = selectedIndex !== null ? filteredData[selectedIndex] : null;
+    const projectLinks = selected
+      ? [
+          selected.demo_url ? { label: 'Ver Demo', href: selected.demo_url } : null,
+          selected.github_url ? { label: 'Ver Código', href: selected.github_url } : null,
+        ].filter(Boolean)
+      : [];
+
     return (
       <div className="flex-1 w-full flex flex-col">
-        <FilterBar activeFilter={activeFilter} onFilter={setActiveFilter} />
+        <FilterBar
+          activeFilter={activeFilter}
+          onFilter={(cat) => {
+            setActiveFilter(cat);
+            setSelectedIndex(null);
+          }}
+        />
 
         {filteredData.length === 0 ? (
-          <div className="text-center text-indigo-300/35 font-mono-hud text-xs tracking-[0.22em] uppercase py-10 w-full">
-            <span aria-hidden="true" className="block text-2xl mb-3 text-indigo-300/20">◊</span>
+          <div className="text-center text-stone-500 dark:text-indigo-300/35 font-mono-hud text-xs tracking-[0.22em] uppercase py-10 w-full">
+            <span aria-hidden="true" className="block text-2xl mb-3 text-stone-400 dark:text-indigo-300/20">◊</span>
             Sin proyectos en esta categoría
           </div>
         ) : (
-          <TiltedScroll>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 mt-2">
             {filteredData.map((p, index) => (
-              <ProjectCard key={p.id} p={p} index={index} />
+              <GrimoireBook
+                key={p.id}
+                category="proyectos"
+                categoryLabel={p.category}
+                title={p.title}
+                subtitle={p.description}
+                tags={p.tech_stack}
+                onClick={() => setSelectedIndex(index)}
+              />
             ))}
-          </TiltedScroll>
+          </div>
         )}
+
+        <GrimoireModal
+          isOpen={selected !== null}
+          onClose={() => setSelectedIndex(null)}
+          hasPrev={selectedIndex !== null && selectedIndex > 0}
+          hasNext={selectedIndex !== null && selectedIndex < filteredData.length - 1}
+          onPrev={() => setSelectedIndex((i) => (i !== null && i > 0 ? i - 1 : i))}
+          onNext={() => setSelectedIndex((i) => (i !== null && i < filteredData.length - 1 ? i + 1 : i))}
+          categoryLabel={selected?.category || 'Proyecto'}
+          title={selected?.title}
+          description={selected?.description}
+          tags={selected?.tech_stack || []}
+          imageUrl={selected ? getImgUrl(selected) : ''}
+          links={projectLinks}
+        />
       </div>
     );
   }

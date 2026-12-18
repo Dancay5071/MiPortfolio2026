@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getEducation } from '../services/api';
+import GrimoireBook from './GrimoireBook';
+import GrimoireModal from './GrimoireModal';
 
 const MESES = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
 
@@ -472,6 +474,7 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(null);
 
   const fetchEducacion = async (isBackground = false) => {
     if (!isBackground) {
@@ -607,6 +610,16 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
     );
   }
 
+  const orderedEducacion = useMemo(
+    () => [...carreras, ...formacion, ...cursos],
+    [carreras, formacion, cursos]
+  );
+  const selected = selectedIndex !== null ? orderedEducacion[selectedIndex] : null;
+  const openById = (id) => {
+    const idx = orderedEducacion.findIndex((item) => item.id === id);
+    if (idx !== -1) setSelectedIndex(idx);
+  };
+
   // ─── MODO PÚBLICO ───
   return (
     <div className="w-full space-y-12">
@@ -614,13 +627,13 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
       {carreras.length > 0 && (
         <section aria-labelledby="heading-carreras" className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="text-violet-400 text-base drop-shadow-[0_0_8px_rgba(139,92,246,0.6)]" aria-hidden="true">
+            <span className="text-violet-600 dark:text-violet-400 text-base dark:drop-shadow-[0_0_8px_rgba(139,92,246,0.6)]" aria-hidden="true">
               ◊
             </span>
             <div>
               <h3
                 id="heading-carreras"
-                className="font-serif text-lg md:text-xl text-white font-semibold tracking-wide uppercase"
+                className="font-serif text-lg md:text-xl text-stone-900 dark:text-white font-semibold tracking-wide uppercase"
               >
                 Carreras
               </h3>
@@ -628,9 +641,17 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
             <div className="flex-1 h-px bg-gradient-to-r from-violet-500/30 to-transparent ml-2" />
           </div>
 
-          <div className="grid grid-cols-1 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {carreras.map((carrera) => (
-              <CarreraHeroCard key={carrera.id} edu={carrera} />
+              <GrimoireBook
+                key={carrera.id}
+                category="educacion"
+                categoryLabel={carrera.tipo}
+                title={carrera.titulo}
+                subtitle={carrera.institucion}
+                period={carrera.rango}
+                onClick={() => openById(carrera.id)}
+              />
             ))}
           </div>
         </section>
@@ -640,13 +661,13 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
       {formacion.length > 0 && (
         <section aria-labelledby="heading-formacion" className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="text-fuchsia-400 text-base drop-shadow-[0_0_8px_rgba(217,70,239,0.5)]" aria-hidden="true">
+            <span className="text-fuchsia-700 dark:text-fuchsia-400 text-base dark:drop-shadow-[0_0_8px_rgba(217,70,239,0.5)]" aria-hidden="true">
               ◊
             </span>
             <div>
               <h3
                 id="heading-formacion"
-                className="font-serif text-lg md:text-xl text-white font-semibold tracking-wide uppercase"
+                className="font-serif text-lg md:text-xl text-stone-900 dark:text-white font-semibold tracking-wide uppercase"
               >
                 Formación Profesional
               </h3>
@@ -654,9 +675,17 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
             <div className="flex-1 h-px bg-gradient-to-r from-fuchsia-500/30 to-transparent ml-2" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {formacion.map((fp) => (
-              <FormacionCard key={fp.id} edu={fp} />
+              <GrimoireBook
+                key={fp.id}
+                category="educacion"
+                categoryLabel={fp.tipo}
+                title={fp.titulo}
+                subtitle={fp.institucion}
+                period={fp.rango}
+                onClick={() => openById(fp.id)}
+              />
             ))}
           </div>
         </section>
@@ -666,13 +695,13 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
       {cursos.length > 0 && (
         <section aria-labelledby="heading-cursos" className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="text-indigo-400 text-base drop-shadow-[0_0_8px_rgba(165,180,252,0.4)]" aria-hidden="true">
+            <span className="text-indigo-700 dark:text-indigo-400 text-base dark:drop-shadow-[0_0_8px_rgba(165,180,252,0.4)]" aria-hidden="true">
               ◊
             </span>
             <div>
               <h3
                 id="heading-cursos"
-                className="font-serif text-lg md:text-xl text-white font-semibold tracking-wide uppercase"
+                className="font-serif text-lg md:text-xl text-stone-900 dark:text-white font-semibold tracking-wide uppercase"
               >
                 Cursos & Certificaciones
               </h3>
@@ -680,13 +709,35 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
             <div className="flex-1 h-px bg-gradient-to-r from-indigo-500/30 to-transparent ml-2" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {cursos.map((curso) => (
-              <CursoCompactCard key={curso.id} edu={curso} />
+              <GrimoireBook
+                key={curso.id}
+                category="educacion"
+                categoryLabel={curso.tipo}
+                title={curso.titulo}
+                subtitle={curso.institucion}
+                period={curso.rango}
+                onClick={() => openById(curso.id)}
+              />
             ))}
           </div>
         </section>
       )}
+
+      <GrimoireModal
+        isOpen={selected !== null}
+        onClose={() => setSelectedIndex(null)}
+        hasPrev={selectedIndex !== null && selectedIndex > 0}
+        hasNext={selectedIndex !== null && selectedIndex < orderedEducacion.length - 1}
+        onPrev={() => setSelectedIndex((i) => (i !== null && i > 0 ? i - 1 : i))}
+        onNext={() => setSelectedIndex((i) => (i !== null && i < orderedEducacion.length - 1 ? i + 1 : i))}
+        categoryLabel={selected?.tipo || 'Educación'}
+        title={selected?.titulo}
+        subtitle={selected?.institucion}
+        period={selected?.rango}
+        description={selected?.descripcion}
+      />
     </div>
   );
 }
