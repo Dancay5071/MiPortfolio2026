@@ -168,19 +168,19 @@ export default function Hero({ profile, onContactClick, onCvClick }) {
             className="flex flex-col gap-3 md:gap-3.5 items-center md:items-start w-full"
           >
             <p
-              className="flex items-center gap-2 text-[11px] tracking-[0.25em] text-indigo-300/80 uppercase select-none"
+              className="flex items-center gap-2 text-[11px] tracking-[0.25em] text-amber-800/80 dark:text-indigo-300/80 uppercase select-none"
               aria-hidden="true"
             >
-              <span className="text-amber-200/90 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]">◊</span>
+              <span className="text-amber-700 dark:text-amber-200/90 dark:drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]">◊</span>
               <span>Portfolio</span>
             </p>
 
             <h1
               className={[
                 'font-serif font-medium text-4xl sm:text-5xl leading-tight tracking-wide',
-                'text-indigo-50',
+                'text-stone-900 dark:text-indigo-50',
                 'transition-all duration-700 ease-in-out motion-reduce:transition-none',
-                'md:group-hover:text-amber-100 md:group-hover:drop-shadow-[0_0_15px_rgba(251,191,36,0.4)]',
+                'md:group-hover:text-amber-800 dark:md:group-hover:text-amber-100 dark:md:group-hover:drop-shadow-[0_0_15px_rgba(251,191,36,0.4)]',
               ].join(' ')}
             >
               {name}
@@ -190,9 +190,9 @@ export default function Hero({ profile, onContactClick, onCvClick }) {
               className="flex items-center gap-3 w-full max-w-xs md:max-w-none"
               aria-hidden="true"
             >
-              <span className="text-amber-200/90 text-xs drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]">◊</span>
+              <span className="text-amber-700 dark:text-amber-200/90 text-xs dark:drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]">◊</span>
               <div className="flex-1 h-px relative overflow-hidden rounded-full">
-                <div className="absolute inset-0 bg-gradient-to-r from-indigo-400/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-amber-700/30 dark:from-indigo-400/20 to-transparent" />
                 <motion.div
                   className="absolute top-0 bottom-0 w-1/2"
                   style={{
@@ -205,7 +205,7 @@ export default function Hero({ profile, onContactClick, onCvClick }) {
               </div>
             </div>
 
-            <p className="uppercase text-[13px] md:text-sm tracking-[0.22em] text-indigo-100/90 font-medium leading-relaxed">
+            <p className="uppercase text-[13px] md:text-sm tracking-[0.22em] text-stone-700 dark:text-indigo-100/90 font-medium leading-relaxed">
               {title?.trim() ? title : 'Técnica en Programación & Desarrolladora de Software'}
             </p>
           </motion.div>
@@ -215,17 +215,18 @@ export default function Hero({ profile, onContactClick, onCvClick }) {
               onClick={onContactClick}
               className={[
                 'group relative flex items-center gap-3 px-6 py-3 rounded-xl',
-                'bg-gradient-to-r from-violet-900/40 via-indigo-900/30 to-violet-900/40',
-                'backdrop-blur-md border border-violet-400/35',
-                'font-sans-body text-[11px] font-medium tracking-[0.25em] uppercase text-indigo-100',
-                'shadow-[0_0_20px_rgba(139,92,246,0.15)]',
-                'hover:border-amber-300/60 hover:text-amber-100 hover:shadow-[0_0_30px_rgba(251,191,36,0.25)]',
+                'bg-gradient-to-r from-violet-700 via-indigo-700 to-violet-800',
+                'dark:from-violet-900/40 dark:via-indigo-900/30 dark:to-violet-900/40',
+                'backdrop-blur-md border border-violet-600/40 dark:border-violet-400/35',
+                'font-sans-body text-[11px] font-medium tracking-[0.25em] uppercase text-white dark:text-indigo-100',
+                'shadow-[0_6px_20px_rgba(91,33,182,0.22)] dark:shadow-[0_0_20px_rgba(139,92,246,0.15)]',
+                'hover:border-amber-300/60 hover:text-amber-100 hover:shadow-[0_8px_28px_rgba(91,33,182,0.32)] dark:hover:shadow-[0_0_30px_rgba(251,191,36,0.25)]',
                 'hover:scale-[1.03] active:scale-[0.98]',
                 'transition-all duration-400 ease-out cursor-pointer',
               ].join(' ')}
               aria-label="Abrir formulario para iniciar contacto"
             >
-              <span className="text-amber-300/80 text-[10px] group-hover:text-amber-200 group-hover:scale-125 group-hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.8)] transition-all duration-400">
+              <span className="text-amber-200 dark:text-amber-300/80 text-[10px] group-hover:text-amber-100 dark:group-hover:text-amber-200 group-hover:scale-125 group-hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.8)] transition-all duration-400">
                 ◊
               </span>
               <span className="relative font-semibold">
@@ -238,10 +239,10 @@ export default function Hero({ profile, onContactClick, onCvClick }) {
               onClick={onCvClick}
               className={[
                 'group relative flex items-center gap-2.5 px-6 py-3 rounded-xl cursor-pointer',
-                'bg-white/5 hover:bg-white/10 backdrop-blur-md',
-                'border border-white/15 hover:border-indigo-400/50',
-                'font-sans-body text-[11px] font-medium tracking-[0.22em] uppercase text-indigo-100',
-                'shadow-[0_0_20px_rgba(99,102,241,0.12)] hover:shadow-[0_0_25px_rgba(165,180,252,0.20)]',
+                'bg-stone-900/5 hover:bg-stone-900/10 dark:bg-white/5 dark:hover:bg-white/10 backdrop-blur-md',
+                'border border-amber-900/25 hover:border-amber-800/50 dark:border-white/15 dark:hover:border-indigo-400/50',
+                'font-sans-body text-[11px] font-medium tracking-[0.22em] uppercase text-stone-800 dark:text-indigo-100',
+                'shadow-sm dark:shadow-[0_0_20px_rgba(99,102,241,0.12)] dark:hover:shadow-[0_0_25px_rgba(165,180,252,0.20)]',
                 'hover:scale-[1.03] active:scale-[0.98]',
                 'transition-all duration-400 ease-out',
               ].join(' ')}
@@ -251,7 +252,7 @@ export default function Hero({ profile, onContactClick, onCvClick }) {
               <span className="relative font-semibold">
                 Ver CV
               </span>
-              <span className="text-amber-300/80 text-[11px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300">
+              <span className="text-amber-700 dark:text-amber-300/80 text-[11px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300">
                 ↗
               </span>
             </button>

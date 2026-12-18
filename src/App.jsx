@@ -410,33 +410,33 @@ function App() {
           </AnimatePresence>
 
           <footer
-            className={`mt-auto px-6 md:px-10 border-t border-indigo-400/8 glass-panel-blur ${activeTab === 'inicio' ? 'py-2.5 md:py-3.5' : 'py-5'}`}
-            style={{ background: 'rgba(11,9,20,0.85)' }}
+            className={`mt-auto px-6 md:px-10 border-t border-[var(--nav-border)] glass-panel-blur transition-colors duration-300 ${activeTab === 'inicio' ? 'py-2.5 md:py-3.5' : 'py-5'}`}
+            style={{ background: 'var(--nav-scrolled-bg)' }}
             role="contentinfo"
           >
             <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
 
-              <div className="flex items-center gap-3 text-indigo-300 text-xs tracking-widest">
+              <div className="flex items-center gap-3 text-stone-700 dark:text-indigo-300 text-xs tracking-widest">
 
                 {totalVisits !== null && (
-                  <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-indigo-500/20 bg-indigo-950/40 text-[10px] text-indigo-200/70 font-mono-hud shadow-[0_0_10px_rgba(99,102,241,0.15)]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-amber-800/20 bg-amber-900/10 text-stone-800 dark:border-indigo-500/20 dark:bg-indigo-950/40 text-[10px] dark:text-indigo-200/70 font-mono-hud dark:shadow-[0_0_10px_rgba(99,102,241,0.15)]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
                     <span>{totalVisits.toLocaleString('es-AR')} visitas</span>
                   </div>
                 )}
               </div>
 
 
-              <p className="text-[11px] tracking-wider text-indigo-200/40 text-center">
+              <p className="text-[11px] tracking-wider text-stone-600 dark:text-indigo-200/40 text-center">
                 © {new Date().getFullYear()}&nbsp;
-                <span className="text-indigo-300/60">Daniela Cabrera</span>
+                <span className="text-stone-800 dark:text-indigo-300/60">Daniela Cabrera</span>
               </p>
 
               <div className="flex items-center gap-3" aria-label="Stack tecnológico">
                 {['React', 'Supabase', 'Vite'].map((tech, i) => (
-                  <span key={tech} className="flex items-center gap-3 text-[9px] text-indigo-200/40 tracking-[0.2em] uppercase">
+                  <span key={tech} className="flex items-center gap-3 text-[9px] text-stone-600 dark:text-indigo-200/40 tracking-[0.2em] uppercase">
                     {tech}
-                    {i < 2 && <span className="text-indigo-400/30" aria-hidden="true">·</span>}
+                    {i < 2 && <span className="text-stone-400 dark:text-indigo-400/30" aria-hidden="true">·</span>}
                   </span>
                 ))}
               </div>

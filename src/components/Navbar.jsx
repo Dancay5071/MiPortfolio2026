@@ -319,7 +319,7 @@ function SocialIcon({ href, children, title, hoverColor, hoverBorder, hoverShado
       aria-label={title}
       className={[
         'relative border border-transparent p-1.5 cursor-pointer rounded-md',
-        'text-indigo-200/40',
+        'text-stone-600 hover:text-stone-900 dark:text-indigo-200/40',
         'transition-[color,border-color,box-shadow,transform] duration-300',
         'hover:scale-110 flex items-center justify-center',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0914]',
@@ -507,8 +507,8 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
                   'transition-all duration-400 ease-out',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0914]',
                   activeTab === 'admin'
-                    ? 'text-amber-200 drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]'
-                    : 'text-indigo-300/40 hover:text-indigo-200 hover:drop-shadow-[0_0_8px_rgba(165,180,252,0.4)]',
+                    ? 'text-amber-700 dark:text-amber-200 dark:drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]'
+                    : 'text-stone-600 hover:text-stone-900 dark:text-indigo-300/40 dark:hover:text-indigo-200 dark:hover:drop-shadow-[0_0_8px_rgba(165,180,252,0.4)]',
                 ].join(' ')}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" className="transition-transform duration-400 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
