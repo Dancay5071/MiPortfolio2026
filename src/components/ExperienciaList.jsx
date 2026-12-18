@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
 import { getExperience } from '../services/api';
+import GrimoireBook from './GrimoireBook';
+import GrimoireModal from './GrimoireModal';
 
 const pathVariants = {
   hidden: { scaleY: 0, opacity: 0 },
@@ -237,34 +238,48 @@ function TimelineItem({ exp, isLatest }) {
   );
 }
 
-function TimelineView({ data }) {
+function GrimoireExperienceView({ data }) {
+  const [selectedIndex, setSelectedIndex] = useState(null);
+  const selected = selectedIndex !== null ? data[selectedIndex] : null;
 
-  const pathRef = useRef(null);
-  const pathInView = useInView(pathRef, { once: true, margin: '-60px 0px 0px 0px' });
+  const parsedDescription = selected?.descripcion
+    ? selected.descripcion
+        .split(/\n|-/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
 
   return (
-    <div className="w-full max-w-2xl mx-auto px-3 sm:px-4">
-      <div className="relative pl-9 sm:pl-11" ref={pathRef}>
-
-        <motion.div
-          className="stellar-path"
-          style={{ transformOrigin: 'top' }}
-          variants={pathVariants}
-          initial="hidden"
-          animate={pathInView ? 'visible' : 'hidden'}
-          aria-hidden="true"
-        />
-
-        <div className="flex flex-col gap-7">
-          {data.map((exp, index) => (
-            <TimelineItem
-              key={exp.id}
-              exp={exp}
-              isLatest={index === 0}
-            />
-          ))}
-        </div>
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+        {data.map((exp, index) => (
+          <GrimoireBook
+            key={exp.id}
+            category="experiencia"
+            categoryLabel="Experiencia"
+            title={exp.cargo}
+            subtitle={exp.empresa}
+            period={exp.rango}
+            tags={exp.tecnologias}
+            onClick={() => setSelectedIndex(index)}
+          />
+        ))}
       </div>
+
+      <GrimoireModal
+        isOpen={selected !== null}
+        onClose={() => setSelectedIndex(null)}
+        hasPrev={selectedIndex !== null && selectedIndex > 0}
+        hasNext={selectedIndex !== null && selectedIndex < data.length - 1}
+        onPrev={() => setSelectedIndex((i) => (i !== null && i > 0 ? i - 1 : i))}
+        onNext={() => setSelectedIndex((i) => (i !== null && i < data.length - 1 ? i + 1 : i))}
+        categoryLabel="Experiencia Laboral"
+        title={selected?.cargo}
+        subtitle={selected?.empresa}
+        period={selected?.rango}
+        description={parsedDescription}
+        tags={selected?.tecnologias || []}
+      />
     </div>
   );
 }
@@ -319,7 +334,7 @@ export default function ExperienciaList({ isAdmin = false, onEdit, onDelete }) {
     </div>
   );
 
-  if (!isAdmin) return <TimelineView data={data} />;
+  if (!isAdmin) return <GrimoireExperienceView data={data} />;
 
   return (
     <div className="divide-y divide-indigo-500/10">
