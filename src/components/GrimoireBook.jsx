@@ -152,7 +152,7 @@ export default function GrimoireBook({
 
           {/* Título y Subtítulo */}
           <div className="relative my-4">
-            <h3 className="font-serif-display text-lg sm:text-xl font-semibold leading-snug text-stone-900 dark:text-[#F0E8FF] group-hover:text-amber-900 dark:group-hover:text-[#F7E7CE] transition-colors">
+            <h3 className="font-serif-display text-base sm:text-lg font-semibold leading-snug line-clamp-3 text-stone-900 dark:text-[#F0E8FF] group-hover:text-amber-900 dark:group-hover:text-[#F7E7CE] transition-colors">
               {title}
             </h3>
             {subtitle && (

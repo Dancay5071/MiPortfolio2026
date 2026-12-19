@@ -514,30 +514,27 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
     [data]
   );
 
-  // Skeletons de Carga Jerárquicos
+  // Skeletons de Carga estilo Pergamino
   if (loading) {
     return (
-      <div className="w-full space-y-8 py-6">
-        <div className="w-full p-6 border border-violet-500/20 bg-violet-950/10 animate-pulse flex flex-col md:flex-row gap-6">
-          <div className="w-14 h-14 rotate-45 border border-violet-400/20 bg-violet-950/30 shrink-0" />
-          <div className="flex-1 space-y-3">
-            <div className="h-4 w-28 bg-violet-500/20 rounded" />
-            <div className="h-6 w-3/4 bg-white/10 rounded" />
-            <div className="h-4 w-1/2 bg-white/5 rounded" />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {Array.from({ length: 2 }).map((_, i) => (
-            <div key={i} className="p-5 border border-fuchsia-500/15 bg-fuchsia-950/10 animate-pulse flex gap-4">
-              <div className="w-11 h-11 rotate-45 border border-fuchsia-400/20 bg-fuchsia-950/20 shrink-0" />
-              <div className="flex-1 space-y-2">
-                <div className="h-3 w-20 bg-fuchsia-500/20 rounded" />
-                <div className="h-4 w-40 bg-white/10 rounded" />
+      <div className="w-full space-y-6 py-4">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <div key={i} className="animate-pulse" style={{ animationDelay: `${i * 0.1}s` }} aria-hidden="true">
+            <div className="h-3 w-full rounded-full bg-[#8C6A3E]/45" />
+            <div className="mx-1.5 px-5 py-4 border-x border-[#8A6D46]/30 bg-[#E6D5B8]/65 dark:bg-[#E6D5B8]/20 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-4 flex-1">
+                <div className="w-11 h-11 rounded-full bg-[#8A6D46]/35 shrink-0" />
+                <div className="space-y-2 flex-1 max-w-md">
+                  <div className="h-2.5 w-24 bg-[#8A6D46]/30 rounded-full" />
+                  <div className="h-4 w-3/4 bg-[#8A6D46]/35 rounded" />
+                  <div className="h-3 w-1/2 bg-[#8A6D46]/25 rounded" />
+                </div>
               </div>
+              <div className="h-6 w-24 rounded-full bg-[#8A6D46]/25 shrink-0" />
             </div>
-          ))}
-        </div>
+            <div className="h-3 w-full rounded-full bg-[#8C6A3E]/45" />
+          </div>
+        ))}
       </div>
     );
   }

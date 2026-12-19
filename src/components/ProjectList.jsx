@@ -276,20 +276,23 @@ function SkeletonGrid() {
       {Array.from({ length: 6 }).map((_, i) => (
         <div
           key={i}
-          className="rounded-none overflow-hidden border border-indigo-300/6 bg-[#0B0914]/40 animate-pulse"
+          className="rounded-2xl p-2 border border-[#9C7A44]/25 dark:border-[#D4B483]/20 bg-[#FAF5EB]/70 dark:bg-[#141022]/70 animate-pulse"
           style={{ animationDelay: `${i * 0.08}s` }}
           aria-hidden="true"
         >
-          <div className="aspect-video bg-white/3" />
-          <div className="px-5 py-4 flex flex-col gap-3">
-            <div className="h-2.5 w-16 bg-violet-500/10 rounded-full" />
-            <div className="h-4 w-3/4 bg-white/5 rounded-full" />
-            <div className="h-3 w-full bg-white/4 rounded-full" />
-            <div className="h-3 w-4/5 bg-white/3 rounded-full" />
-            <div className="flex gap-2 pt-1">
-              <div className="h-4 w-10 bg-fuchsia-950/30 rounded-full" />
-              <div className="h-4 w-12 bg-fuchsia-950/30 rounded-full" />
-              <div className="h-4 w-8  bg-fuchsia-950/30 rounded-full" />
+          <div className="rounded-xl border border-[#9C7A44]/15 dark:border-[#D4B483]/15 p-3.5 flex flex-col gap-3">
+            <div className="flex justify-between">
+              <div className="h-3 w-8 bg-black/10 dark:bg-white/10 rounded-full" />
+              <div className="h-3 w-20 bg-black/10 dark:bg-white/10 rounded-full" />
+            </div>
+            <div className="aspect-[16/10] rounded-t-3xl rounded-b-md bg-black/10 dark:bg-white/5" />
+            <div className="space-y-2 px-2">
+              <div className="h-4 w-3/4 mx-auto bg-black/10 dark:bg-white/10 rounded" />
+              <div className="h-3 w-full bg-black/10 dark:bg-white/5 rounded" />
+            </div>
+            <div className="flex justify-center gap-1.5 pt-1">
+              <div className="h-4 w-12 bg-black/10 dark:bg-white/10 rounded-full" />
+              <div className="h-4 w-12 bg-black/10 dark:bg-white/10 rounded-full" />
             </div>
           </div>
         </div>

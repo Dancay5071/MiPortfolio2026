@@ -111,33 +111,31 @@ function DescripcionBlock({ text }) {
 
 function SkeletonTimeline() {
   return (
-    <div className="w-full max-w-2xl mx-auto px-4 py-8">
-      <div className="relative pl-10 flex flex-col gap-8">
-        <div className="stellar-path" aria-hidden="true" />
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="relative animate-pulse ml-3"
-            style={{ animationDelay: `${i * 0.12}s` }}
+            className="min-h-[220px] rounded-r-xl rounded-l-sm border border-[#9C7A44]/25 dark:border-[#D4B483]/20 bg-[#E3D5BC]/50 dark:bg-[#131020]/70 animate-pulse flex overflow-hidden"
+            style={{ animationDelay: `${i * 0.1}s` }}
             aria-hidden="true"
           >
-            <div className="stellar-node" />
-            <div className="stellar-card">
-              <div className="flex justify-between mb-4 gap-4">
-                <div className="flex flex-col gap-2.5">
-                  <div className="h-4 w-40 bg-indigo-300/8 rounded-full" />
-                  <div className="h-3 w-28 bg-white/5 rounded-full" />
+            <div className="w-4 sm:w-5 bg-black/10 dark:bg-white/5 shrink-0" />
+            <div className="flex-1 p-5 flex flex-col justify-between">
+              <div className="flex items-center justify-between">
+                <div className="h-3 w-24 bg-black/10 dark:bg-white/10 rounded-full" />
+                <div className="h-4 w-14 bg-black/10 dark:bg-white/10 rounded-full" />
+              </div>
+              <div className="space-y-2.5 my-4">
+                <div className="h-5 w-4/5 bg-black/10 dark:bg-white/10 rounded" />
+                <div className="h-3.5 w-1/2 bg-black/10 dark:bg-white/5 rounded" />
+              </div>
+              <div className="flex items-center justify-between pt-2 border-t border-black/10 dark:border-white/10">
+                <div className="h-3 w-24 bg-black/10 dark:bg-white/5 rounded-full" />
+                <div className="flex gap-1.5">
+                  <div className="h-4 w-12 bg-black/10 dark:bg-white/10 rounded" />
+                  <div className="h-4 w-12 bg-black/10 dark:bg-white/10 rounded" />
                 </div>
-                <div className="h-5 w-28 bg-indigo-900/30 rounded-full shrink-0" />
-              </div>
-              <div className="space-y-2">
-                <div className="h-3 w-full bg-white/4 rounded-full" />
-                <div className="h-3 w-4/5 bg-white/4 rounded-full" />
-              </div>
-              <div className="flex gap-2 mt-4">
-                <div className="h-5 w-14 bg-indigo-500/8 rounded-full" />
-                <div className="h-5 w-18 bg-indigo-500/8 rounded-full" />
-                <div className="h-5 w-12 bg-indigo-500/8 rounded-full" />
               </div>
             </div>
           </div>
