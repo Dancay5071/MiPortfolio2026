@@ -3,33 +3,79 @@ import { supabase } from '../supabaseClient';
 const rawApiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').trim();
 const API_URL = rawApiUrl.replace(/\/+$/, '');
 
-export const getProfile = async () => {
-    const res = await fetch(`${API_URL}/profile`);
-    if (!res.ok) throw new Error('Error al cargar perfil');
-    const json = await res.json();
-    return json.data;
+// ─── Caché en memoria + reintentos para lecturas públicas ───
+// Evita volver a pedir los datos en cada cambio de pestaña y tolera
+// el "arranque en frío" de Render (503 / 429 / errores de red).
+
+const CACHE_TTL_MS = 5 * 60 * 1000;
+const RETRY_DELAYS_MS = [1500, 3000, 6000, 10000]; // ~20 s en total
+const RETRYABLE_STATUS = new Set([429, 502, 503, 504]);
+
+const cache = new Map();    // key -> { data, ts }
+const inFlight = new Map(); // key -> Promise
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const fetchJsonWithRetry = async (path, errorMessage) => {
+    let lastError;
+    for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+        try {
+            const res = await fetch(`${API_URL}${path}`);
+            if (res.ok) {
+                const json = await res.json();
+                return json.data;
+            }
+            lastError = new Error(`${errorMessage} (HTTP ${res.status})`);
+            if (!RETRYABLE_STATUS.has(res.status)) throw lastError;
+        } catch (err) {
+            // Un 503/429 sin cabeceras CORS llega como TypeError (error de red): también se reintenta.
+            lastError = err;
+            const isNetworkError = err instanceof TypeError;
+            const isRetryableHttp = /HTTP (429|502|503|504)/.test(err.message || '');
+            if (!isNetworkError && !isRetryableHttp) throw err;
+        }
+        if (attempt < RETRY_DELAYS_MS.length) {
+            const jitter = Math.random() * 400;
+            await sleep(RETRY_DELAYS_MS[attempt] + jitter);
+        }
+    }
+    throw lastError;
 };
 
-export const getProjects = async () => {
-    const res = await fetch(`${API_URL}/projects`);
-    if (!res.ok) throw new Error('Error al cargar proyectos');
-    const json = await res.json();
-    return json.data;
+const cachedGet = (key, path, errorMessage, { ttl = CACHE_TTL_MS } = {}) => {
+    const hit = cache.get(key);
+    if (hit && Date.now() - hit.ts < ttl) return Promise.resolve(hit.data);
+
+    // Si ya hay una petición en curso para el mismo recurso, se reutiliza.
+    if (inFlight.has(key)) return inFlight.get(key);
+
+    const request = fetchJsonWithRetry(path, errorMessage)
+        .then((data) => {
+            if (ttl > 0) cache.set(key, { data, ts: Date.now() });
+            return data;
+        })
+        .finally(() => inFlight.delete(key));
+
+    inFlight.set(key, request);
+    return request;
 };
 
-export const getExperience = async () => {
-    const res = await fetch(`${API_URL}/experience`);
-    if (!res.ok) throw new Error('Error al cargar experiencia');
-    const json = await res.json();
-    return json.data;
+/** Devuelve los datos cacheados (si siguen vigentes) de forma síncrona. */
+export const peekCache = (key) => {
+    const hit = cache.get(key);
+    return hit && Date.now() - hit.ts < CACHE_TTL_MS ? hit.data : undefined;
 };
 
-export const getEducation = async () => {
-    const res = await fetch(`${API_URL}/education`);
-    if (!res.ok) throw new Error('Error al cargar educación');
-    const json = await res.json();
-    return json.data;
+export const invalidateCache = (key) => {
+    if (key) cache.delete(key);
+    else cache.clear();
 };
+
+// El perfil se edita también directo en Supabase desde Admin: sin caché, solo reintentos.
+export const getProfile = () => cachedGet('profile', '/profile', 'Error al cargar perfil', { ttl: 0 });
+export const getProjects = () => cachedGet('projects', '/projects', 'Error al cargar proyectos');
+export const getExperience = () => cachedGet('experience', '/experience', 'Error al cargar experiencia');
+export const getEducation = () => cachedGet('education', '/education', 'Error al cargar educación');
 
 export const sendContactMessage = async ({ name, email, message }) => {
     try {
@@ -224,20 +270,27 @@ const authFetch = async (endpoint, options = {}, token) => {
     return json.data;
 };
 
+// Toda escritura invalida la caché del recurso para que la próxima lectura traiga datos frescos.
+const mutate = (cacheKey, endpoint, options, token) =>
+    authFetch(endpoint, options, token).then((result) => {
+        invalidateCache(cacheKey);
+        return result;
+    });
+
 // Proyectos
-export const createProject = (data, token) => authFetch('/projects', { method: 'POST', body: JSON.stringify(data) }, token);
-export const updateProject = (id, data, token) => authFetch(`/projects/${id}`, { method: 'PUT', body: JSON.stringify(data) }, token);
-export const deleteProject = (id, token) => authFetch(`/projects/${id}`, { method: 'DELETE' }, token);
+export const createProject = (data, token) => mutate('projects', '/projects', { method: 'POST', body: JSON.stringify(data) }, token);
+export const updateProject = (id, data, token) => mutate('projects', `/projects/${id}`, { method: 'PUT', body: JSON.stringify(data) }, token);
+export const deleteProject = (id, token) => mutate('projects', `/projects/${id}`, { method: 'DELETE' }, token);
 
 // Experiencia
-export const createExperience = (data, token) => authFetch('/experience', { method: 'POST', body: JSON.stringify(data) }, token);
-export const updateExperience = (id, data, token) => authFetch(`/experience/${id}`, { method: 'PUT', body: JSON.stringify(data) }, token);
-export const deleteExperience = (id, token) => authFetch(`/experience/${id}`, { method: 'DELETE' }, token);
+export const createExperience = (data, token) => mutate('experience', '/experience', { method: 'POST', body: JSON.stringify(data) }, token);
+export const updateExperience = (id, data, token) => mutate('experience', `/experience/${id}`, { method: 'PUT', body: JSON.stringify(data) }, token);
+export const deleteExperience = (id, token) => mutate('experience', `/experience/${id}`, { method: 'DELETE' }, token);
 
 // Educación
-export const createEducation = (data, token) => authFetch('/education', { method: 'POST', body: JSON.stringify(data) }, token);
-export const updateEducation = (id, data, token) => authFetch(`/education/${id}`, { method: 'PUT', body: JSON.stringify(data) }, token);
-export const deleteEducation = (id, token) => authFetch(`/education/${id}`, { method: 'DELETE' }, token);
+export const createEducation = (data, token) => mutate('education', '/education', { method: 'POST', body: JSON.stringify(data) }, token);
+export const updateEducation = (id, data, token) => mutate('education', `/education/${id}`, { method: 'PUT', body: JSON.stringify(data) }, token);
+export const deleteEducation = (id, token) => mutate('education', `/education/${id}`, { method: 'DELETE' }, token);
 
 // Mensajes de contacto
 export const getMessages = async (token) => {

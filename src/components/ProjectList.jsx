@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { getProjects } from '../services/api';
+import { getProjects, peekCache } from '../services/api';
+import LoadError from './LoadError';
 import TarotProjectCard from './TarotProjectCard';
 import GrimoireModal from './GrimoireModal';
 
@@ -114,8 +115,9 @@ function FilterBar({ activeFilter, onFilter }) {
 }
 
 export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // Si ya hay datos en caché (visita previa a la pestaña), se muestran al instante.
+  const [data, setData] = useState(() => (peekCache('projects') || []).map(mapProyecto));
+  const [loading, setLoading] = useState(() => !peekCache('projects'));
   const [error, setError] = useState(null);
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedIndex, setSelectedIndex] = useState(null);
@@ -123,6 +125,7 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
   const fetchProyectos = async (isBackground = false) => {
     if (!isBackground) {
       setLoading(true);
+      setError(null);
     }
     try {
       const resData = await getProjects();
@@ -146,11 +149,7 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
 
   if (loading) return <SkeletonGrid />;
 
-  if (error) return (
-    <div className="text-center text-rose-400/60 font-mono-hud text-xs tracking-widest py-10 w-full">
-      ☽ {error}
-    </div>
-  );
+  if (error) return <LoadError message={error} onRetry={() => fetchProyectos(false)} />;
 
   if (!isAdmin) {
     const selected = selectedIndex !== null ? filteredData[selectedIndex] : null;

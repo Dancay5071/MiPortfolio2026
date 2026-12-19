@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
-import { getEducation } from '../services/api';
+import { getEducation, peekCache } from '../services/api';
+import LoadError from './LoadError';
 import ParchmentScroll from './ParchmentScroll';
 
 const MESES = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
@@ -74,31 +75,35 @@ const ADMIN_BADGE = {
 };
 const getTheme = (tipo) => ({ adminBadge: ADMIN_BADGE[tipo] || ADMIN_BADGE.Curso });
 
+// Orden cronológico: lo más reciente / en curso primero
+const sortEducacion = (resData) =>
+  (resData || []).map(mapEducacion).sort((a, b) => {
+    const fechaB = getFechaRelevante(b).getTime();
+    const fechaA = getFechaRelevante(a).getTime();
+    if (fechaB !== fechaA) return fechaB - fechaA;
+    const inicioB = parseFechaEducacion(b.fecha_inicio).getTime();
+    const inicioA = parseFechaEducacion(a.fecha_inicio).getTime();
+    return inicioB - inicioA;
+  });
+
 // ─── COMPONENTE PRINCIPAL DE EDUCACIÓN ───
 export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // Si ya hay datos en caché (visita previa a la pestaña), se muestran al instante.
+  const [data, setData] = useState(() => {
+    const cached = peekCache('education');
+    return cached ? sortEducacion(cached) : [];
+  });
+  const [loading, setLoading] = useState(() => !peekCache('education'));
   const [error, setError] = useState(null);
 
   const fetchEducacion = async (isBackground = false) => {
     if (!isBackground) {
       setLoading(true);
+      setError(null);
     }
     try {
       const resData = await getEducation();
-      const mapped = (resData || []).map(mapEducacion);
-
-      // Orden cronológico: lo más reciente / en curso primero
-      const sorted = mapped.sort((a, b) => {
-        const fechaB = getFechaRelevante(b).getTime();
-        const fechaA = getFechaRelevante(a).getTime();
-        if (fechaB !== fechaA) return fechaB - fechaA;
-        const inicioB = parseFechaEducacion(b.fecha_inicio).getTime();
-        const inicioA = parseFechaEducacion(a.fecha_inicio).getTime();
-        return inicioB - inicioA;
-      });
-
-      setData(sorted);
+      setData(sortEducacion(resData));
       setError(null);
     } catch (err) {
       console.error('Error al cargar educación desde la API:', err);
@@ -146,11 +151,7 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
   }
 
   if (error) {
-    return (
-      <div className="text-center text-indigo-400/50 text-sm py-10 tracking-widest font-mono-hud">
-        ◊ {error}
-      </div>
-    );
+    return <LoadError message={error} onRetry={() => fetchEducacion(false)} />;
   }
 
   if (data.length === 0) {

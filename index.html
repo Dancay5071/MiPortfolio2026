@@ -21,6 +21,30 @@
     content="Portfolio de Daniela Cabrera, Técnica en Programación y Desarrolladora de Software." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0B0914" />
+
+  <!-- Aplica el tema guardado ANTES del primer pintado para evitar el destello oscuro/claro -->
+  <style>
+    html { background-color: #0B0914; color-scheme: dark; }
+    html[data-theme="light"] { background-color: #F4EDE2; color-scheme: light; }
+  </style>
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        }
+      } catch (e) { /* localStorage bloqueado: se usa el tema oscuro */ }
+
+      var root = document.documentElement;
+      root.setAttribute('data-theme', theme);
+      root.classList.toggle('dark', theme === 'dark');
+
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0914' : '#F4EDE2');
+    })();
+  </script>
 </head>
 
 <body>

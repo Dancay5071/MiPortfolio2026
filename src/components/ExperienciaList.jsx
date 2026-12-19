@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { getExperience } from '../services/api';
+import { getExperience, peekCache } from '../services/api';
+import LoadError from './LoadError';
 import GrimoireBook from './GrimoireBook';
 import GrimoireModal from './GrimoireModal';
 import { splitDescription } from '../utils/text';
@@ -140,29 +141,34 @@ function GrimoireExperienceView({ data }) {
   );
 }
 
+const sortExperiencia = (resData) =>
+  (resData || []).map(mapExperiencia).sort((a, b) => {
+    const finA = parseFechaExperiencia(a.fecha_fin, true).getTime();
+    const finB = parseFechaExperiencia(b.fecha_fin, true).getTime();
+    if (finB !== finA) return finB - finA;
+
+    const inicioA = parseFechaExperiencia(a.fecha_inicio).getTime();
+    const inicioB = parseFechaExperiencia(b.fecha_inicio).getTime();
+    return inicioB - inicioA;
+  });
+
 export default function ExperienciaList({ isAdmin = false, onEdit, onDelete }) {
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // Si ya hay datos en caché (visita previa a la pestaña), se muestran al instante.
+  const [data, setData] = useState(() => {
+    const cached = peekCache('experience');
+    return cached ? sortExperiencia(cached) : [];
+  });
+  const [loading, setLoading] = useState(() => !peekCache('experience'));
   const [error, setError] = useState(null);
 
   const fetchExperiencia = async (isBackground = false) => {
     if (!isBackground) {
       setLoading(true);
+      setError(null);
     }
     try {
       const resData = await getExperience();
-      const mapped = (resData || []).map(mapExperiencia);
-      const sorted = mapped.sort((a, b) => {
-        const finA = parseFechaExperiencia(a.fecha_fin, true).getTime();
-        const finB = parseFechaExperiencia(b.fecha_fin, true).getTime();
-        if (finB !== finA) return finB - finA;
-
-        const inicioA = parseFechaExperiencia(a.fecha_inicio).getTime();
-        const inicioB = parseFechaExperiencia(b.fecha_inicio).getTime();
-        return inicioB - inicioA;
-      });
-
-      setData(sorted);
+      setData(sortExperiencia(resData));
       setError(null);
     } catch (err) {
       console.error('Error al cargar experiencia desde la API:', err);
@@ -178,11 +184,7 @@ export default function ExperienciaList({ isAdmin = false, onEdit, onDelete }) {
 
   if (loading) return <SkeletonTimeline />;
 
-  if (error) return (
-    <div className="text-center text-indigo-400/50 text-sm py-10 tracking-widest">
-      ◊ {error}
-    </div>
-  );
+  if (error) return <LoadError message={error} onRetry={() => fetchExperiencia(false)} />;
 
   if (data.length === 0) return (
     <div className="text-center text-indigo-400/30 text-sm py-10 tracking-widest">

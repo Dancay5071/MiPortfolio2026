@@ -4,6 +4,12 @@ const STORAGE_KEY = 'portfolio-theme';
 
 const getInitialTheme = () => {
   if (typeof window === 'undefined') return 'dark';
+
+  // El script del <head> en index.html ya resolvió el tema antes del primer pintado:
+  // se toma de ahí para que React arranque exactamente igual y no haya parpadeo.
+  const fromDom = document.documentElement.getAttribute('data-theme');
+  if (fromDom === 'light' || fromDom === 'dark') return fromDom;
+
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
@@ -18,18 +24,12 @@ const getInitialTheme = () => {
  * Sincroniza `data-theme`, la clase `.dark` de Tailwind y `<meta name="theme-color">`.
  */
 export function useTheme() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [theme, setThemeState] = useState(getInitialTheme);
 
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
     root.classList.toggle('dark', theme === 'dark');
-
-    try {
-      window.localStorage.setItem(STORAGE_KEY, theme);
-    } catch {
-      // Ignorar si localStorage no está disponible
-    }
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
@@ -37,9 +37,23 @@ export function useTheme() {
     }
   }, [theme]);
 
+  // Solo se guarda cuando la persona elige un tema a mano. Mientras no elija,
+  // el sitio sigue la preferencia del sistema operativo en cada visita.
+  const setTheme = useCallback((next) => {
+    setThemeState((prev) => {
+      const value = typeof next === 'function' ? next(prev) : next;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, value);
+      } catch {
+        // Ignorar si localStorage no está disponible
+      }
+      return value;
+    });
+  }, []);
+
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  }, []);
+  }, [setTheme]);
 
   return {
     theme,
