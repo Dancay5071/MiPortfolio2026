@@ -85,13 +85,13 @@ export default function CvRequestModal({ isOpen, onClose }) {
               initial={{ opacity: 0, scale: 0.95, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
-              className="admin-panel-scope bg-[#FAF5EB] dark:bg-[#0B0914]/95 border border-[#9C7A44]/40 dark:border-fuchsia-900/35 rounded-2xl p-6 md:p-8 max-w-md w-full relative shadow-2xl dark:shadow-[0_0_40px_rgba(192,132,252,0.12)] pointer-events-auto"
+              className="bg-[#FAF5EB] dark:bg-[#0B0914]/95 border border-[#9C7A44]/40 dark:border-fuchsia-900/35 rounded-2xl p-6 md:p-8 max-w-md w-full relative shadow-2xl dark:shadow-[0_0_40px_rgba(192,132,252,0.12)] pointer-events-auto"
             >
               {/* Botón Cerrar */}
               <button
                 type="button"
                 onClick={handleClose}
-                className="absolute top-4 right-4 text-indigo-300/50 hover:text-white transition-colors p-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 cursor-pointer"
+                className="absolute top-4 right-4 text-stone-500 hover:text-stone-900 dark:text-indigo-300/50 dark:hover:text-white transition-colors p-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 cursor-pointer"
                 aria-label="Cerrar ventana de acceso al currículum"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -138,13 +138,13 @@ export default function CvRequestModal({ isOpen, onClose }) {
                     />
                   </motion.svg>
 
-                  <h3 className="mt-5 font-serif-display text-base uppercase tracking-[0.22em] text-indigo-100 flex items-center gap-1.5">
+                  <h3 className="mt-5 font-serif-display text-base uppercase tracking-[0.22em] text-stone-900 dark:text-indigo-100 flex items-center gap-1.5">
                     <span>ACCESO CONCEDIDO</span>
-                    <span className="text-amber-200/90 text-xs">◊</span>
+                    <span className="text-amber-700 dark:text-amber-200/90 text-xs">◊</span>
                   </h3>
 
-                  <p className="mt-2 text-xs md:text-sm text-indigo-100/90 font-sans-body max-w-xs leading-relaxed">
-                    ¡Gracias por tu interés, <span className="text-white font-medium">{formData.name}</span>! Se ha habilitado el acceso a mi Currículum Vitae.
+                  <p className="mt-2 text-xs md:text-sm text-stone-700 dark:text-indigo-100/90 font-sans-body max-w-xs leading-relaxed">
+                    ¡Gracias por tu interés, <span className="text-stone-950 dark:text-white font-medium">{formData.name}</span>! Se ha habilitado el acceso a mi Currículum Vitae.
                   </p>
 
                   <div className="mt-6 flex flex-col gap-3 w-full">
@@ -153,16 +153,16 @@ export default function CvRequestModal({ isOpen, onClose }) {
                       href={cvUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-violet-900/60 via-indigo-900/50 to-violet-900/60 hover:from-violet-800/80 hover:to-indigo-800/70 border border-violet-400/40 hover:border-amber-300/60 text-xs font-semibold tracking-[0.2em] uppercase text-white shadow-[0_0_20px_rgba(139,92,246,0.2)] hover:shadow-[0_0_25px_rgba(251,191,36,0.25)] transition-all duration-300"
+                      className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-violet-700 via-indigo-700 to-violet-800 dark:from-violet-900/60 dark:via-indigo-900/50 dark:to-violet-900/60 hover:from-violet-800 hover:to-indigo-800 border border-violet-600/40 dark:border-violet-400/40 hover:border-amber-300/60 text-xs font-semibold tracking-[0.2em] uppercase text-white shadow-[0_6px_20px_rgba(91,33,182,0.25)] dark:shadow-[0_0_20px_rgba(139,92,246,0.2)] transition-all duration-300"
                     >
                       <span>ABRIR CV AHORA</span>
-                      <span className="text-amber-300 text-sm">↗</span>
+                      <span className="text-amber-200 dark:text-amber-300 text-sm">↗</span>
                     </a>
 
                     <button
                       type="button"
                       onClick={handleClose}
-                      className="text-[10px] tracking-[0.18em] uppercase text-indigo-300/60 hover:text-indigo-200 py-2 transition-colors cursor-pointer"
+                      className="text-[10px] tracking-[0.18em] uppercase text-stone-600 hover:text-stone-900 dark:text-indigo-300/60 dark:hover:text-indigo-200 py-2 transition-colors cursor-pointer"
                     >
                       Cerrar
                     </button>
@@ -171,20 +171,20 @@ export default function CvRequestModal({ isOpen, onClose }) {
               ) : (
                 <>
                   <div className="mb-5 space-y-1.5">
-                    <div className="flex items-center gap-2 text-[10px] font-mono tracking-[0.22em] uppercase text-indigo-300/80">
-                      <span className="text-amber-200/90 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]">◊</span>
+                    <div className="flex items-center gap-2 text-[10px] font-mono tracking-[0.22em] uppercase text-amber-800 dark:text-indigo-300/80">
+                      <span className="text-amber-700 dark:text-amber-200/90 dark:drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]">◊</span>
                       <span>DOCUMENTO PROFESIONAL</span>
                     </div>
-                    <h2 id="cv-modal-title" className="font-serif-display text-xl sm:text-2xl font-semibold text-white tracking-wide text-glow">
+                    <h2 id="cv-modal-title" className="font-serif-display text-xl sm:text-2xl font-semibold text-stone-900 dark:text-white tracking-wide dark:text-glow">
                       Acceso al Currículum
                     </h2>
-                    <p className="text-xs md:text-sm text-indigo-100/90 font-sans-body leading-relaxed pt-1">
+                    <p className="text-xs md:text-sm text-stone-700 dark:text-indigo-100/90 font-sans-body leading-relaxed pt-1">
                       Por favor, indícame tu nombre y correo para acceder al CV completo y datos de contacto directo.
                     </p>
                   </div>
 
                   {status === 'error' && (
-                    <div role="alert" className="mb-4 text-center text-rose-300 text-xs tracking-wider font-mono p-3 bg-rose-500/10 rounded-lg border border-rose-500/20">
+                    <div role="alert" className="mb-4 text-center text-rose-700 dark:text-rose-300 text-xs tracking-wider font-mono p-3 bg-rose-500/10 rounded-lg border border-rose-500/20">
                       {errorMessage || 'Ocurrió un error. Por favor intenta nuevamente.'}
                     </div>
                   )}
@@ -204,8 +204,8 @@ export default function CvRequestModal({ isOpen, onClose }) {
 
                     {/* Nombre y Apellido */}
                     <div className="flex flex-col gap-1">
-                      <label htmlFor="cv-name" className="text-[10px] font-mono tracking-[0.18em] uppercase text-indigo-300/70 flex items-center gap-1.5">
-                        <span className="text-violet-400/70 text-[8px]">◊</span>
+                      <label htmlFor="cv-name" className="text-[10px] font-mono tracking-[0.18em] uppercase text-stone-700 dark:text-indigo-300/70 flex items-center gap-1.5">
+                        <span className="text-amber-700 dark:text-violet-400/70 text-[8px]">◊</span>
                         <span>Nombre y Apellido *</span>
                       </label>
                       <input
@@ -216,14 +216,14 @@ export default function CvRequestModal({ isOpen, onClose }) {
                         onChange={handleChange}
                         placeholder="Nombre Apellido"
                         required
-                        className="bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-indigo-100 placeholder:text-indigo-300/30 outline-none transition-all duration-300 focus:border-amber-200/50 focus:shadow-[0_0_10px_rgba(251,191,36,0.1)] text-sm"
+                        className="bg-white/80 dark:bg-white/5 border border-amber-900/25 dark:border-white/10 rounded-lg px-4 py-2.5 text-ink placeholder:text-stone-500 dark:placeholder:text-indigo-300/30 outline-none transition-all duration-300 focus:border-amber-700 dark:focus:border-amber-200/50 focus:shadow-[0_0_10px_rgba(251,191,36,0.1)] text-sm"
                       />
                     </div>
 
                     {/* Correo Electrónico */}
                     <div className="flex flex-col gap-1">
-                      <label htmlFor="cv-email" className="text-[10px] font-mono tracking-[0.18em] uppercase text-indigo-300/70 flex items-center gap-1.5">
-                        <span className="text-violet-400/70 text-[8px]">◊</span>
+                      <label htmlFor="cv-email" className="text-[10px] font-mono tracking-[0.18em] uppercase text-stone-700 dark:text-indigo-300/70 flex items-center gap-1.5">
+                        <span className="text-amber-700 dark:text-violet-400/70 text-[8px]">◊</span>
                         <span>Correo Electrónico *</span>
                       </label>
                       <input
@@ -234,15 +234,15 @@ export default function CvRequestModal({ isOpen, onClose }) {
                         onChange={handleChange}
                         placeholder="correo@empresa.com"
                         required
-                        className="bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-indigo-100 placeholder:text-indigo-300/30 outline-none transition-all duration-300 focus:border-amber-200/50 focus:shadow-[0_0_10px_rgba(251,191,36,0.1)] text-sm"
+                        className="bg-white/80 dark:bg-white/5 border border-amber-900/25 dark:border-white/10 rounded-lg px-4 py-2.5 text-ink placeholder:text-stone-500 dark:placeholder:text-indigo-300/30 outline-none transition-all duration-300 focus:border-amber-700 dark:focus:border-amber-200/50 focus:shadow-[0_0_10px_rgba(251,191,36,0.1)] text-sm"
                       />
                     </div>
 
                     {/* Empresa  */}
                     <div className="flex flex-col gap-1">
-                      <label htmlFor="cv-company" className="text-[10px] font-mono tracking-[0.18em] uppercase text-indigo-300/70 flex items-center gap-1.5">
-                        <span className="text-violet-400/70 text-[8px]">◊</span>
-                        <span>Empresa u Organización <span className="text-indigo-300/40 lowercase text-[9px]">(opcional)</span></span>
+                      <label htmlFor="cv-company" className="text-[10px] font-mono tracking-[0.18em] uppercase text-stone-700 dark:text-indigo-300/70 flex items-center gap-1.5">
+                        <span className="text-amber-700 dark:text-violet-400/70 text-[8px]">◊</span>
+                        <span>Empresa u Organización <span className="text-stone-500 dark:text-indigo-300/40 lowercase text-[9px]">(opcional)</span></span>
                       </label>
                       <input
                         id="cv-company"
@@ -251,14 +251,14 @@ export default function CvRequestModal({ isOpen, onClose }) {
                         value={formData.company}
                         onChange={handleChange}
                         placeholder="Empresa / Particular"
-                        className="bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-indigo-100 placeholder:text-indigo-300/30 outline-none transition-all duration-300 focus:border-amber-200/50 focus:shadow-[0_0_10px_rgba(251,191,36,0.1)] text-sm"
+                        className="bg-white/80 dark:bg-white/5 border border-amber-900/25 dark:border-white/10 rounded-lg px-4 py-2.5 text-ink placeholder:text-stone-500 dark:placeholder:text-indigo-300/30 outline-none transition-all duration-300 focus:border-amber-700 dark:focus:border-amber-200/50 focus:shadow-[0_0_10px_rgba(251,191,36,0.1)] text-sm"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={status === 'submitting'}
-                      className="mt-3 w-full bg-gradient-to-r from-violet-900/50 via-indigo-900/40 to-violet-900/50 hover:from-violet-800/60 hover:to-indigo-800/50 border border-violet-400/35 hover:border-amber-300/60 text-xs tracking-[0.22em] text-white py-3.5 rounded-xl shadow-[0_0_20px_rgba(139,92,246,0.15)] hover:shadow-[0_0_25px_rgba(251,191,36,0.2)] transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                      className="mt-3 w-full bg-gradient-to-r from-violet-700 via-indigo-700 to-violet-800 dark:from-violet-900/50 dark:via-indigo-900/40 dark:to-violet-900/50 hover:from-violet-800 hover:to-indigo-800 border border-violet-600/40 dark:border-violet-400/35 hover:border-amber-300/60 text-xs tracking-[0.22em] text-white py-3.5 rounded-xl shadow-[0_6px_20px_rgba(91,33,182,0.22)] dark:shadow-[0_0_20px_rgba(139,92,246,0.15)] transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                     >
                       {status === 'submitting' ? (
                         <>
@@ -276,7 +276,7 @@ export default function CvRequestModal({ isOpen, onClose }) {
                       )}
                     </button>
 
-                    <p className="text-[9px] text-center text-indigo-300/40 font-mono tracking-wider pt-1">
+                    <p className="text-[9px] text-center text-stone-600 dark:text-indigo-300/40 font-mono tracking-wider pt-1">
                       Tus datos son privados y no serán compartidos con terceros.
                     </p>
                   </form>

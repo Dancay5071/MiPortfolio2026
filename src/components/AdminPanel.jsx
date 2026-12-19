@@ -18,55 +18,55 @@ import {
 
 
 const CX = {
-  label: 'block text-[10px] font-medium tracking-[0.18em] uppercase text-indigo-200/90 mb-1.5 font-mono-hud flex items-center gap-1.5 before:content-["◊"] before:text-violet-400/70 before:text-[8px]',
+  label: 'block text-[10px] font-medium tracking-[0.18em] uppercase text-stone-700 dark:text-indigo-200/90 mb-1.5 font-mono-hud flex items-center gap-1.5 before:content-["◊"] before:text-amber-700 dark:before:text-violet-400/70 before:text-[8px]',
 
   input: [
     'w-full px-4 py-3',
-    'bg-white/4 backdrop-blur-sm',
-    'border border-white/8',
+    'bg-[#FAF5EB] dark:bg-white/4 backdrop-blur-sm',
+    'border border-amber-900/25 dark:border-white/8',
     'rounded-xl',
-    'text-sm text-mystic-star font-sans-body',
-    'placeholder:text-indigo-300/65 placeholder:font-light',
+    'text-sm text-ink font-sans-body',
+    'placeholder:text-stone-500 dark:placeholder:text-indigo-300/65 placeholder:font-light',
     'outline-none',
-    'focus:ring-2 focus:ring-indigo-400/70 focus:border-indigo-300/80 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(99,102,241,0.25)]',
+    'focus:ring-2 focus:ring-violet-500/30 focus:border-violet-600/60 focus:bg-white dark:focus:ring-indigo-400/70 dark:focus:border-indigo-300/80 dark:focus:bg-white/10 dark:focus:shadow-[0_0_15px_rgba(99,102,241,0.25)]',
     'transition-all duration-400 ease-out',
     'disabled:opacity-40 disabled:cursor-not-allowed',
   ].join(' '),
 
   select: [
     'w-full px-4 py-3',
-    'bg-white/4 backdrop-blur-sm',
-    'border border-white/8',
+    'bg-[#FAF5EB] dark:bg-white/4 backdrop-blur-sm',
+    'border border-amber-900/25 dark:border-white/8',
     'rounded-xl',
-    'text-sm text-mystic-star font-sans-body',
+    'text-sm text-ink font-sans-body',
     'outline-none cursor-pointer',
-    'focus:ring-2 focus:ring-indigo-400/60 focus:border-indigo-300/70 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(99,102,241,0.20)]',
+    'focus:ring-2 focus:ring-violet-500/30 focus:border-violet-600/60 focus:bg-white dark:focus:ring-indigo-400/60 dark:focus:border-indigo-300/70 dark:focus:bg-white/10 dark:focus:shadow-[0_0_15px_rgba(99,102,241,0.20)]',
     'transition-all duration-300 ease-out',
   ].join(' '),
 
   sectionHead: [
-    'font-serif-display text-base font-semibold tracking-widest text-mystic-star',
-    'border-b border-white/6 pb-2 mb-6',
+    'font-serif-display text-base font-semibold tracking-widest text-ink',
+    'border-b border-amber-900/15 dark:border-white/6 pb-2 mb-6',
     'flex items-center gap-2',
   ].join(' '),
 
   formPanel: [
     'relative overflow-hidden rounded-xl',
-    'bg-white/3 backdrop-blur-md',
-    'border border-white/6',
+    'bg-[#FAF5EB]/85 dark:bg-white/3 backdrop-blur-md',
+    'border border-amber-900/20 dark:border-white/6',
     'p-5 mb-6 space-y-4',
-    'shadow-[0_8px_32px_rgba(0,0,0,0.40),inset_0_1px_0_rgba(196,181,253,0.06)]',
+    'shadow-[0_8px_28px_rgba(36,26,20,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.40),inset_0_1px_0_rgba(196,181,253,0.06)]',
   ].join(' '),
 
   btnSave: [
     'font-sans-body font-medium text-[10px] tracking-[0.20em] uppercase',
     'px-6 py-2.5 rounded-none',
-    'border border-violet-400/30',
-    'text-violet-100',
-    'bg-gradient-to-br from-violet-900/50 to-indigo-900/40',
-    'hover:from-violet-800/60 hover:to-indigo-800/50',
-    'hover:border-violet-300/50',
-    'hover:shadow-[0_0_24px_rgba(139,92,246,0.22),0_0_50px_rgba(139,92,246,0.08)]',
+    'border border-violet-700/40 dark:border-violet-400/30',
+    'text-white dark:text-violet-100',
+    'bg-gradient-to-br from-violet-700 to-indigo-700 dark:from-violet-900/50 dark:to-indigo-900/40',
+    'hover:from-violet-800 hover:to-indigo-800 dark:hover:from-violet-800/60 dark:hover:to-indigo-800/50',
+    'hover:border-violet-500/60 dark:hover:border-violet-300/50',
+    'hover:shadow-[0_6px_20px_rgba(91,33,182,0.28)] dark:hover:shadow-[0_0_24px_rgba(139,92,246,0.22),0_0_50px_rgba(139,92,246,0.08)]',
     'active:scale-[0.97] cursor-pointer',
     'transition-all duration-200 ease-out',
     'disabled:opacity-40 disabled:cursor-not-allowed',
@@ -76,38 +76,38 @@ const CX = {
   btnSaveGreen: [
     'font-sans-body font-medium text-[10px] tracking-[0.20em] uppercase',
     'px-6 py-2.5 rounded-none',
-    'border border-emerald-500/28',
-    'text-emerald-200/90',
-    'bg-emerald-900/30',
-    'hover:bg-emerald-800/40 hover:border-emerald-400/45',
-    'hover:shadow-[0_0_20px_rgba(52,211,153,0.18)]',
+    'border border-emerald-700/40 dark:border-emerald-500/28',
+    'text-white dark:text-emerald-200/90',
+    'bg-emerald-700 dark:bg-emerald-900/30',
+    'hover:bg-emerald-800 dark:hover:bg-emerald-800/40 dark:hover:border-emerald-400/45',
+    'dark:hover:shadow-[0_0_20px_rgba(52,211,153,0.18)]',
     'active:scale-[0.97] cursor-pointer',
     'transition-all duration-200 ease-out',
     'disabled:opacity-40 disabled:cursor-not-allowed',
     'inline-flex items-center justify-center gap-2',
   ].join(' '),
 
-  btnCancel: 'px-3 py-1.5 text-[10px] font-sans-body tracking-[0.15em] uppercase text-indigo-200/75 hover:text-indigo-100 active:scale-[0.96] cursor-pointer transition-all duration-150',
+  btnCancel: 'px-3 py-1.5 text-[10px] font-sans-body tracking-[0.15em] uppercase text-stone-600 hover:text-stone-900 dark:text-indigo-200/75 dark:hover:text-indigo-100 active:scale-[0.96] cursor-pointer transition-all duration-150',
 
   btnAdd: [
     'font-sans-body text-[10px] font-medium tracking-[0.20em] uppercase',
     'px-5 py-2 rounded-lg',
-    'border border-indigo-400/30',
-    'text-indigo-200',
-    'bg-indigo-950/40 backdrop-blur-sm cursor-pointer',
-    'hover:bg-indigo-900/40 hover:border-indigo-300/60 hover:text-white',
-    'hover:shadow-[0_0_20px_rgba(99,102,241,0.25)] hover:scale-[1.02]',
+    'border border-violet-700/35 dark:border-indigo-400/30',
+    'text-violet-900 dark:text-indigo-200',
+    'bg-violet-700/10 dark:bg-indigo-950/40 backdrop-blur-sm cursor-pointer',
+    'hover:bg-violet-700/20 hover:border-violet-700/60 dark:hover:bg-indigo-900/40 dark:hover:border-indigo-300/60 dark:hover:text-white',
+    'dark:hover:shadow-[0_0_20px_rgba(99,102,241,0.25)] hover:scale-[1.02]',
     'active:scale-[0.97]',
     'transition-all duration-150 ease-out',
     'inline-flex items-center gap-1.5',
   ].join(' '),
 
   fileInput: [
-    'flex-1 text-xs font-mono-hud text-indigo-300/55',
+    'flex-1 text-xs font-mono-hud text-stone-700 dark:text-indigo-300/55',
     'file:mr-4 file:py-1.5 file:px-3',
-    'file:border file:border-indigo-400/25 file:rounded-none',
-    'file:bg-indigo-900/20 file:text-indigo-300/75 file:text-[10px] file:font-sans-body file:tracking-wider',
-    'hover:file:bg-indigo-900/35 hover:file:text-indigo-200',
+    'file:border file:border-amber-900/30 dark:file:border-indigo-400/25 file:rounded-none',
+    'file:bg-amber-900/10 dark:file:bg-indigo-900/20 file:text-stone-800 dark:file:text-indigo-300/75 file:text-[10px] file:font-sans-body file:tracking-wider',
+    'hover:file:bg-amber-900/20 dark:hover:file:bg-indigo-900/35 dark:hover:file:text-indigo-200',
     'file:transition-all file:duration-400 file:cursor-pointer',
     'cursor-pointer',
   ].join(' '),
@@ -115,8 +115,8 @@ const CX = {
   navActive: [
     'flex items-center justify-center md:justify-start gap-2.5',
     'px-4 py-2.5 text-[10px] font-sans-body font-medium tracking-[0.18em] uppercase',
-    'rounded-xl border border-violet-400/40 bg-gradient-to-r from-violet-900/40 to-indigo-900/30 backdrop-blur-md',
-    'text-violet-100 shadow-[0_0_16px_rgba(139,92,246,0.25)]',
+    'rounded-xl border border-violet-700/40 dark:border-violet-400/40 bg-gradient-to-r from-violet-700 to-indigo-700 dark:from-violet-900/40 dark:to-indigo-900/30 backdrop-blur-md',
+    'text-white dark:text-violet-100 shadow-[0_6px_18px_rgba(91,33,182,0.25)] dark:shadow-[0_0_16px_rgba(139,92,246,0.25)]',
     'whitespace-nowrap cursor-pointer transition-all duration-200',
   ].join(' '),
 
@@ -124,7 +124,7 @@ const CX = {
     'flex items-center justify-center md:justify-start gap-2.5',
     'px-4 py-2.5 text-[10px] font-sans-body font-medium tracking-[0.18em] uppercase',
     'rounded-xl border border-transparent',
-    'text-indigo-300/60 hover:text-indigo-100 hover:bg-white/5 hover:border-indigo-400/20',
+    'text-stone-700 hover:text-stone-950 hover:bg-amber-900/10 hover:border-amber-900/20 dark:text-indigo-300/60 dark:hover:text-indigo-100 dark:hover:bg-white/5 dark:hover:border-indigo-400/20',
     'whitespace-nowrap cursor-pointer active:scale-[0.98] transition-all duration-150',
   ].join(' '),
 };
@@ -922,7 +922,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
   //LOGIN VIEW
   if (!session) {
     return (
-      <div className="admin-panel-scope w-full flex items-center justify-center p-4 relative min-h-[50vh] animate-[fadeInTab_0.4s_ease-out_forwards]">
+      <div className="w-full flex items-center justify-center p-4 relative min-h-[50vh] animate-[fadeInTab_0.4s_ease-out_forwards]">
         <div className="w-full max-w-sm">
 
           {/* Título */}
@@ -930,10 +930,10 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
             <div className="flex justify-center mb-4">
               <CatHeadLoader size="md" />
             </div>
-            <h1 className="font-serif-display text-xl font-semibold tracking-[0.12em] text-mystic-star">
+            <h1 className="font-serif-display text-xl font-semibold tracking-[0.12em] text-ink">
               Acceso Restringido
             </h1>
-            <p className="text-[10px] font-mono-hud tracking-[0.25em] uppercase text-indigo-300/40">
+            <p className="text-[10px] font-mono-hud tracking-[0.25em] uppercase text-stone-600 dark:text-indigo-300/40">
               Panel de Administración
             </p>
           </div>
@@ -1020,14 +1020,14 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
     : activeSubTab;
 
   return (
-    <div className="admin-panel-scope w-full flex flex-col md:flex-row min-h-[60vh] gap-6 animate-[fadeInTab_0.4s_ease-out_forwards]">
+    <div className="w-full flex flex-col md:flex-row min-h-[60vh] gap-6 animate-[fadeInTab_0.4s_ease-out_forwards]">
 
       {/* Sidebar */}
-      <aside className="w-full md:w-56 shrink-0 flex flex-col gap-1 bg-[#0B0914]/60 md:bg-transparent backdrop-blur-md p-3 md:p-0 rounded-xl border border-indigo-400/10 md:border-none">
+      <aside className="w-full md:w-56 shrink-0 flex flex-col gap-1 bg-[#FAF5EB]/85 dark:bg-[#0B0914]/60 md:bg-transparent md:dark:bg-transparent backdrop-blur-md p-3 md:p-0 rounded-xl border border-amber-900/20 dark:border-indigo-400/10 md:border-none">
 
         {/* Título desktop */}
-        <div className="pb-3 border-b border-indigo-400/8 hidden md:block mb-3">
-          <p className="text-[10px] text-indigo-300/40 truncate mt-1 tracking-wider" title={session.user.email}>
+        <div className="pb-3 border-b border-amber-900/15 dark:border-indigo-400/8 hidden md:block mb-3">
+          <p className="text-[10px] text-stone-600 dark:text-indigo-300/40 truncate mt-1 tracking-wider" title={session.user.email}>
             {session.user.email}
           </p>
           {/* DEMO badge */}
@@ -1105,8 +1105,8 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
                       }}
                       className={[
                         isDemoUser
-                          ? 'opacity-40 cursor-not-allowed border-white/10 text-indigo-300/40 bg-white/5'
-                          : 'cursor-pointer border-amber-300/35 text-amber-100 bg-gradient-to-r from-amber-900/30 via-violet-900/20 to-amber-900/30 hover:border-amber-300/60 hover:text-white hover:shadow-[0_0_15px_rgba(251,191,36,0.2)]',
+                          ? 'opacity-40 cursor-not-allowed border-amber-900/20 dark:border-white/10 text-stone-500 dark:text-indigo-300/40 bg-stone-900/5 dark:bg-white/5'
+                          : 'cursor-pointer border-amber-800/40 dark:border-amber-300/35 text-amber-950 dark:text-amber-100 bg-amber-900/15 dark:bg-gradient-to-r dark:from-amber-900/30 dark:via-violet-900/20 dark:to-amber-900/30 hover:border-amber-800/70 dark:hover:border-amber-300/60 dark:hover:text-white dark:hover:shadow-[0_0_15px_rgba(251,191,36,0.2)]',
                         'px-4 py-2.5 text-[10px] font-sans-body tracking-[0.18em] uppercase rounded-none',
                         'transition-all duration-300 inline-flex items-center gap-2',
                         profileCvUploading ? 'opacity-60 pointer-events-none' : ''
@@ -1136,13 +1136,13 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
                     </label>
 
                     {profileCvUrl && (
-                      <div className="flex items-center gap-3 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
-                        <span className="text-amber-300 text-xs">✓</span>
+                      <div className="flex items-center gap-3 px-3 py-1.5 rounded-lg bg-amber-900/10 dark:bg-white/5 border border-amber-900/20 dark:border-white/10">
+                        <span className="text-amber-700 dark:text-amber-300 text-xs">✓</span>
                         <a
                           href={profileCvUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[10px] uppercase font-mono tracking-wider text-amber-200/90 hover:text-white underline transition-colors"
+                          className="text-[10px] uppercase font-mono tracking-wider text-amber-900 hover:text-amber-950 dark:text-amber-200/90 dark:hover:text-white underline transition-colors"
                         >
                           Ver PDF cargado ↗
                         </a>
@@ -1150,7 +1150,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
                           <button
                             type="button"
                             onClick={handleCvRemove}
-                            className="text-[10px] uppercase font-mono tracking-wider text-rose-400/80 hover:text-rose-300 ml-2 transition-colors cursor-pointer"
+                            className="text-[10px] uppercase font-mono tracking-wider text-rose-700 hover:text-rose-900 dark:text-rose-400/80 dark:hover:text-rose-300 ml-2 transition-colors cursor-pointer"
                             title="Quitar archivo actual"
                           >
                             Quitar

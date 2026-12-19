@@ -57,13 +57,13 @@ export default function ContactModal({ isOpen, onClose }) {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="admin-panel-scope bg-[#FAF5EB] dark:bg-[#0B0914]/95 border border-[#9C7A44]/40 dark:border-fuchsia-900/30 rounded-2xl p-6 md:p-8 max-w-lg w-full relative shadow-2xl dark:shadow-[0_0_40px_rgba(192,132,252,0.1)] pointer-events-auto"
+              className="bg-[#FAF5EB] dark:bg-[#0B0914]/95 border border-[#9C7A44]/40 dark:border-fuchsia-900/30 rounded-2xl p-6 md:p-8 max-w-lg w-full relative shadow-2xl dark:shadow-[0_0_40px_rgba(192,132,252,0.1)] pointer-events-auto"
             >
               {/* Botón Cerrar */}
               <button
                 type="button"
                 onClick={onClose}
-                className="absolute top-4 right-4 text-indigo-300/50 hover:text-white transition-colors p-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 cursor-pointer"
+                className="absolute top-4 right-4 text-stone-500 hover:text-stone-900 dark:text-indigo-300/50 dark:hover:text-white transition-colors p-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 cursor-pointer"
                 aria-label="Cerrar modal de contacto"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -109,29 +109,29 @@ export default function ContactModal({ isOpen, onClose }) {
                     />
                   </motion.svg>
 
-                  <h3 className="mt-6 font-serif-display text-base uppercase tracking-[0.2em] text-indigo-100">
+                  <h3 className="mt-6 font-serif-display text-base uppercase tracking-[0.2em] text-stone-900 dark:text-indigo-100">
                     MENSAJE ENVIADO ◊
                   </h3>
-                  <p className="mt-2 text-xs md:text-sm text-indigo-100/90 font-sans-body max-w-xs leading-relaxed">
+                  <p className="mt-2 text-xs md:text-sm text-stone-700 dark:text-indigo-100/90 font-sans-body max-w-xs leading-relaxed">
                     ¡Gracias por comunicarte! Te responderé a la brevedad.
                   </p>
 
                   <button
                     onClick={onClose}
                     type="button"
-                    className="mt-6 px-6 py-2 border border-indigo-400/30 hover:border-indigo-300 text-[10px] tracking-widest text-indigo-200 hover:text-white transition-all duration-300 uppercase cursor-pointer rounded-lg"
+                    className="mt-6 px-6 py-2 border border-amber-900/30 hover:border-amber-900/60 dark:border-indigo-400/30 dark:hover:border-indigo-300 text-[10px] tracking-widest text-stone-800 hover:text-stone-950 dark:text-indigo-200 dark:hover:text-white transition-all duration-300 uppercase cursor-pointer rounded-lg"
                   >
                     Cerrar
                   </button>
                 </motion.div>
               ) : (
                 <>
-                  <h2 id="contact-modal-title" className="font-serif-display text-2xl font-semibold mb-6 text-white tracking-widest text-glow">
+                  <h2 id="contact-modal-title" className="font-serif-display text-2xl font-semibold mb-6 text-stone-900 dark:text-white tracking-widest dark:text-glow">
                     Contacto
                   </h2>
 
                   {status === 'error' && (
-                    <div role="alert" className="mb-4 text-center text-rose-400 text-xs tracking-wider font-mono p-3 bg-rose-500/10 rounded-lg border border-rose-500/20">
+                    <div role="alert" className="mb-4 text-center text-rose-700 dark:text-rose-400 text-xs tracking-wider font-mono p-3 bg-rose-500/10 rounded-lg border border-rose-500/20">
                       Hubo una interferencia al enviar el mensaje. Por favor intenta nuevamente.
                     </div>
                   )}
@@ -139,7 +139,7 @@ export default function ContactModal({ isOpen, onClose }) {
                   {/* Formulario con Labels Accesibles */}
                   <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="contact-name" className="text-[10px] font-mono tracking-[0.18em] uppercase text-indigo-300/70">
+                      <label htmlFor="contact-name" className="text-[10px] font-mono tracking-[0.18em] uppercase text-stone-700 dark:text-indigo-300/70">
                         Tu Nombre
                       </label>
                       <input
@@ -150,12 +150,12 @@ export default function ContactModal({ isOpen, onClose }) {
                         onChange={handleChange}
                         placeholder="Nombre y apellido"
                         required
-                        className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-indigo-100 placeholder:text-indigo-300/30 outline-none transition-all duration-300 focus:border-amber-200/50 focus:shadow-[0_0_10px_rgba(251,191,36,0.1)] text-sm"
+                        className="bg-white/80 dark:bg-white/5 border border-amber-900/25 dark:border-white/10 rounded-lg px-4 py-3 text-ink placeholder:text-stone-500 dark:placeholder:text-indigo-300/30 outline-none transition-all duration-300 focus:border-amber-700 dark:focus:border-amber-200/50 focus:shadow-[0_0_10px_rgba(251,191,36,0.1)] text-sm"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="contact-email" className="text-[10px] font-mono tracking-[0.18em] uppercase text-indigo-300/70">
+                      <label htmlFor="contact-email" className="text-[10px] font-mono tracking-[0.18em] uppercase text-stone-700 dark:text-indigo-300/70">
                         Tu Correo Electrónico
                       </label>
                       <input
@@ -166,12 +166,12 @@ export default function ContactModal({ isOpen, onClose }) {
                         onChange={handleChange}
                         placeholder="tu-email@ejemplo.com"
                         required
-                        className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-indigo-100 placeholder:text-indigo-300/30 outline-none transition-all duration-300 focus:border-amber-200/50 focus:shadow-[0_0_10px_rgba(251,191,36,0.1)] text-sm"
+                        className="bg-white/80 dark:bg-white/5 border border-amber-900/25 dark:border-white/10 rounded-lg px-4 py-3 text-ink placeholder:text-stone-500 dark:placeholder:text-indigo-300/30 outline-none transition-all duration-300 focus:border-amber-700 dark:focus:border-amber-200/50 focus:shadow-[0_0_10px_rgba(251,191,36,0.1)] text-sm"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="contact-message" className="text-[10px] font-mono tracking-[0.18em] uppercase text-indigo-300/70">
+                      <label htmlFor="contact-message" className="text-[10px] font-mono tracking-[0.18em] uppercase text-stone-700 dark:text-indigo-300/70">
                         Mensaje
                       </label>
                       <textarea
@@ -182,14 +182,14 @@ export default function ContactModal({ isOpen, onClose }) {
                         placeholder="Escribe aquí tu mensaje..."
                         required
                         rows="4"
-                        className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-indigo-100 placeholder:text-indigo-300/30 outline-none transition-all duration-300 focus:border-amber-200/50 focus:shadow-[0_0_10px_rgba(251,191,36,0.1)] resize-none text-sm"
+                        className="bg-white/80 dark:bg-white/5 border border-amber-900/25 dark:border-white/10 rounded-lg px-4 py-3 text-ink placeholder:text-stone-500 dark:placeholder:text-indigo-300/30 outline-none transition-all duration-300 focus:border-amber-700 dark:focus:border-amber-200/50 focus:shadow-[0_0_10px_rgba(251,191,36,0.1)] resize-none text-sm"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={status === 'submitting'}
-                      className="mt-4 w-full bg-white/10 hover:bg-white/15 border border-white/20 hover:border-amber-200/50 text-xs tracking-[0.2em] text-white py-3.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                      className="mt-4 w-full bg-violet-700 hover:bg-violet-800 dark:bg-white/10 dark:hover:bg-white/15 border border-violet-700/40 dark:border-white/20 hover:border-amber-300/60 text-xs tracking-[0.2em] text-white py-3.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                     >
                       {status === 'submitting' ? (
                         <>

@@ -211,21 +211,21 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
   }
 
   return (
-    <div className="divide-y divide-indigo-500/10">
+    <div className="divide-y divide-amber-900/15 dark:divide-indigo-500/10">
       {data.map(p => (
         <div
           key={p.id}
-          className="px-4 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between hover:bg-indigo-500/5 transition-colors gap-3"
+          className="px-4 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between hover:bg-amber-900/5 dark:hover:bg-indigo-500/5 transition-colors gap-3"
         >
           <div className="min-w-0">
-            <h3 className="font-semibold text-indigo-100 text-sm flex items-center gap-2 flex-wrap">
+            <h3 className="font-semibold text-ink text-sm flex items-center gap-2 flex-wrap">
               {p.title}
-              <span className="px-1.5 py-0.5 text-[9px] uppercase tracking-widest text-indigo-300/60 font-light before:content-['['] after:content-[']'] before:text-indigo-500/30 after:text-indigo-500/30 before:mr-1 after:ml-1">
+              <span className="px-1.5 py-0.5 text-[9px] uppercase tracking-widest text-stone-600 dark:text-indigo-300/60 font-light before:content-['['] after:content-[']'] before:text-amber-800/40 dark:before:text-indigo-500/30 after:text-amber-800/40 dark:after:text-indigo-500/30 before:mr-1 after:ml-1">
                 {CATEGORY_GLYPHS[p.category] || '·'} {p.category}
               </span>
             </h3>
-            <p className="text-xs text-indigo-300/50 mt-1 truncate max-w-md tracking-wide">
-              <span className="text-indigo-400/30 mr-1.5" aria-hidden="true">◊</span>
+            <p className="text-xs text-stone-600 dark:text-indigo-300/50 mt-1 truncate max-w-md tracking-wide">
+              <span className="text-amber-700/60 dark:text-indigo-400/30 mr-1.5" aria-hidden="true">◊</span>
               {p.description && (
                 <span>{p.description.substring(0, 55)}…</span>
               )}
@@ -234,14 +234,14 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
 
           <div className="flex items-center gap-2.5 shrink-0">
             <button
-              className="px-3 py-1.5 text-[10px] font-sans-body tracking-[0.15em] uppercase text-indigo-200/90 bg-indigo-950/40 hover:bg-indigo-900/50 border border-indigo-400/25 hover:border-indigo-300/60 rounded-lg transition-all duration-150 active:scale-95 cursor-pointer shadow-sm hover:shadow-[0_0_12px_rgba(99,102,241,0.2)]"
+              className="px-3 py-1.5 text-[10px] font-sans-body tracking-[0.15em] uppercase text-violet-900 dark:text-indigo-200/90 bg-violet-700/10 dark:bg-indigo-950/40 hover:bg-violet-700/20 dark:hover:bg-indigo-900/50 border border-violet-700/30 dark:border-indigo-400/25 hover:border-violet-700/60 dark:hover:border-indigo-300/60 rounded-lg transition-all duration-150 active:scale-95 cursor-pointer shadow-sm"
               onClick={() => onEdit(p)}
               type="button"
             >
               Editar ◊
             </button>
             <button
-              className="px-3 py-1.5 text-[10px] font-sans-body tracking-[0.15em] uppercase text-rose-300/80 bg-rose-950/20 hover:bg-rose-900/40 border border-rose-500/20 hover:border-rose-400/50 rounded-lg transition-all duration-150 active:scale-95 cursor-pointer shadow-sm hover:shadow-[0_0_12px_rgba(244,63,94,0.15)]"
+              className="px-3 py-1.5 text-[10px] font-sans-body tracking-[0.15em] uppercase text-rose-800 dark:text-rose-300/80 bg-rose-700/10 dark:bg-rose-950/20 hover:bg-rose-700/20 dark:hover:bg-rose-900/40 border border-rose-700/30 dark:border-rose-500/20 hover:border-rose-700/55 dark:hover:border-rose-400/50 rounded-lg transition-all duration-150 active:scale-95 cursor-pointer shadow-sm"
               onClick={() => onDelete(p.id)}
               type="button"
             >

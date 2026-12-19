@@ -196,7 +196,7 @@ function MysticalMobileMenu({ isOpen, onClose, navItems, activeTab, setActiveTab
             aria-hidden="true"
           />
           <div
-            className="admin-panel-scope relative z-10 h-full flex flex-col items-center justify-center gap-2"
+            className="relative z-10 h-full flex flex-col items-center justify-center gap-2"
             onClick={e => e.stopPropagation()}
           >
 
@@ -206,7 +206,7 @@ function MysticalMobileMenu({ isOpen, onClose, navItems, activeTab, setActiveTab
               className="mb-6 text-center"
             >
               <span
-                className="font-mono-hud text-[9px] tracking-[0.35em] uppercase text-indigo-300/30"
+                className="font-mono-hud text-[9px] tracking-[0.35em] uppercase text-stone-500 dark:text-indigo-300/30"
                 aria-hidden="true"
               >
                 ◊ · · · ◊
@@ -235,7 +235,7 @@ function MysticalMobileMenu({ isOpen, onClose, navItems, activeTab, setActiveTab
                     {/* Estrella lateral: aparece cuando el item es activo */}
                     <span
                       className={[
-                        'text-fuchsia-300/70 text-xs',
+                        'text-amber-700 dark:text-fuchsia-300/70 text-xs',
                         'transition-all duration-500',
                         isActive
                           ? 'opacity-100 translate-x-0'
@@ -251,14 +251,9 @@ function MysticalMobileMenu({ isOpen, onClose, navItems, activeTab, setActiveTab
                         'font-serif-display text-4xl font-semibold tracking-[0.12em]',
                         'transition-all duration-500',
                         isActive
-                          ? 'text-white'
-                          : 'text-indigo-200/90 group-hover:text-indigo-100/90',
+                          ? 'text-stone-950 dark:text-white'
+                          : 'text-stone-700 group-hover:text-stone-950 dark:text-indigo-200/90 dark:group-hover:text-indigo-100/90',
                       ].join(' ')}
-                      style={isActive ? {
-                        textShadow: '0 0 30px rgba(192,132,252,0.45), 0 0 60px rgba(139,92,246,0.25)',
-                      } : {
-                        textShadow: 'none',
-                      }}
                     >
                       {item.label}
                     </span>
@@ -266,7 +261,7 @@ function MysticalMobileMenu({ isOpen, onClose, navItems, activeTab, setActiveTab
                     {/* Estrella lateral derecha: en hover del item inactivo */}
                     <span
                       className={[
-                        'text-indigo-300/40 text-xs',
+                        'text-stone-500 dark:text-indigo-300/40 text-xs',
                         'transition-all duration-500',
                         !isActive
                           ? 'opacity-0 translate-x-2 group-hover:opacity-60 group-hover:translate-x-0'
@@ -287,11 +282,11 @@ function MysticalMobileMenu({ isOpen, onClose, navItems, activeTab, setActiveTab
               className="mt-8 text-center space-y-1"
             >
               <div
-                className="w-px h-12 bg-gradient-to-b from-indigo-400/20 to-transparent mx-auto"
+                className="w-px h-12 bg-gradient-to-b from-amber-800/30 dark:from-indigo-400/20 to-transparent mx-auto"
                 aria-hidden="true"
               />
               <span
-                className="block font-mono-hud text-[8px] tracking-[0.30em] uppercase text-indigo-300/20"
+                className="block font-mono-hud text-[8px] tracking-[0.30em] uppercase text-stone-500 dark:text-indigo-300/20"
                 aria-hidden="true"
               >
                 Misticismo Digital

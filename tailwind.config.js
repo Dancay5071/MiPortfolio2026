@@ -19,6 +19,13 @@ export default {
         'portfolio-bg':     'var(--color-light)',
         'portfolio-text':   'var(--color-dark)',
         'portfolio-accent': 'var(--color-accent)',
+        'canvas':           'var(--bg-canvas)',
+        'surface':          'var(--bg-surface)',
+        'ink':              'var(--text-main)',
+        'ink-muted':        'var(--text-muted)',
+        'metal':            'var(--accent-metal)',
+        'parchment':        'var(--book-page)',
+        'parchment-ink':    'var(--book-ink)',
         'mystic': {
           
           'void':       '#0B0914',
