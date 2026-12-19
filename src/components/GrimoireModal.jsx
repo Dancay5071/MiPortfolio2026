@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 function CornerOrnament({ className = '' }) {
@@ -39,11 +39,18 @@ export default function GrimoireModal({
   imageUrl,
   links = [],
 }) {
+  const closeBtnRef = useRef(null);
+
   useEffect(() => {
     if (!isOpen) return;
 
+    const previousFocus = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const focusTimer = setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 40);
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose?.();
@@ -53,8 +60,12 @@ export default function GrimoireModal({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
+      clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      if (previousFocus && typeof previousFocus.focus === 'function') {
+        previousFocus.focus();
+      }
     };
   }, [isOpen, onClose, onPrev, onNext, hasPrev, hasNext]);
 
@@ -122,6 +133,7 @@ export default function GrimoireModal({
             >
               {/* Botón Cerrar */}
               <button
+                ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Cerrar libro"

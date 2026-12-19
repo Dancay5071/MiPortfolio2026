@@ -3,25 +3,6 @@ import { getExperience } from '../services/api';
 import GrimoireBook from './GrimoireBook';
 import GrimoireModal from './GrimoireModal';
 
-const pathVariants = {
-  hidden: { scaleY: 0, opacity: 0 },
-  visible: {
-    scaleY: 1,
-    opacity: 1,
-    transition: { duration: 1.4, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] },
-  },
-};
-
-
 // Diccionario para interpretar meses en español
 const MESES = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
 
@@ -81,34 +62,6 @@ const mapExperiencia = (data) => ({
   raw_tech: data.tecnologias || '',
 });
 
-function DescripcionBlock({ text }) {
-  if (!text) return null;
-
-  const items = text
-    .split(/-/)
-    .map(s => s.trim())
-    .filter(Boolean);
-
-  if (items.length > 1) {
-    return (
-      <ul className="relative z-10 space-y-2.5 pl-1 mt-3" role="list">
-        {items.map((item, i) => (
-          <li key={i} className="flex items-start gap-2.5 leading-relaxed text-sm text-indigo-100/90 font-sans-body">
-            <span className="text-amber-200/70 shrink-0 mt-0.5 text-xs drop-shadow-[0_0_5px_rgba(251,191,36,0.5)]" aria-hidden="true">◊</span>
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    );
-  }
-
-  return (
-    <p className="relative z-10 leading-relaxed text-indigo-100/90 text-sm mt-3 font-sans-body">
-      {text}
-    </p>
-  );
-}
-
 function SkeletonTimeline() {
   return (
     <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-4">
@@ -142,97 +95,6 @@ function SkeletonTimeline() {
         ))}
       </div>
     </div>
-  );
-}
-
-function TimelineItem({ exp, isLatest }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-100px 0px -100px 0px' });
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  return (
-    <motion.div
-      ref={ref}
-      className="relative group"
-      variants={window.innerWidth < 768 ? {} : itemVariants}
-      initial="hidden"
-      animate={inView ? 'visible' : 'hidden'}
-    >
-      <div
-        className={`stellar-node${isLatest ? ' stellar-node--active' : ''}`}
-        style={exp.rango.includes('Actualidad') && isLatest ? {
-          borderColor: 'rgba(251, 191, 36, 0.6)',
-          boxShadow: '0 0 15px rgba(217, 119, 6, 0.4)'
-        } : undefined}
-        aria-hidden="true"
-      >
-        {isLatest && <span className="stellar-node-aura" style={exp.rango.includes('Actualidad') ? { borderColor: 'rgba(251, 191, 36, 0.4)' } : undefined} />}
-      </div>
-
-      <div className="stellar-card">
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
-          <div className="flex flex-col gap-1">
-            <h3 className="font-serif text-xl text-indigo-50 leading-tight tracking-wide">
-              {exp.cargo}
-            </h3>
-
-            <p className="flex items-center gap-1.5 text-sm text-indigo-200/90 font-medium">
-              <span className="text-indigo-400/60 text-xs" aria-hidden="true">◊</span>
-              {exp.empresa}
-            </p>
-          </div>
-
-          <span
-            className={[
-              'self-start sm:self-auto shrink-0 text-[11px] tracking-wider whitespace-nowrap',
-              exp.rango.includes('Actualidad')
-                ? 'text-amber-200/90 before:content-["["] after:content-["]"] before:text-amber-500/40 after:text-amber-500/40 before:mr-1 after:ml-1'
-                : 'text-indigo-200/85 before:content-["["] after:content-["]"] before:text-indigo-500/40 after:text-indigo-500/40 before:mr-1 after:ml-1'
-            ].join(' ')}
-            aria-label={`Período: ${exp.rango}`}
-          >
-            {exp.rango}
-          </span>
-        </div>
-
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="md:hidden mt-4 text-xs tracking-widest uppercase text-indigo-300/70 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0914] rounded-sm transition-colors hover:text-indigo-200"
-          aria-expanded={isExpanded}
-        >
-          <span className="text-amber-200/90 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]" aria-hidden="true">◊</span>
-          {isExpanded ? 'Ocultar' : 'Revelar detalles'}
-        </button>
-
-        <div className="hidden md:block">
-          <DescripcionBlock text={exp.descripcion} />
-        </div>
-
-        <div className="block md:hidden">
-          <AnimatePresence initial={false}>
-            {isExpanded && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.4, ease: 'easeInOut' }}
-                className="overflow-hidden"
-              >
-                <DescripcionBlock text={exp.descripcion} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        {exp.tecnologias.length > 0 && (
-          <div className="relative z-10 flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-white/5">
-            {exp.tecnologias.map((tech, idx) => (
-              <span key={idx} className="mystic-tag">{tech}</span>
-            ))}
-          </div>
-        )}
-      </div>
-    </motion.div>
   );
 }
 
