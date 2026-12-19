@@ -66,6 +66,14 @@ const mapEducacion = (data) => {
   };
 };
 
+// Badges del listado de administración
+const ADMIN_BADGE = {
+  Carrera: 'text-violet-300 border-violet-500/30',
+  'Formación Prof.': 'text-fuchsia-300 border-fuchsia-500/30',
+  Curso: 'text-indigo-300 border-indigo-500/30',
+};
+const getTheme = (tipo) => ({ adminBadge: ADMIN_BADGE[tipo] || ADMIN_BADGE.Curso });
+
 // ─── COMPONENTE PRINCIPAL DE EDUCACIÓN ───
 export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
   const [data, setData] = useState([]);

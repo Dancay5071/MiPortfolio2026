@@ -1,4 +1,3 @@
-import React from 'react';
 
 const CATEGORY_STYLES = {
   experiencia: {

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { getExperience } from '../services/api';
 import GrimoireBook from './GrimoireBook';
 import GrimoireModal from './GrimoireModal';
+import { splitDescription } from '../utils/text';
 
 // Diccionario para interpretar meses en español
 const MESES = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
@@ -102,12 +103,7 @@ function GrimoireExperienceView({ data }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const selected = selectedIndex !== null ? data[selectedIndex] : null;
 
-  const parsedDescription = selected?.descripcion
-    ? selected.descripcion
-        .split(/\n|-/)
-        .map((s) => s.trim())
-        .filter(Boolean)
-    : [];
+  const parsedDescription = splitDescription(selected?.descripcion);
 
   return (
     <div className="w-full max-w-4xl mx-auto px-3 sm:px-4">

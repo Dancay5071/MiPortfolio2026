@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { splitDescription } from '../utils/text';
 
 const SEAL_THEMES = {
   Carrera: {
@@ -64,10 +65,7 @@ export default function ParchmentScroll({
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const theme = SEAL_THEMES[tipo] || SEAL_THEMES.Curso;
 
-  const descriptionLines = String(descripcion || '')
-    .split(/\n|-/)
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const descriptionLines = splitDescription(descripcion);
 
   return (
     <article className="relative w-full">

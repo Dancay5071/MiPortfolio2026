@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { getProjects } from '../services/api';
 import TarotProjectCard from './TarotProjectCard';
 import GrimoireModal from './GrimoireModal';
-import GrimoireModal from './GrimoireModal';
 
 //Mapeo de datos
 const mapProyecto = (data) => ({
@@ -31,7 +30,15 @@ const CATEGORY_FALLBACK = {
 const getImgUrl = (p) =>
   p.image_url || CATEGORY_FALLBACK[p.category] || CATEGORY_FALLBACK.other;
 
-// Íconos de categoría
+// Íconos de categoría (listado admin)
+const CATEGORY_GLYPHS = {
+  Minijuegos: '○',
+  Android: '◉',
+  'Aplicaciones Web': '◊',
+  'Aplicaciones de Escritorio': '◈',
+  other: '·',
+};
+
 function SkeletonGrid() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full py-6">
