@@ -83,6 +83,22 @@ function TabPanel({ children, maxWidth = 'max-w-4xl', className = '', glow = nul
 const PUBLIC_SECTIONS = ['inicio', 'experiencia', 'educacion', 'proyectos'];
 
 const SECTIONS = [...PUBLIC_SECTIONS, 'admin'];
+
+const SECTION_TITLES = {
+  inicio: 'Daniela Cabrera | Portfolio',
+  experiencia: 'Experiencia Laboral | Daniela Cabrera',
+  educacion: 'Educación y Títulos | Daniela Cabrera',
+  proyectos: 'Proyectos | Daniela Cabrera',
+  admin: 'Administración | Daniela Cabrera',
+};
+
+const getTabFromLocation = () => {
+  const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase().trim();
+  if (SECTIONS.includes(hash)) return hash;
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (SECTIONS.includes(path)) return path;
+  return 'inicio';
+};
 const swipeVariants = {
   enter: (direction) => ({
     x: direction > 0 ? 40 : -40,
@@ -102,12 +118,7 @@ const swipeVariants = {
 };
 
 function App() {
-  const initialTab = () => {
-    const hash = window.location.hash.replace('#', '');
-    return SECTIONS.includes(hash) ? hash : 'inicio';
-  };
-
-  const [activeTab, setActiveTab] = useState(initialTab);
+  const [activeTab, setActiveTab] = useState(getTabFromLocation);
   const [direction, setDirection] = useState(0);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isCvModalOpen, setIsCvModalOpen] = useState(false);
@@ -139,17 +150,25 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '');
-      if (SECTIONS.includes(hash)) {
-        const newIndex = SECTIONS.indexOf(hash);
+    document.title = SECTION_TITLES[activeTab] || SECTION_TITLES.inicio;
+  }, [activeTab]);
+
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const targetTab = getTabFromLocation();
+      if (targetTab !== activeTab) {
+        const newIndex = SECTIONS.indexOf(targetTab);
         const currentIndex = SECTIONS.indexOf(activeTab);
         setDirection(newIndex > currentIndex ? 1 : -1);
-        setActiveTab(hash);
+        setActiveTab(targetTab);
       }
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', syncFromUrl);
+    window.addEventListener('popstate', syncFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', syncFromUrl);
+      window.removeEventListener('popstate', syncFromUrl);
+    };
   }, [activeTab]);
 
   const handleTabChange = useCallback((newTab) => {
@@ -159,7 +178,10 @@ function App() {
 
     setDirection(newIndex > currentIndex ? 1 : -1);
     setActiveTab(newTab);
-    window.history.replaceState(null, null, `#${newTab}`);
+    const nextUrl = newTab === 'inicio'
+      ? `${window.location.pathname}${window.location.search}`
+      : `#${newTab}`;
+    window.history.pushState({ tab: newTab }, '', nextUrl);
   }, [activeTab]);
 
   const [touchStart, setTouchStart] = useState(null);
