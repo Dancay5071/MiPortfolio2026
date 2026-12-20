@@ -29,7 +29,7 @@ export default function TarotProjectCard({
       aria-label={`Revelar proyecto ${title}`}
       className={[
         'group relative w-full text-left cursor-pointer rounded-2xl p-2',
-        'transition-all duration-400 ease-out hover:-translate-y-1.5',
+        'transition-all duration-400 ease-out hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
         'bg-grimoire-ivory dark:bg-grimoire-obsidian',
         'border border-grimoire-bronze/40 hover:border-grimoire-bronze/85 dark:border-grimoire-gold/30 dark:hover:border-grimoire-gold/75',
         'shadow-[0_10px_28px_rgba(36,26,20,0.10)] hover:shadow-[0_16px_38px_rgba(36,26,20,0.18)]',

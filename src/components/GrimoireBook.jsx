@@ -75,7 +75,7 @@ export default function GrimoireBook({
       className={[
         'group relative w-full h-full text-left cursor-pointer',
         'rounded-r-xl rounded-l-sm overflow-visible',
-        'transition-all duration-400 ease-out hover:-translate-y-1.5',
+        'transition-all duration-400 ease-out hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
       ].join(' ')}
     >

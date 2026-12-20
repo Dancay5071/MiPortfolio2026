@@ -9,59 +9,15 @@ export default function MysticalBackground() {
 
       {/* Fallback para móviles */}
       <div
-        className="absolute inset-0 md:hidden"
+        className="absolute inset-0 md:hidden opacity-40 dark:opacity-100"
         style={{
           background: 'radial-gradient(ellipse at top, rgba(109, 40, 217, 0.15) 0%, transparent 60%), radial-gradient(ellipse at bottom, rgba(30, 27, 75, 0.2) 0%, transparent 60%)'
         }}
         aria-hidden="true"
       />
 
-      <svg
-        width="0"
-        height="0"
-        className="hidden motion-reduce:hidden"
-        style={{ position: 'absolute', overflow: 'hidden' }}
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <filter id="smoke-effect" x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="linearRGB">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.01"
-              numOctaves="3"
-              result="noise"
-            >
-              <animate
-                attributeName="baseFrequency"
-                values="0.01; 0.015; 0.01"
-                dur="40s"
-                repeatCount="indefinite"
-              />
-            </feTurbulence>
-
-            <feColorMatrix
-              type="matrix"
-              values="1 0 0 0 0
-                      0 1 0 0 0
-                      0 0 1 0 0
-                      0 0 0 20 -5"
-              in="noise"
-              result="coloredNoise"
-            />
-
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="coloredNoise"
-              scale="120"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      </svg>
-
       <div
-        className="hidden md:block absolute rounded-full motion-reduce:animate-none"
+        className="hidden md:block absolute rounded-full opacity-25 dark:opacity-100 motion-reduce:animate-none"
         style={{
           width: '65vw',
           height: '65vw',
@@ -69,15 +25,15 @@ export default function MysticalBackground() {
           maxHeight: '800px',
           bottom: '-10%',
           left: '-10%',
-          background: 'radial-gradient(circle at center, rgba(109, 40, 217, 0.10) 0%, rgba(109, 40, 217, 0.04) 40%, transparent 70%)',
-          filter: 'url(#smoke-effect) blur(120px)',
+          background: 'radial-gradient(circle at center, rgba(109, 40, 217, 0.14) 0%, rgba(109, 40, 217, 0.05) 45%, transparent 72%)',
+          filter: 'blur(110px)',
           animation: 'mystic-drift-1 28s ease-in-out infinite alternate',
           willChange: 'transform',
         }}
       />
 
       <div
-        className="hidden md:block absolute rounded-full motion-reduce:animate-none"
+        className="hidden md:block absolute rounded-full opacity-25 dark:opacity-100 motion-reduce:animate-none"
         style={{
           width: '70vw',
           height: '70vw',
@@ -85,8 +41,8 @@ export default function MysticalBackground() {
           maxHeight: '900px',
           bottom: '-15%',
           right: '-8%',
-          background: 'radial-gradient(circle at center, rgba(55, 48, 163, 0.09) 0%, rgba(55, 48, 163, 0.03) 45%, transparent 70%)',
-          filter: 'url(#smoke-effect) blur(120px)',
+          background: 'radial-gradient(circle at center, rgba(55, 48, 163, 0.12) 0%, rgba(55, 48, 163, 0.04) 48%, transparent 72%)',
+          filter: 'blur(110px)',
           animation: 'mystic-drift-2 34s ease-in-out infinite alternate',
           willChange: 'transform',
         }}
