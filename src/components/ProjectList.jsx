@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { getProjects, peekCache } from '../services/api';
 import LoadError from './LoadError';
 import TarotProjectCard from './TarotProjectCard';
-import GrimoireModal from './GrimoireModal';
+import TarotProjectModal from './TarotProjectModal';
 
 //Mapeo de datos
 const mapProyecto = (data) => ({
@@ -192,14 +192,15 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
           </div>
         )}
 
-        <GrimoireModal
+        <TarotProjectModal
           isOpen={selected !== null}
           onClose={() => setSelectedIndex(null)}
           hasPrev={selectedIndex !== null && selectedIndex > 0}
           hasNext={selectedIndex !== null && selectedIndex < filteredData.length - 1}
           onPrev={() => setSelectedIndex((i) => (i !== null && i > 0 ? i - 1 : i))}
           onNext={() => setSelectedIndex((i) => (i !== null && i < filteredData.length - 1 ? i + 1 : i))}
-          categoryLabel={selected?.category || 'Proyecto'}
+          index={selectedIndex ?? 0}
+          category={selected?.category || 'Proyecto'}
           title={selected?.title}
           description={selected?.description}
           tags={selected?.tech_stack || []}
