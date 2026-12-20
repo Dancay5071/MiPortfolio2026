@@ -46,11 +46,11 @@ function SkeletonGrid() {
       {Array.from({ length: 6 }).map((_, i) => (
         <div
           key={i}
-          className="rounded-2xl p-2 border border-[#9C7A44]/25 dark:border-[#D4B483]/20 bg-[#FAF5EB]/70 dark:bg-[#141022]/70 animate-pulse"
+          className="rounded-2xl p-2 border border-grimoire-bronze/25 dark:border-grimoire-gold/20 bg-grimoire-ivory/70 dark:bg-grimoire-obsidian/70 animate-pulse"
           style={{ animationDelay: `${i * 0.08}s` }}
           aria-hidden="true"
         >
-          <div className="rounded-xl border border-[#9C7A44]/15 dark:border-[#D4B483]/15 p-3.5 flex flex-col gap-3">
+          <div className="rounded-xl border border-grimoire-bronze/15 dark:border-grimoire-gold/15 p-3.5 flex flex-col gap-3">
             <div className="flex justify-between">
               <div className="h-3 w-8 bg-black/10 dark:bg-white/10 rounded-full" />
               <div className="h-3 w-20 bg-black/10 dark:bg-white/10 rounded-full" />

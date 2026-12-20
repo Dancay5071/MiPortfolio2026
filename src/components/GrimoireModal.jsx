@@ -5,7 +5,7 @@ function CornerOrnament({ className = '' }) {
   return (
     <svg
       aria-hidden="true"
-      className={`w-7 h-7 pointer-events-none text-[#8A6D46]/45 ${className}`}
+      className={`w-7 h-7 pointer-events-none text-grimoire-ornament/45 ${className}`}
       viewBox="0 0 32 32"
       fill="none"
       stroke="currentColor"
@@ -113,7 +113,7 @@ export default function GrimoireModal({
                 aria-label="Libro anterior"
                 className={[
                   'hidden md:flex w-10 h-10 shrink-0 rounded-full items-center justify-center',
-                  'border border-amber-200/30 bg-[#141022]/85 text-amber-100',
+                  'border border-amber-200/30 bg-grimoire-obsidian/85 text-amber-100',
                   'transition-all duration-200',
                   hasPrev
                     ? 'cursor-pointer hover:scale-110 hover:border-amber-200/70'
@@ -126,7 +126,7 @@ export default function GrimoireModal({
 
             {/* Tapa exterior del libro abierto */}
             <div
-              className="relative w-full rounded-xl p-2 sm:p-3 shadow-[0_24px_70px_rgba(0,0,0,0.65)] border border-[#9C7A44]/40"
+              className="relative w-full rounded-xl p-2 sm:p-3 shadow-[0_24px_70px_rgba(0,0,0,0.65)] border border-grimoire-bronze/40"
               style={{
                 background: 'linear-gradient(135deg, #241B2F 0%, #171220 50%, #241B2F 100%)',
               }}
@@ -140,8 +140,8 @@ export default function GrimoireModal({
                 className={[
                   'absolute top-4 right-4 sm:top-5 sm:right-5 z-30 cursor-pointer',
                   'px-2.5 py-1 rounded-full text-xs font-medium tracking-wide',
-                  'border border-[#8A6D46]/35 bg-[#E6D5B8]/80 hover:bg-[#D4BE98]',
-                  'text-[#241A14] transition-colors',
+                  'border border-grimoire-ornament/35 bg-grimoire-paper/80 hover:bg-grimoire-paper-edge',
+                  'text-grimoire-ink transition-colors',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700',
                 ].join(' ')}
               >
@@ -168,48 +168,48 @@ export default function GrimoireModal({
                 />
 
                 {/* PÁGINA IZQUIERDA */}
-                <div className="relative p-6 sm:p-8 md:p-10 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#8A6D46]/25">
+                <div className="relative p-6 sm:p-8 md:p-10 flex flex-col justify-between border-b md:border-b-0 md:border-r border-grimoire-ornament/25">
                   <CornerOrnament className="absolute top-3 left-3" />
                   <CornerOrnament className="hidden md:block absolute bottom-3 left-3 -rotate-90" />
 
                   <div className="relative z-10 pt-4 md:pt-6">
                     {categoryLabel && (
-                      <p className="font-mono-hud text-[10px] tracking-[0.25em] uppercase text-[#7A5930] mb-3">
+                      <p className="font-mono-hud text-[10px] tracking-[0.25em] uppercase text-grimoire-ink-label mb-3">
                         ✦ {categoryLabel}
                       </p>
                     )}
 
-                    <h2 className="font-serif-display text-2xl sm:text-3xl font-bold leading-tight text-[#241A14]">
+                    <h2 className="font-serif-display text-2xl sm:text-3xl font-bold leading-tight text-grimoire-ink">
                       {title}
                     </h2>
 
                     {subtitle && (
-                      <p className="mt-2 text-sm sm:text-base font-medium text-[#4A382B]">
+                      <p className="mt-2 text-sm sm:text-base font-medium text-grimoire-ink-muted">
                         {subtitle}
                       </p>
                     )}
 
                     {period && (
-                      <p className="mt-1 font-mono-hud text-xs tracking-wider text-[#6E533B]">
+                      <p className="mt-1 font-mono-hud text-xs tracking-wider text-grimoire-ink-faint">
                         {period}
                       </p>
                     )}
 
                     {/* Divisor celestial */}
                     <div className="my-5 flex items-center gap-3" aria-hidden="true">
-                      <span className="h-px flex-1 bg-[#8A6D46]/35" />
-                      <span className="text-xs text-[#8A6D46]">✧ ☾ ✧</span>
-                      <span className="h-px flex-1 bg-[#8A6D46]/35" />
+                      <span className="h-px flex-1 bg-grimoire-ornament/35" />
+                      <span className="text-xs text-grimoire-ornament">✧ ☾ ✧</span>
+                      <span className="h-px flex-1 bg-grimoire-ornament/35" />
                     </div>
 
                     {summary && (
-                      <p className="italic text-sm leading-relaxed text-[#3D2E24]">
+                      <p className="italic text-sm leading-relaxed text-grimoire-ink-soft">
                         {summary}
                       </p>
                     )}
 
                     {imageUrl && (
-                      <div className="mt-4 rounded-md overflow-hidden border border-[#8A6D46]/35 shadow-sm">
+                      <div className="mt-4 rounded-md overflow-hidden border border-grimoire-ornament/35 shadow-sm">
                         <img
                           src={imageUrl}
                           alt={title}
@@ -222,12 +222,12 @@ export default function GrimoireModal({
 
                   {/* Navegación móvil */}
                   {(onPrev || onNext) && (
-                    <div className="mt-6 flex md:hidden items-center justify-between pt-3 border-t border-[#8A6D46]/20">
+                    <div className="mt-6 flex md:hidden items-center justify-between pt-3 border-t border-grimoire-ornament/20">
                       <button
                         type="button"
                         onClick={onPrev}
                         disabled={!hasPrev}
-                        className="text-xs font-medium text-[#4A382B] disabled:opacity-30 cursor-pointer"
+                        className="text-xs font-medium text-grimoire-ink-muted disabled:opacity-30 cursor-pointer"
                       >
                         ← Anterior
                       </button>
@@ -235,7 +235,7 @@ export default function GrimoireModal({
                         type="button"
                         onClick={onNext}
                         disabled={!hasNext}
-                        className="text-xs font-medium text-[#4A382B] disabled:opacity-30 cursor-pointer"
+                        className="text-xs font-medium text-grimoire-ink-muted disabled:opacity-30 cursor-pointer"
                       >
                         Siguiente →
                       </button>
@@ -250,13 +250,13 @@ export default function GrimoireModal({
 
                   <div className="relative z-10 md:pt-6 space-y-4">
                     {descriptionBlocks.length > 0 ? (
-                      <div className="space-y-3 text-sm sm:text-[15px] leading-relaxed text-[#2D211A]">
+                      <div className="space-y-3 text-sm sm:text-[15px] leading-relaxed text-grimoire-ink-body">
                         {descriptionBlocks.map((block, idx) => (
                           <p key={idx}>{block}</p>
                         ))}
                       </div>
                     ) : (
-                      <p className="text-sm italic text-[#6E533B]">
+                      <p className="text-sm italic text-grimoire-ink-faint">
                         Sin descripción registrada.
                       </p>
                     )}
@@ -266,7 +266,7 @@ export default function GrimoireModal({
                         {tags.map((tag) => (
                           <span
                             key={tag}
-                            className="text-xs px-2.5 py-1 rounded-md border border-[#8A6D46]/40 bg-[#8A6D46]/10 text-[#3D2E24] font-medium"
+                            className="text-xs px-2.5 py-1 rounded-md border border-grimoire-ornament/40 bg-grimoire-ornament/10 text-grimoire-ink-soft font-medium"
                           >
                             {tag}
                           </span>
@@ -276,14 +276,14 @@ export default function GrimoireModal({
                   </div>
 
                   {links.length > 0 && (
-                    <div className="relative z-10 mt-6 pt-4 border-t border-[#8A6D46]/25 flex flex-wrap gap-3">
+                    <div className="relative z-10 mt-6 pt-4 border-t border-grimoire-ornament/25 flex flex-wrap gap-3">
                       {links.map((link) => (
                         <a
                           key={link.href}
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold border border-[#6E533B]/45 bg-[#241A14] text-[#FAF5EB] hover:bg-[#3D2E24] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold border border-grimoire-ink-faint/45 bg-grimoire-ink text-grimoire-ivory hover:bg-grimoire-ink-soft transition-colors"
                         >
                           <span>{link.label}</span>
                           <span aria-hidden="true">↗</span>
@@ -304,7 +304,7 @@ export default function GrimoireModal({
                 aria-label="Libro siguiente"
                 className={[
                   'hidden md:flex w-10 h-10 shrink-0 rounded-full items-center justify-center',
-                  'border border-amber-200/30 bg-[#141022]/85 text-amber-100',
+                  'border border-amber-200/30 bg-grimoire-obsidian/85 text-amber-100',
                   'transition-all duration-200',
                   hasNext
                     ? 'cursor-pointer hover:scale-110 hover:border-amber-200/70'

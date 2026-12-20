@@ -5,26 +5,26 @@ import { splitDescription } from '../utils/text';
 const SEAL_THEMES = {
   Carrera: {
     sealBg: 'linear-gradient(145deg, #8E243B 0%, #591122 100%)',
-    sealBorder: 'border-[#D4B483]/70',
+    sealBorder: 'border-grimoire-gold/70',
     sealGlow: 'shadow-[0_4px_14px_rgba(142,36,59,0.45)]',
     glyph: '☉',
-    accentText: 'text-[#8C6A36] dark:text-[#D4B483]',
+    accentText: 'text-grimoire-bronze-dark dark:text-grimoire-gold',
     ribbonColor: 'bg-[#7A2034]/85',
   },
   'Formación Prof.': {
     sealBg: 'linear-gradient(145deg, #6B2D5C 0%, #3E1635 100%)',
-    sealBorder: 'border-[#D499B9]/65',
+    sealBorder: 'border-grimoire-rose/65',
     sealGlow: 'shadow-[0_4px_14px_rgba(107,45,92,0.45)]',
     glyph: '☾',
-    accentText: 'text-[#7D3C64] dark:text-[#D499B9]',
+    accentText: 'text-grimoire-plum-dark dark:text-grimoire-rose',
     ribbonColor: 'bg-[#5E2750]/85',
   },
   Curso: {
     sealBg: 'linear-gradient(145deg, #2F3E75 0%, #1B244A 100%)',
-    sealBorder: 'border-[#B8C1EC]/60',
+    sealBorder: 'border-grimoire-silver/60',
     sealGlow: 'shadow-[0_4px_14px_rgba(47,62,117,0.4)]',
     glyph: '✧',
-    accentText: 'text-[#475585] dark:text-[#B8C1EC]',
+    accentText: 'text-grimoire-slate-dark dark:text-grimoire-silver',
     ribbonColor: 'bg-[#2D3A6E]/85',
   },
 };
@@ -35,7 +35,7 @@ function ScrollRoller({ position = 'top' }) {
       aria-hidden="true"
       className={[
         'relative h-3 w-full rounded-full flex items-center justify-between',
-        'border border-[#8A6D46]/45',
+        'border border-grimoire-ornament/45',
         position === 'top' ? 'shadow-[0_3px_10px_rgba(0,0,0,0.28)]' : 'shadow-[0_-2px_10px_rgba(0,0,0,0.22)]',
       ].join(' ')}
       style={{
@@ -74,7 +74,7 @@ export default function ParchmentScroll({
 
       {/* Cuerpo del pergamino (cabecera siempre visible) */}
       <div
-        className="relative mx-1.5 border-x border-[#8A6D46]/40 transition-shadow duration-300"
+        className="relative mx-1.5 border-x border-grimoire-ornament/40 transition-shadow duration-300"
         style={{
           backgroundColor: 'var(--book-page)',
           color: 'var(--book-ink)',
@@ -115,21 +115,21 @@ export default function ParchmentScroll({
 
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono-hud text-[10px] tracking-[0.2em] uppercase text-[#7A5930]">
+                <span className="font-mono-hud text-[10px] tracking-[0.2em] uppercase text-grimoire-ink-label">
                   {tipo}
                 </span>
                 {rango && (
-                  <span className="font-mono-hud text-[10px] tracking-wider text-[#6E533B]">
+                  <span className="font-mono-hud text-[10px] tracking-wider text-grimoire-ink-faint">
                     · {rango}
                   </span>
                 )}
               </div>
 
-              <h4 className="font-serif-display text-base sm:text-lg font-bold text-[#241A14] leading-snug mt-0.5">
+              <h4 className="font-serif-display text-base sm:text-lg font-bold text-grimoire-ink leading-snug mt-0.5">
                 {titulo}
               </h4>
 
-              <p className="text-xs sm:text-sm text-[#4A382B] font-medium truncate">
+              <p className="text-xs sm:text-sm text-grimoire-ink-muted font-medium truncate">
                 {institucion}
               </p>
             </div>
@@ -139,8 +139,8 @@ export default function ParchmentScroll({
           <span
             className={[
               'shrink-0 font-mono-hud text-[10px] tracking-[0.18em] uppercase',
-              'px-2.5 py-1 rounded-full border border-[#8A6D46]/35',
-              'text-[#4A382B] bg-[#8A6D46]/10 group-hover:bg-[#8A6D46]/20 transition-colors',
+              'px-2.5 py-1 rounded-full border border-grimoire-ornament/35',
+              'text-grimoire-ink-muted bg-grimoire-ornament/10 group-hover:bg-grimoire-ornament/20 transition-colors',
             ].join(' ')}
           >
             {isOpen ? 'Enrollar ↑' : 'Desenrollar ✧'}
@@ -157,22 +157,22 @@ export default function ParchmentScroll({
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden"
             >
-              <div className="px-5 sm:px-8 pb-6 pt-2 border-t border-[#8A6D46]/25">
+              <div className="px-5 sm:px-8 pb-6 pt-2 border-t border-grimoire-ornament/25">
                 {/* Divisor sutil */}
                 <div className="flex items-center gap-3 mb-3" aria-hidden="true">
-                  <span className="h-px flex-1 bg-[#8A6D46]/30" />
-                  <span className="text-[11px] text-[#8A6D46]">✧ ☾ ✧</span>
-                  <span className="h-px flex-1 bg-[#8A6D46]/30" />
+                  <span className="h-px flex-1 bg-grimoire-ornament/30" />
+                  <span className="text-[11px] text-grimoire-ornament">✧ ☾ ✧</span>
+                  <span className="h-px flex-1 bg-grimoire-ornament/30" />
                 </div>
 
                 {descriptionLines.length > 0 ? (
-                  <div className="space-y-2 text-sm leading-relaxed text-[#2D211A]">
+                  <div className="space-y-2 text-sm leading-relaxed text-grimoire-ink-body">
                     {descriptionLines.map((line, i) => (
                       <p key={i}>{line}</p>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm italic text-[#6E533B]">
+                  <p className="text-sm italic text-grimoire-ink-faint">
                     Certificación / formación acreditada en {institucion}.
                   </p>
                 )}

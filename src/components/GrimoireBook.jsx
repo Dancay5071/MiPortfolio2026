@@ -2,22 +2,22 @@
 const CATEGORY_STYLES = {
   experiencia: {
     coverBg: 'bg-[var(--book-cover-exp)]',
-    border: 'border-[#D4B483]/30 group-hover:border-[#D4B483]/70 dark:border-[#D4B483]/25 dark:group-hover:border-[#D4B483]/65',
-    accentText: 'text-[#8C6A36] dark:text-[#D4B483]',
+    border: 'border-grimoire-gold/30 group-hover:border-grimoire-gold/70 dark:border-grimoire-gold/25 dark:group-hover:border-grimoire-gold/65',
+    accentText: 'text-grimoire-bronze-dark dark:text-grimoire-gold',
     ribbonBg: 'bg-[#8C3B4A]',
     glow: 'group-hover:shadow-[0_14px_34px_rgba(36,26,20,0.16)] dark:group-hover:shadow-[0_12px_36px_rgba(212,180,131,0.16)]',
   },
   educacion: {
     coverBg: 'bg-[var(--book-cover-edu)]',
-    border: 'border-[#5B6896]/30 group-hover:border-[#5B6896]/70 dark:border-[#B8C1EC]/25 dark:group-hover:border-[#B8C1EC]/65',
-    accentText: 'text-[#475585] dark:text-[#B8C1EC]',
+    border: 'border-grimoire-slate/30 group-hover:border-grimoire-slate/70 dark:border-grimoire-silver/25 dark:group-hover:border-grimoire-silver/65',
+    accentText: 'text-grimoire-slate-dark dark:text-grimoire-silver',
     ribbonBg: 'bg-[#4B5882]',
     glow: 'group-hover:shadow-[0_14px_34px_rgba(36,26,20,0.16)] dark:group-hover:shadow-[0_12px_36px_rgba(184,193,236,0.16)]',
   },
   proyectos: {
     coverBg: 'bg-[var(--book-cover-proj)]',
-    border: 'border-[#8B4B72]/30 group-hover:border-[#8B4B72]/70 dark:border-[#D499B9]/25 dark:group-hover:border-[#D499B9]/65',
-    accentText: 'text-[#7D3C64] dark:text-[#D499B9]',
+    border: 'border-grimoire-plum/30 group-hover:border-grimoire-plum/70 dark:border-grimoire-rose/25 dark:group-hover:border-grimoire-rose/65',
+    accentText: 'text-grimoire-plum-dark dark:text-grimoire-rose',
     ribbonBg: 'bg-[#7A3B69]',
     glow: 'group-hover:shadow-[0_14px_34px_rgba(36,26,20,0.16)] dark:group-hover:shadow-[0_12px_36px_rgba(212,153,185,0.16)]',
   },
@@ -151,7 +151,7 @@ export default function GrimoireBook({
 
           {/* Título y Subtítulo */}
           <div className="relative my-4">
-            <h3 className="font-serif-display text-base sm:text-lg font-semibold leading-snug line-clamp-3 text-stone-900 dark:text-[#F0E8FF] group-hover:text-amber-900 dark:group-hover:text-[#F7E7CE] transition-colors">
+            <h3 className="font-serif-display text-base sm:text-lg font-semibold leading-snug line-clamp-3 text-stone-900 dark:text-grimoire-starlight group-hover:text-amber-900 dark:group-hover:text-grimoire-cream transition-colors">
               {title}
             </h3>
             {subtitle && (

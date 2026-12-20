@@ -131,19 +131,19 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
       <div className="w-full space-y-6 py-4">
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="animate-pulse" style={{ animationDelay: `${i * 0.1}s` }} aria-hidden="true">
-            <div className="h-3 w-full rounded-full bg-[#8C6A3E]/45" />
-            <div className="mx-1.5 px-5 py-4 border-x border-[#8A6D46]/30 bg-[#E6D5B8]/65 dark:bg-[#E6D5B8]/20 flex items-center justify-between gap-4">
+            <div className="h-3 w-full rounded-full bg-grimoire-bronze-dark/45" />
+            <div className="mx-1.5 px-5 py-4 border-x border-grimoire-ornament/30 bg-grimoire-paper/65 dark:bg-grimoire-paper/20 flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 flex-1">
-                <div className="w-11 h-11 rounded-full bg-[#8A6D46]/35 shrink-0" />
+                <div className="w-11 h-11 rounded-full bg-grimoire-ornament/35 shrink-0" />
                 <div className="space-y-2 flex-1 max-w-md">
-                  <div className="h-2.5 w-24 bg-[#8A6D46]/30 rounded-full" />
-                  <div className="h-4 w-3/4 bg-[#8A6D46]/35 rounded" />
-                  <div className="h-3 w-1/2 bg-[#8A6D46]/25 rounded" />
+                  <div className="h-2.5 w-24 bg-grimoire-ornament/30 rounded-full" />
+                  <div className="h-4 w-3/4 bg-grimoire-ornament/35 rounded" />
+                  <div className="h-3 w-1/2 bg-grimoire-ornament/25 rounded" />
                 </div>
               </div>
-              <div className="h-6 w-24 rounded-full bg-[#8A6D46]/25 shrink-0" />
+              <div className="h-6 w-24 rounded-full bg-grimoire-ornament/25 shrink-0" />
             </div>
-            <div className="h-3 w-full rounded-full bg-[#8C6A3E]/45" />
+            <div className="h-3 w-full rounded-full bg-grimoire-bronze-dark/45" />
           </div>
         ))}
       </div>

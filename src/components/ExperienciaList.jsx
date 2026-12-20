@@ -71,7 +71,7 @@ function SkeletonTimeline() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="min-h-[220px] rounded-r-xl rounded-l-sm border border-[#9C7A44]/25 dark:border-[#D4B483]/20 bg-[#E3D5BC]/50 dark:bg-[#131020]/70 animate-pulse flex overflow-hidden"
+            className="min-h-[220px] rounded-r-xl rounded-l-sm border border-grimoire-bronze/25 dark:border-grimoire-gold/20 bg-grimoire-paper/50 dark:bg-grimoire-obsidian/70 animate-pulse flex overflow-hidden"
             style={{ animationDelay: `${i * 0.1}s` }}
             aria-hidden="true"
           >
