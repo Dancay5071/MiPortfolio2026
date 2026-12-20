@@ -1,9 +1,14 @@
 import { useState, useEffect } from 'react';
 import { getExperience, peekCache } from '../services/api';
 import LoadError from './LoadError';
-import GrimoireBook from './GrimoireBook';
 import GrimoireModal from './GrimoireModal';
 import { splitDescription } from '../utils/text';
+
+const ROMAN_NUMERALS = [
+  'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X',
+  'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX',
+];
+const toRoman = (n) => ROMAN_NUMERALS[n - 1] || String(n);
 
 // Diccionario para interpretar meses en español
 const MESES = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
@@ -64,35 +69,77 @@ const mapExperiencia = (data) => ({
   raw_tech: data.tecnologias || '',
 });
 
+function CelestialNode({ isFeatured, index }) {
+  if (isFeatured) {
+    // Sol radiante para el capítulo actual / destacado
+    return (
+      <span
+        aria-hidden="true"
+        className={[
+          'relative z-10 w-9 h-9 rounded-full flex items-center justify-center shrink-0',
+          'bg-grimoire-ivory dark:bg-grimoire-obsidian',
+          'border border-grimoire-bronze/75 dark:border-grimoire-gold/80',
+          'text-grimoire-bronze-dark dark:text-grimoire-gold',
+          'shadow-[0_0_16px_rgba(156,122,68,0.28)] dark:shadow-[0_0_20px_rgba(212,180,131,0.38)]',
+        ].join(' ')}
+      >
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+          <circle cx="12" cy="12" r="4" fill="currentColor" fillOpacity="0.25" />
+          <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" />
+        </svg>
+      </span>
+    );
+  }
+
+  // Fases lunares alternadas para capítulos anteriores
+  const isHalfMoon = index % 2 === 1;
+  return (
+    <span
+      aria-hidden="true"
+      className={[
+        'relative z-10 w-8 h-8 ml-0.5 rounded-full flex items-center justify-center shrink-0',
+        'bg-grimoire-ivory dark:bg-grimoire-obsidian',
+        'border border-grimoire-bronze/45 dark:border-grimoire-gold/40',
+        'text-grimoire-bronze-dark/85 dark:text-grimoire-gold/85',
+        'transition-all duration-300 group-hover:border-grimoire-bronze dark:group-hover:border-grimoire-gold group-hover:scale-105',
+      ].join(' ')}
+    >
+      {isHalfMoon ? (
+        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" />
+        </svg>
+      ) : (
+        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14.5 4.5a7.5 7.5 0 1 0 5 13 8 8 0 0 1-5-13Z" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
 function SkeletonTimeline() {
   return (
-    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
-        {Array.from({ length: 4 }).map((_, i) => (
+    <div className="w-full max-w-3xl mx-auto px-3 sm:px-4 py-4">
+      <div className="relative pl-12 sm:pl-14 space-y-6">
+        <div
+          aria-hidden="true"
+          className="absolute left-[17px] top-4 bottom-4 w-px bg-grimoire-bronze/30 dark:bg-grimoire-gold/25"
+        />
+        {Array.from({ length: 3 }).map((_, i) => (
           <div
             key={i}
-            className="min-h-[220px] rounded-r-xl rounded-l-sm border border-grimoire-bronze/25 dark:border-grimoire-gold/20 bg-grimoire-paper/50 dark:bg-grimoire-obsidian/70 animate-pulse flex overflow-hidden"
+            className="relative animate-pulse rounded-2xl border border-grimoire-bronze/25 dark:border-grimoire-gold/20 bg-grimoire-ivory/65 dark:bg-grimoire-obsidian/65 p-5 sm:p-6"
             style={{ animationDelay: `${i * 0.1}s` }}
             aria-hidden="true"
           >
-            <div className="w-4 sm:w-5 bg-black/10 dark:bg-white/5 shrink-0" />
-            <div className="flex-1 p-5 flex flex-col justify-between">
-              <div className="flex items-center justify-between">
-                <div className="h-3 w-24 bg-black/10 dark:bg-white/10 rounded-full" />
-                <div className="h-4 w-14 bg-black/10 dark:bg-white/10 rounded-full" />
-              </div>
-              <div className="space-y-2.5 my-4">
-                <div className="h-5 w-4/5 bg-black/10 dark:bg-white/10 rounded" />
-                <div className="h-3.5 w-1/2 bg-black/10 dark:bg-white/5 rounded" />
-              </div>
-              <div className="flex items-center justify-between pt-2 border-t border-black/10 dark:border-white/10">
-                <div className="h-3 w-24 bg-black/10 dark:bg-white/5 rounded-full" />
-                <div className="flex gap-1.5">
-                  <div className="h-4 w-12 bg-black/10 dark:bg-white/10 rounded" />
-                  <div className="h-4 w-12 bg-black/10 dark:bg-white/10 rounded" />
-                </div>
-              </div>
+            <div className="absolute -left-12 sm:-left-14 top-5 w-8 h-8 rounded-full bg-grimoire-bronze/25 dark:bg-grimoire-gold/20" />
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <div className="h-3 w-40 bg-black/10 dark:bg-white/10 rounded-full" />
+              {i === 0 && <div className="h-5 w-20 bg-black/10 dark:bg-white/10 rounded-full" />}
             </div>
+            <div className="h-5 w-4/5 bg-black/10 dark:bg-white/10 rounded mb-2" />
+            <div className="h-3.5 w-1/3 bg-black/10 dark:bg-white/5 rounded" />
           </div>
         ))}
       </div>
@@ -105,22 +152,126 @@ function GrimoireExperienceView({ data }) {
   const selected = selectedIndex !== null ? data[selectedIndex] : null;
 
   const parsedDescription = splitDescription(selected?.descripcion);
+  const selectedChapter =
+    selectedIndex !== null ? `Capítulo ${toRoman(data.length - selectedIndex)}` : '';
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
-        {data.map((exp, index) => (
-          <GrimoireBook
-            key={exp.id}
-            category="experiencia"
-            categoryLabel="Experiencia"
-            title={exp.cargo}
-            subtitle={exp.empresa}
-            period={exp.rango}
-            tags={exp.tecnologias}
-            onClick={() => setSelectedIndex(index)}
-          />
-        ))}
+    <div className="w-full max-w-3xl mx-auto px-3 sm:px-4">
+      <div className="relative">
+        {/* Eje vertical alquímico */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[17px] top-5 bottom-5 w-px"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgba(212,180,131,0.65) 0%, rgba(156,122,68,0.35) 65%, transparent 100%)',
+          }}
+        />
+
+        <ol className="space-y-4 sm:space-y-5">
+          {data.map((exp, index) => {
+            const chapterNum = toRoman(data.length - index);
+            const isCurrent = exp.rango.toLowerCase().includes('actualidad');
+            const isFeatured = isCurrent || index === 0;
+
+            return (
+              <li key={exp.id} className="group relative flex items-start gap-4 sm:gap-6">
+                <div className="pt-5">
+                  <CelestialNode isFeatured={isFeatured} index={index} />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedIndex(index)}
+                  aria-label={`Leer Capítulo ${chapterNum}: ${exp.cargo} en ${exp.empresa}`}
+                  className={[
+                    'flex-1 text-left cursor-pointer rounded-2xl transition-all duration-300',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500',
+                    'motion-reduce:transition-none',
+                    isFeatured
+                      ? [
+                          'p-5 sm:p-6 border',
+                          'bg-grimoire-ivory/90 dark:bg-grimoire-obsidian/80',
+                          'border-grimoire-bronze/60 hover:border-grimoire-bronze dark:border-grimoire-gold/50 dark:hover:border-grimoire-gold/85',
+                          'shadow-[0_10px_30px_rgba(36,26,20,0.08)] hover:shadow-[0_14px_36px_rgba(36,26,20,0.14)]',
+                          'dark:shadow-[0_0_28px_rgba(212,180,131,0.12)] dark:hover:shadow-[0_0_36px_rgba(212,180,131,0.22)]',
+                        ].join(' ')
+                      : [
+                          'p-4 sm:p-5 border',
+                          'bg-transparent hover:bg-grimoire-ivory/65 dark:hover:bg-grimoire-obsidian/55',
+                          'border-transparent hover:border-grimoire-bronze/35 dark:hover:border-grimoire-gold/30',
+                        ].join(' '),
+                  ].join(' ')}
+                >
+                  {/* Cabecera: Capítulo + Fechas + Badge En Curso */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span className="font-mono-hud text-[11px] tracking-[0.18em] uppercase text-grimoire-bronze-dark dark:text-grimoire-gold">
+                      Capítulo {chapterNum}
+                      {exp.rango && exp.rango !== 'S/F' ? ` · ${exp.rango}` : ''}
+                    </span>
+
+                    {isCurrent && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono-hud text-[11px] tracking-[0.14em] uppercase border border-grimoire-bronze/45 dark:border-grimoire-gold/45 bg-grimoire-bronze/10 dark:bg-grimoire-gold/10 text-grimoire-bronze-dark dark:text-grimoire-gold">
+                        <span aria-hidden="true">☉</span>
+                        En curso
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Cargo (tipografía legible con minúsculas) */}
+                  <h3
+                    className={[
+                      'font-sans-body font-semibold leading-snug tracking-tight transition-colors',
+                      isFeatured
+                        ? 'text-lg sm:text-xl text-stone-900 dark:text-grimoire-starlight group-hover:text-amber-900 dark:group-hover:text-grimoire-cream'
+                        : 'text-base sm:text-lg text-stone-900 dark:text-grimoire-starlight/95 group-hover:text-amber-900 dark:group-hover:text-grimoire-cream',
+                    ].join(' ')}
+                  >
+                    {exp.cargo}
+                  </h3>
+
+                  {/* Institución + Acción Leer capítulo */}
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-sm text-stone-700 dark:text-indigo-200/80">
+                      {exp.empresa}
+                    </p>
+
+                    <span
+                      className={[
+                        'inline-flex items-center gap-1.5 font-mono-hud text-[11px] tracking-[0.16em] uppercase',
+                        'px-3 py-1 rounded-lg border transition-all duration-300',
+                        isFeatured
+                          ? 'border-grimoire-bronze/45 dark:border-grimoire-gold/40 bg-grimoire-bronze/10 dark:bg-grimoire-gold/10 text-grimoire-bronze-dark dark:text-grimoire-gold group-hover:bg-grimoire-bronze/20 dark:group-hover:bg-grimoire-gold/20'
+                          : 'border-grimoire-bronze/25 dark:border-grimoire-gold/25 text-stone-700 dark:text-grimoire-gold/80 opacity-80 sm:opacity-65 group-hover:opacity-100 group-hover:border-grimoire-bronze/55 dark:group-hover:border-grimoire-gold/55',
+                      ].join(' ')}
+                    >
+                      Leer capítulo ✧
+                    </span>
+                  </div>
+
+                  {/* Stack / etiquetas si existen */}
+                  {exp.tecnologias.length > 0 && (
+                    <div className="mt-3 pt-2.5 border-t border-black/10 dark:border-white/10 flex flex-wrap gap-1.5">
+                      {exp.tecnologias.slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="text-[11px] px-2.5 py-0.5 rounded-full bg-grimoire-bronze/10 dark:bg-white/5 border border-grimoire-bronze/25 dark:border-white/10 text-stone-800 dark:text-indigo-100/90"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {exp.tecnologias.length > 4 && (
+                        <span className="text-[11px] text-stone-600 dark:text-indigo-200/75 self-center">
+                          +{exp.tecnologias.length - 4}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ol>
       </div>
 
       <GrimoireModal
@@ -130,7 +281,7 @@ function GrimoireExperienceView({ data }) {
         hasNext={selectedIndex !== null && selectedIndex < data.length - 1}
         onPrev={() => setSelectedIndex((i) => (i !== null && i > 0 ? i - 1 : i))}
         onNext={() => setSelectedIndex((i) => (i !== null && i < data.length - 1 ? i + 1 : i))}
-        categoryLabel="Experiencia Laboral"
+        categoryLabel={selectedChapter ? `${selectedChapter} · Experiencia Laboral` : 'Experiencia Laboral'}
         title={selected?.cargo}
         subtitle={selected?.empresa}
         period={selected?.rango}
