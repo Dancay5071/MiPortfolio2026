@@ -39,8 +39,10 @@ export default function GrimoireModal({
   imageUrl,
   links = [],
 }) {
+  const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
 
+  // Bloqueo de scroll y manejo de foco inicial/restauración al abrir y cerrar
   useEffect(() => {
     if (!isOpen) return;
 
@@ -52,21 +54,65 @@ export default function GrimoireModal({
       closeBtnRef.current?.focus();
     }, 40);
 
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose?.();
-      if (e.key === 'ArrowLeft' && hasPrev) onPrev?.();
-      if (e.key === 'ArrowRight' && hasNext) onNext?.();
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
     return () => {
       clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
       if (previousFocus && typeof previousFocus.focus === 'function') {
         previousFocus.focus();
       }
     };
+  }, [isOpen]);
+
+  // Navegación por teclado (Esc, flechas) y focus trap (Tab / Shift+Tab)
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const FOCUSABLE_SELECTOR =
+      'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose?.();
+        return;
+      }
+      if (e.key === 'ArrowLeft' && hasPrev) {
+        onPrev?.();
+        return;
+      }
+      if (e.key === 'ArrowRight' && hasNext) {
+        onNext?.();
+        return;
+      }
+
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+
+        if (!dialogRef.current.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && active === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose, onPrev, onNext, hasPrev, hasNext]);
 
   const descriptionBlocks = Array.isArray(description)
@@ -80,6 +126,7 @@ export default function GrimoireModal({
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={title || 'Detalle del libro'}
