@@ -96,12 +96,12 @@ function FilterBar({ activeFilter, onFilter }) {
             aria-current={isActive ? 'true' : undefined}
             className={[
               'group relative pb-2 px-1 cursor-pointer',
-              'text-[10px] font-sans-body font-medium tracking-[0.25em] uppercase',
+              'text-[11px] font-sans-body font-medium tracking-[0.22em] uppercase',
               'flex items-center gap-2',
               'transition-all duration-500 ease-out',
               isActive
                 ? 'text-stone-900 dark:text-indigo-50 dark:drop-shadow-[0_0_8px_rgba(129,140,248,0.7)] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-amber-700/70 dark:after:via-indigo-400/80 after:to-transparent'
-                : 'text-stone-600 hover:text-stone-900 dark:text-indigo-300/40 dark:hover:text-indigo-100 after:absolute after:bottom-0 after:left-1/2 after:w-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-amber-700/45 dark:after:via-indigo-400/50 after:to-transparent hover:after:w-full hover:after:left-0 after:transition-all after:duration-500',
+                : 'text-stone-700 hover:text-stone-950 dark:text-indigo-200/70 dark:hover:text-indigo-50 after:absolute after:bottom-0 after:left-1/2 after:w-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-amber-700/45 dark:after:via-indigo-400/50 after:to-transparent hover:after:w-full hover:after:left-0 after:transition-all after:duration-500',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]',
             ].join(' ')}
           >

@@ -221,7 +221,7 @@ export default function GrimoireModal({
 
                   <div className="relative z-10 pt-4 md:pt-6">
                     {categoryLabel && (
-                      <p className="font-mono-hud text-[10px] tracking-[0.25em] uppercase text-grimoire-ink-label mb-3">
+                      <p className="font-mono-hud text-[11px] tracking-[0.22em] uppercase text-grimoire-ink-label mb-3">
                         ✦ {categoryLabel}
                       </p>
                     )}

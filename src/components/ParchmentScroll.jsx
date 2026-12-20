@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { splitDescription } from '../utils/text';
 
@@ -63,6 +63,7 @@ export default function ParchmentScroll({
   defaultOpen = false,
 }) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
+  const contentId = useId();
   const theme = SEAL_THEMES[tipo] || SEAL_THEMES.Curso;
 
   const descriptionLines = splitDescription(descripcion);
@@ -93,6 +94,7 @@ export default function ParchmentScroll({
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
+          aria-controls={contentId}
           className="group relative w-full text-left px-4 sm:px-6 py-4 flex items-center justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700"
         >
           <div className="flex items-center gap-4 min-w-0">
@@ -115,11 +117,11 @@ export default function ParchmentScroll({
 
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono-hud text-[10px] tracking-[0.2em] uppercase text-grimoire-ink-label">
+                <span className="font-mono-hud text-[11px] tracking-[0.18em] uppercase text-grimoire-ink-label">
                   {tipo}
                 </span>
                 {rango && (
-                  <span className="font-mono-hud text-[10px] tracking-wider text-grimoire-ink-faint">
+                  <span className="font-mono-hud text-[11px] tracking-wider text-grimoire-ink-faint">
                     · {rango}
                   </span>
                 )}
@@ -138,7 +140,7 @@ export default function ParchmentScroll({
           {/* Indicador de acción */}
           <span
             className={[
-              'shrink-0 font-mono-hud text-[10px] tracking-[0.18em] uppercase',
+              'shrink-0 font-mono-hud text-[11px] tracking-[0.16em] uppercase',
               'px-2.5 py-1 rounded-full border border-grimoire-ornament/35',
               'text-grimoire-ink-muted bg-grimoire-ornament/10 group-hover:bg-grimoire-ornament/20 transition-colors',
             ].join(' ')}
@@ -148,38 +150,40 @@ export default function ParchmentScroll({
         </button>
 
         {/* Contenido desenrollable */}
-        <AnimatePresence initial={false}>
-          {isOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden"
-            >
-              <div className="px-5 sm:px-8 pb-6 pt-2 border-t border-grimoire-ornament/25">
-                {/* Divisor sutil */}
-                <div className="flex items-center gap-3 mb-3" aria-hidden="true">
-                  <span className="h-px flex-1 bg-grimoire-ornament/30" />
-                  <span className="text-[11px] text-grimoire-ornament">✧ ☾ ✧</span>
-                  <span className="h-px flex-1 bg-grimoire-ornament/30" />
-                </div>
-
-                {descriptionLines.length > 0 ? (
-                  <div className="space-y-2 text-sm leading-relaxed text-grimoire-ink-body">
-                    {descriptionLines.map((line, i) => (
-                      <p key={i}>{line}</p>
-                    ))}
+        <div id={contentId}>
+          <AnimatePresence initial={false}>
+            {isOpen && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="px-5 sm:px-8 pb-6 pt-2 border-t border-grimoire-ornament/25">
+                  {/* Divisor sutil */}
+                  <div className="flex items-center gap-3 mb-3" aria-hidden="true">
+                    <span className="h-px flex-1 bg-grimoire-ornament/30" />
+                    <span className="text-[11px] text-grimoire-ornament">✧ ☾ ✧</span>
+                    <span className="h-px flex-1 bg-grimoire-ornament/30" />
                   </div>
-                ) : (
-                  <p className="text-sm italic text-grimoire-ink-faint">
-                    Certificación / formación acreditada en {institucion}.
-                  </p>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+
+                  {descriptionLines.length > 0 ? (
+                    <div className="space-y-2 text-sm leading-relaxed text-grimoire-ink-body">
+                      {descriptionLines.map((line, i) => (
+                        <p key={i}>{line}</p>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm italic text-grimoire-ink-faint">
+                      Certificación / formación acreditada en {institucion}.
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
 
       {/* Rodillo inferior */}

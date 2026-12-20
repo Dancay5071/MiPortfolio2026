@@ -21,6 +21,9 @@ export default function TarotProjectCard({
   onClick,
 }) {
   const [imgLoaded, setImgLoaded] = useState(false);
+  const [imgError, setImgError] = useState(false);
+
+  const showFallback = !imageUrl || imgError;
 
   return (
     <button
@@ -40,31 +43,45 @@ export default function TarotProjectCard({
       {/* Marco interior doble estilo naipe */}
       <div className="relative h-full rounded-xl border border-grimoire-bronze/25 dark:border-grimoire-gold/20 p-3.5 flex flex-col justify-between gap-3">
         {/* Encabezado: Arcano Romano + Categoría */}
-        <div className="flex items-center justify-between gap-2 text-[10px] font-mono-hud tracking-[0.2em] uppercase">
+        <div className="flex items-center justify-between gap-2 text-[11px] font-mono-hud tracking-[0.18em] uppercase">
           <span className="text-grimoire-bronze-dark dark:text-grimoire-gold font-semibold">
             ✦ {toRoman(index)}
           </span>
-          <span className="text-stone-600 dark:text-indigo-200/65 truncate">
+          <span className="text-stone-700 dark:text-indigo-200/80 truncate">
             {category}
           </span>
         </div>
 
         {/* Ventana de ilustración (arco superior sutil) */}
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-3xl rounded-b-md border border-grimoire-bronze/30 dark:border-grimoire-gold/25 bg-stone-900/10 dark:bg-mystic-void">
-          {!imgLoaded && (
-            <div className="absolute inset-0 animate-pulse bg-amber-900/10 dark:bg-indigo-500/10" />
-          )}
-          {imageUrl && (
-            <img
-              src={imageUrl}
-              alt={title}
-              referrerPolicy="no-referrer"
-              onLoad={() => setImgLoaded(true)}
-              className={[
-                'w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105',
-                imgLoaded ? 'opacity-100' : 'opacity-0',
-              ].join(' ')}
-            />
+          {showFallback ? (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-grimoire-bronze-dark/70 dark:text-grimoire-gold/60 bg-grimoire-paper/40 dark:bg-mystic-void">
+              <span aria-hidden="true" className="text-2xl">◊</span>
+              <span className="font-mono-hud text-[11px] tracking-[0.18em] uppercase">
+                {category || 'Proyecto'}
+              </span>
+            </div>
+          ) : (
+            <>
+              {!imgLoaded && (
+                <div className="absolute inset-0 animate-pulse bg-amber-900/10 dark:bg-indigo-500/10" />
+              )}
+              <img
+                src={imageUrl}
+                alt={title}
+                width="600"
+                height="375"
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onLoad={() => setImgLoaded(true)}
+                onError={() => setImgError(true)}
+                className={[
+                  'w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100',
+                  imgLoaded ? 'opacity-100' : 'opacity-0',
+                ].join(' ')}
+              />
+            </>
           )}
           <div
             aria-hidden="true"
@@ -81,7 +98,7 @@ export default function TarotProjectCard({
           <h3 className="font-serif-display text-base sm:text-lg font-bold leading-snug text-stone-900 dark:text-grimoire-starlight group-hover:text-amber-900 dark:group-hover:text-grimoire-cream transition-colors">
             {title}
           </h3>
-          <p className="mt-1.5 text-xs text-stone-700 dark:text-indigo-200/75 line-clamp-2 leading-relaxed">
+          <p className="mt-1.5 text-xs text-stone-700 dark:text-indigo-200/85 line-clamp-2 leading-relaxed">
             {description}
           </p>
         </div>
@@ -92,13 +109,13 @@ export default function TarotProjectCard({
             {tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="text-[10px] px-2 py-0.5 rounded-full border border-grimoire-bronze/30 dark:border-grimoire-gold/25 bg-grimoire-bronze/10 dark:bg-white/5 text-stone-700 dark:text-indigo-200/80"
+                className="text-[11px] px-2.5 py-0.5 rounded-full border border-grimoire-bronze/30 dark:border-grimoire-gold/25 bg-grimoire-bronze/10 dark:bg-white/5 text-stone-800 dark:text-indigo-100/90"
               >
                 {tag}
               </span>
             ))}
             {tags.length > 3 && (
-              <span className="text-[10px] text-stone-500 dark:text-indigo-300/55">
+              <span className="text-[11px] text-stone-600 dark:text-indigo-200/75">
                 +{tags.length - 3}
               </span>
             )}
@@ -107,7 +124,7 @@ export default function TarotProjectCard({
 
         {/* Pie de la carta */}
         <div className="pt-2 border-t border-grimoire-bronze/20 dark:border-grimoire-gold/15 flex items-center justify-center">
-          <span className="font-mono-hud text-[10px] tracking-[0.22em] uppercase text-grimoire-bronze-dark dark:text-grimoire-gold opacity-75 group-hover:opacity-100 transition-opacity">
+          <span className="font-mono-hud text-[11px] tracking-[0.20em] uppercase text-grimoire-bronze-dark dark:text-grimoire-gold opacity-85 group-hover:opacity-100 transition-opacity">
             Revelar carta ✧
           </span>
         </div>

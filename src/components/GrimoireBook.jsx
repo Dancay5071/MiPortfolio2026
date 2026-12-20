@@ -131,7 +131,7 @@ export default function GrimoireBook({
                 className={`w-7 h-7 shrink-0 ${style.accentText} transition-transform duration-500 group-hover:scale-110`}
               />
               {categoryLabel && (
-                <span className={`font-mono-hud text-[10px] tracking-[0.22em] uppercase ${style.accentText}`}>
+                <span className={`font-mono-hud text-[11px] tracking-[0.20em] uppercase ${style.accentText}`}>
                   {categoryLabel}
                 </span>
               )}
@@ -139,8 +139,8 @@ export default function GrimoireBook({
 
             <span
               className={[
-                'font-mono-hud text-[9px] tracking-[0.18em] uppercase px-2 py-0.5 rounded-full',
-                'border border-current/25 opacity-60 group-hover:opacity-100',
+                'font-mono-hud text-[11px] tracking-[0.14em] uppercase px-2.5 py-0.5 rounded-full',
+                'border border-current/30 opacity-80 group-hover:opacity-100',
                 'transition-all duration-300',
                 style.accentText,
               ].join(' ')}
@@ -164,7 +164,7 @@ export default function GrimoireBook({
           {/* Pie de tapa: Fecha + Tags */}
           <div className="relative flex items-center justify-between gap-2 pt-2 border-t border-black/10 dark:border-white/10">
             {period ? (
-              <span className="font-mono-hud text-[10px] tracking-wider text-stone-600 dark:text-indigo-200/60">
+              <span className="font-mono-hud text-[11px] tracking-wider text-stone-700 dark:text-indigo-200/80">
                 {period}
               </span>
             ) : (
@@ -176,13 +176,13 @@ export default function GrimoireBook({
                 {tags.slice(0, 2).map((tag) => (
                   <span
                     key={tag}
-                    className="text-[10px] px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 text-stone-700 dark:text-indigo-200/75 border border-black/10 dark:border-white/10"
+                    className="text-[11px] px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 text-stone-800 dark:text-indigo-100/90 border border-black/10 dark:border-white/10"
                   >
                     {tag}
                   </span>
                 ))}
                 {tags.length > 2 && (
-                  <span className="text-[10px] text-stone-500 dark:text-indigo-300/55">
+                  <span className="text-[11px] text-stone-600 dark:text-indigo-200/75">
                     +{tags.length - 2}
                   </span>
                 )}

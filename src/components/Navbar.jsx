@@ -311,7 +311,7 @@ function SocialIcon({ href, children, title, hoverColor, hoverBorder, hoverShado
       aria-label={title}
       className={[
         'relative border border-transparent p-1.5 cursor-pointer rounded-md',
-        'text-stone-600 hover:text-stone-900 dark:text-indigo-200/40',
+        'text-stone-700 hover:text-stone-950 dark:text-indigo-200/70',
         'transition-[color,border-color,box-shadow,transform] duration-300',
         'hover:scale-110 flex items-center justify-center',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0914]',
@@ -331,7 +331,7 @@ function navBtnClass(isActive) {
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0B0914]',
     isActive
       ? "text-stone-900 dark:text-white after:content-[''] after:block after:w-1 after:h-1 after:bg-amber-600 dark:after:bg-amber-200 after:rounded-full after:mx-auto after:mt-1 after:shadow-[0_0_5px_rgba(251,191,36,0.8)]"
-      : 'text-stone-600/75 hover:text-stone-900 dark:text-indigo-200/40 dark:hover:text-indigo-100',
+      : 'text-stone-700 hover:text-stone-950 dark:text-indigo-200/70 dark:hover:text-white',
   ].join(' ');
 }
 
@@ -494,13 +494,13 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
                 aria-label={session ? 'Panel de administración' : 'Iniciar sesión'}
                 className={[
                   'group flex items-center gap-2 cursor-pointer',
-                  'font-mono-hud text-[10px] tracking-[0.25em] uppercase',
+                  'font-mono-hud text-[11px] tracking-[0.20em] uppercase',
                   'px-2 py-1',
                   'transition-all duration-400 ease-out',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0914]',
                   activeTab === 'admin'
-                    ? 'text-amber-700 dark:text-amber-200 dark:drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]'
-                    : 'text-stone-600 hover:text-stone-900 dark:text-indigo-300/40 dark:hover:text-indigo-200 dark:hover:drop-shadow-[0_0_8px_rgba(165,180,252,0.4)]',
+                    ? 'text-amber-800 dark:text-amber-200 dark:drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]'
+                    : 'text-stone-700 hover:text-stone-950 dark:text-indigo-200/70 dark:hover:text-white dark:hover:drop-shadow-[0_0_8px_rgba(165,180,252,0.4)]',
                 ].join(' ')}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" className="transition-transform duration-400 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
