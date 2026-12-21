@@ -72,9 +72,13 @@ function WaxSealBadge() {
 /**
  * Nivel 1 — Diploma Antiguo Envejecido para Carreras.
  * Borde deteriorado sutil, doble filete caligráfico y sello de lacre con cinta.
+ * Los detalles permanecen ocultos por defecto para mantener limpio el diploma.
  */
 export function WeatheredDiploma({ titulo, institucion, rango, descripcion }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const contentId = useId();
   const lines = splitDescription(descripcion);
+  const hasDetails = lines.length > 0;
 
   return (
     <article
@@ -95,7 +99,7 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion }) {
     >
       {/* Marco doble caligráfico */}
       <div className="relative rounded-sm border border-grimoire-ornament/55 p-1.5">
-        <div className="relative border border-grimoire-ornament/30 px-6 py-8 sm:px-12 sm:py-10 text-center">
+        <div className="relative border border-grimoire-ornament/30 px-6 py-7 sm:px-12 sm:py-9 text-center">
           {/* Esquinas caligráficas */}
           <DiplomaCorner className="absolute top-1.5 left-1.5" />
           <DiplomaCorner className="absolute top-1.5 right-1.5 rotate-90" />
@@ -114,17 +118,43 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion }) {
             </h4>
 
             {/* Divisor sutil */}
-            <div className="my-4 flex items-center justify-center gap-3" aria-hidden="true">
+            <div className="mt-4 flex items-center justify-center gap-3" aria-hidden="true">
               <span className="h-px w-14 bg-grimoire-ornament/40" />
               <span className="text-xs text-grimoire-ornament">✧ ☉ ✧</span>
               <span className="h-px w-14 bg-grimoire-ornament/40" />
             </div>
 
-            {lines.length > 0 && (
-              <div className="space-y-2 text-sm sm:text-[15px] leading-relaxed text-grimoire-ink-body">
-                {lines.map((line, i) => (
-                  <p key={i}>{line}</p>
-                ))}
+            {hasDetails && (
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={() => setIsOpen((prev) => !prev)}
+                  aria-expanded={isOpen}
+                  aria-controls={contentId}
+                  className="inline-flex items-center gap-1.5 cursor-pointer font-mono-hud text-[11px] tracking-[0.16em] uppercase px-3.5 py-1 rounded-full border border-grimoire-ornament/40 bg-grimoire-ornament/10 hover:bg-grimoire-ornament/20 text-grimoire-ink-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700"
+                >
+                  {isOpen ? 'Ocultar detalles ↑' : 'Ver detalles ✧'}
+                </button>
+
+                <div id={contentId}>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="mt-4 pt-4 border-t border-grimoire-ornament/25 space-y-2 text-sm sm:text-[15px] leading-relaxed text-grimoire-ink-body">
+                          {lines.map((line, i) => (
+                            <p key={i}>{line}</p>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               </div>
             )}
           </div>
