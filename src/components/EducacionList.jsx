@@ -250,7 +250,13 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
             <div className="flex-1 h-px bg-gradient-to-r from-grimoire-bronze/35 dark:from-grimoire-gold/30 to-transparent ml-2" />
           </div>
 
-          <div className="grid grid-cols-1 gap-8">
+          <div
+            className={
+              carreras.length > 1
+                ? 'grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch'
+                : 'grid grid-cols-1 gap-8'
+            }
+          >
             {carreras.map((carrera) => (
               <WeatheredDiploma
                 key={carrera.id}

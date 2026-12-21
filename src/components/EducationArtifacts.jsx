@@ -82,7 +82,7 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion }) {
 
   return (
     <article
-      className="relative w-full p-2.5 sm:p-3.5 transition-shadow duration-300"
+      className="relative w-full h-full flex flex-col p-2.5 sm:p-3 transition-shadow duration-300"
       style={{
         backgroundColor: 'var(--book-page)',
         color: 'var(--book-ink)',
@@ -98,8 +98,8 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion }) {
       }}
     >
       {/* Marco doble caligráfico */}
-      <div className="relative rounded-sm border border-grimoire-ornament/55 p-1.5">
-        <div className="relative border border-grimoire-ornament/30 px-6 py-7 sm:px-12 sm:py-9 text-center">
+      <div className="relative flex-1 flex flex-col rounded-sm border border-grimoire-ornament/55 p-1.5">
+        <div className="relative flex-1 flex flex-col justify-center border border-grimoire-ornament/30 px-5 py-7 sm:px-8 sm:py-8 text-center">
           {/* Esquinas caligráficas */}
           <DiplomaCorner className="absolute top-1.5 left-1.5" />
           <DiplomaCorner className="absolute top-1.5 right-1.5 rotate-90" />
@@ -107,13 +107,13 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion }) {
           <DiplomaCorner className="absolute bottom-1.5 right-1.5 rotate-180" />
 
           {/* Contenido centrado */}
-          <div className="relative z-10 max-w-2xl mx-auto">
-            <p className="font-mono-hud text-[11px] tracking-[0.22em] uppercase text-grimoire-ink-label">
+          <div className="relative z-10 max-w-xl mx-auto">
+            <p className="font-mono-hud text-[11px] tracking-[0.20em] uppercase text-grimoire-ink-label">
               {institucion}
               {rango && rango !== 'S/F' ? ` · ${rango}` : ''}
             </p>
 
-            <h4 className="mt-2.5 font-serif-display text-2xl sm:text-3xl font-bold leading-snug text-grimoire-ink">
+            <h4 className="mt-2.5 font-serif-display text-xl sm:text-2xl font-bold leading-snug text-grimoire-ink">
               {titulo}
             </h4>
 
