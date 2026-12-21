@@ -8,8 +8,11 @@ const API_URL = rawApiUrl.replace(/\/+$/, '');
 // el "arranque en frío" de Render (503 / 429 / errores de red).
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
-const REQUEST_TIMEOUT_MS = 8000;
-const RETRY_DELAYS_MS = [1500, 3000, 6000, 10000]; // ~20 s en total
+// Render en plan gratuito puede tardar 15-45 s en despertar de la hibernación.
+// Un timeout muy corto (ej. 8 s) aborta la petición antes de que el servidor termine de levantar.
+const REQUEST_TIMEOUT_MS = 45000;
+const PROFILE_FAST_TIMEOUT_MS = 5000;
+const RETRY_DELAYS_MS = [2000, 5000];
 const RETRYABLE_STATUS = new Set([429, 502, 503, 504]);
 
 const cache = new Map();    // key -> { data, ts }
@@ -27,11 +30,15 @@ const fetchWithTimeout = async (url, options = {}, timeoutMs = REQUEST_TIMEOUT_M
     }
 };
 
-const fetchJsonWithRetry = async (path, errorMessage, retryDelays = RETRY_DELAYS_MS) => {
+const fetchJsonWithRetry = async (
+    path,
+    errorMessage,
+    { retryDelays = RETRY_DELAYS_MS, timeoutMs = REQUEST_TIMEOUT_MS } = {}
+) => {
     let lastError;
     for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
         try {
-            const res = await fetchWithTimeout(`${API_URL}${path}`);
+            const res = await fetchWithTimeout(`${API_URL}${path}`, {}, timeoutMs);
             if (res.ok) {
                 const json = await res.json();
                 return json.data;
@@ -82,10 +89,13 @@ export const invalidateCache = (key) => {
     else cache.clear();
 };
 
-// El perfil intenta el backend rápido (1 reintento corto) y si está dormido cae directo a Supabase.
+// El perfil intenta el backend rápido (5 s) y si está dormido cae directo a Supabase.
 export const getProfile = async () => {
     try {
-        return await fetchJsonWithRetry('/profile', 'Error al cargar perfil', [1200]);
+        return await fetchJsonWithRetry('/profile', 'Error al cargar perfil', {
+            retryDelays: [],
+            timeoutMs: PROFILE_FAST_TIMEOUT_MS,
+        });
     } catch {
         const { data, error } = await supabase
             .from('perfil')
