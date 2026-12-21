@@ -24,18 +24,18 @@ function WaxSealBadge() {
   return (
     <div
       aria-hidden="true"
-      className="relative w-14 h-14 sm:w-16 sm:h-16 shrink-0 select-none"
+      className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 select-none"
     >
       {/* Dos cintas borgoña colgando debajo del lacre */}
       <span
-        className="absolute -bottom-3 left-3 w-3.5 h-7 -rotate-12 rounded-b-sm shadow-sm"
+        className="absolute -bottom-2.5 left-2 w-2.5 h-5 -rotate-12 rounded-b-sm shadow-sm"
         style={{
           background: 'linear-gradient(180deg, #7A1E32 0%, #4E0F1D 100%)',
           clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%)',
         }}
       />
       <span
-        className="absolute -bottom-3 right-3 w-3.5 h-7 rotate-12 rounded-b-sm shadow-sm"
+        className="absolute -bottom-2.5 right-2 w-2.5 h-5 rotate-12 rounded-b-sm shadow-sm"
         style={{
           background: 'linear-gradient(180deg, #8B2239 0%, #581222 100%)',
           clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%)',
@@ -53,7 +53,7 @@ function WaxSealBadge() {
         {/* Anillo interior estampado */}
         <div className="w-[82%] h-[82%] rounded-full border border-grimoire-gold/55 flex items-center justify-center">
           <svg
-            className="w-6 h-6 text-grimoire-gold drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
+            className="w-5 h-5 text-grimoire-gold drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -99,7 +99,7 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion }) {
     >
       {/* Marco doble caligráfico */}
       <div className="relative flex-1 flex flex-col rounded-sm border border-grimoire-ornament/55 p-1.5">
-        <div className="relative flex-1 flex flex-col justify-center border border-grimoire-ornament/30 px-5 py-7 sm:px-8 sm:py-8 text-center">
+        <div className="relative flex-1 flex flex-col justify-center border border-grimoire-ornament/30 px-5 py-5 sm:px-8 sm:py-5 text-center">
           {/* Esquinas caligráficas */}
           <DiplomaCorner className="absolute top-1.5 left-1.5" />
           <DiplomaCorner className="absolute top-1.5 right-1.5 rotate-90" />
@@ -108,24 +108,24 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion }) {
 
           {/* Contenido centrado */}
           <div className="relative z-10 max-w-xl mx-auto">
-            <p className="font-mono-hud text-[11px] tracking-[0.20em] uppercase text-grimoire-ink-label">
+            <p className="font-mono-hud text-[11px] tracking-[0.18em] uppercase text-grimoire-ink-label">
               {institucion}
               {rango && rango !== 'S/F' ? ` · ${rango}` : ''}
             </p>
 
-            <h4 className="mt-2.5 font-serif-display text-xl sm:text-2xl font-bold leading-snug text-grimoire-ink">
+            <h4 className="mt-2 font-serif-display text-lg sm:text-xl font-bold leading-snug text-grimoire-ink">
               {titulo}
             </h4>
 
             {/* Divisor sutil */}
-            <div className="mt-4 flex items-center justify-center gap-3" aria-hidden="true">
-              <span className="h-px w-14 bg-grimoire-ornament/40" />
-              <span className="text-xs text-grimoire-ornament">✧ ☉ ✧</span>
-              <span className="h-px w-14 bg-grimoire-ornament/40" />
+            <div className="mt-2.5 flex items-center justify-center gap-3" aria-hidden="true">
+              <span className="h-px w-12 bg-grimoire-ornament/40" />
+              <span className="text-[11px] text-grimoire-ornament">✧ ☉ ✧</span>
+              <span className="h-px w-12 bg-grimoire-ornament/40" />
             </div>
 
             {hasDetails && (
-              <div className="mt-4">
+              <div className="mt-3">
                 <button
                   type="button"
                   onClick={() => setIsOpen((prev) => !prev)}
@@ -160,7 +160,7 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion }) {
           </div>
 
           {/* Sello de lacre en la esquina inferior derecha */}
-          <div className="mt-6 sm:mt-0 sm:absolute sm:-bottom-5 sm:right-6 flex justify-center">
+          <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-4 sm:right-5 flex justify-center">
             <WaxSealBadge />
           </div>
         </div>

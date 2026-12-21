@@ -381,7 +381,7 @@ function App() {
                     )}
 
                     {activeTab === 'educacion' && (
-                      <TabPanel key="educacion" glow="educacion">
+                      <TabPanel key="educacion" maxWidth="max-w-6xl" glow="educacion">
                         <h2 className="font-serif-display text-2xl md:text-3xl font-semibold mb-8 text-center text-stone-900 dark:text-glow dark:text-white tracking-widest">
                           Educación y Títulos
                         </h2>
