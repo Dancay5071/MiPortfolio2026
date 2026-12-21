@@ -4,7 +4,7 @@ export default function LoaderGlobal() {
   return (
     <div
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center w-screen h-screen"
-      style={{ background: '#0B0914' }}
+      style={{ background: 'var(--bg-canvas)' }}
       aria-label="Cargando aplicación…"
       role="status"
     >

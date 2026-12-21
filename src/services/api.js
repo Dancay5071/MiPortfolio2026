@@ -8,6 +8,7 @@ const API_URL = rawApiUrl.replace(/\/+$/, '');
 // el "arranque en frío" de Render (503 / 429 / errores de red).
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
+const REQUEST_TIMEOUT_MS = 8000;
 const RETRY_DELAYS_MS = [1500, 3000, 6000, 10000]; // ~20 s en total
 const RETRYABLE_STATUS = new Set([429, 502, 503, 504]);
 
@@ -16,11 +17,21 @@ const inFlight = new Map(); // key -> Promise
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const fetchJsonWithRetry = async (path, errorMessage) => {
+const fetchWithTimeout = async (url, options = {}, timeoutMs = REQUEST_TIMEOUT_MS) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+        clearTimeout(timer);
+    }
+};
+
+const fetchJsonWithRetry = async (path, errorMessage, retryDelays = RETRY_DELAYS_MS) => {
     let lastError;
-    for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+    for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
         try {
-            const res = await fetch(`${API_URL}${path}`);
+            const res = await fetchWithTimeout(`${API_URL}${path}`);
             if (res.ok) {
                 const json = await res.json();
                 return json.data;
@@ -28,15 +39,15 @@ const fetchJsonWithRetry = async (path, errorMessage) => {
             lastError = new Error(`${errorMessage} (HTTP ${res.status})`);
             if (!RETRYABLE_STATUS.has(res.status)) throw lastError;
         } catch (err) {
-            // Un 503/429 sin cabeceras CORS llega como TypeError (error de red): también se reintenta.
+            // Un 503/429 sin cabeceras CORS llega como TypeError y un timeout como AbortError: se reintentan.
             lastError = err;
-            const isNetworkError = err instanceof TypeError;
+            const isNetworkError = err instanceof TypeError || err?.name === 'AbortError';
             const isRetryableHttp = /HTTP (429|502|503|504)/.test(err.message || '');
             if (!isNetworkError && !isRetryableHttp) throw err;
         }
-        if (attempt < RETRY_DELAYS_MS.length) {
+        if (attempt < retryDelays.length) {
             const jitter = Math.random() * 400;
-            await sleep(RETRY_DELAYS_MS[attempt] + jitter);
+            await sleep(retryDelays[attempt] + jitter);
         }
     }
     throw lastError;
@@ -71,8 +82,26 @@ export const invalidateCache = (key) => {
     else cache.clear();
 };
 
-// El perfil se edita también directo en Supabase desde Admin: sin caché, solo reintentos.
-export const getProfile = () => cachedGet('profile', '/profile', 'Error al cargar perfil', { ttl: 0 });
+// El perfil intenta el backend rápido (1 reintento corto) y si está dormido cae directo a Supabase.
+export const getProfile = async () => {
+    try {
+        return await fetchJsonWithRetry('/profile', 'Error al cargar perfil', [1200]);
+    } catch {
+        const { data, error } = await supabase
+            .from('perfil')
+            .select('*')
+            .limit(1)
+            .maybeSingle();
+        if (error || !data) throw error || new Error('Error al cargar perfil');
+        return {
+            name: data.nombre || data.name,
+            title: data.titulo || data.title,
+            url_foto: data.url_foto || '',
+            cv_url: data.cv_url || '',
+            has_cv: Boolean(data.cv_url),
+        };
+    }
+};
 export const getProjects = () => cachedGet('projects', '/projects', 'Error al cargar proyectos');
 export const getExperience = () => cachedGet('experience', '/experience', 'Error al cargar experiencia');
 export const getEducation = () => cachedGet('education', '/education', 'Error al cargar educación');

@@ -268,13 +268,20 @@ function App() {
 
 
   useEffect(() => {
+    let active = true;
+
+    // Nunca bloquear la pantalla inicial más de 1.2 s si el backend está dormido o lento
+    const maxLoaderTimer = setTimeout(() => {
+      if (active) setIsLoading(false);
+    }, 1200);
+
     async function fetchProfile() {
       try {
         const data = await getProfile();
-        if (data) {
+        if (active && data) {
           setProfile({
-            name: data.name || 'Daniela Cabrera',
-            title: data.title || 'Técnica en Programación & Desarrolladora de Software',
+            name: data.name || data.nombre || 'Daniela Cabrera',
+            title: data.title || data.titulo || 'Técnica en Programación & Desarrolladora de Software',
             url_foto: data.url_foto || '',
             cv_url: data.cv_url || '',
             has_cv: data.has_cv !== undefined ? Boolean(data.has_cv) : Boolean(data.cv_url),
@@ -283,10 +290,16 @@ function App() {
       } catch (err) {
         console.error("Error cargando perfil desde el backend:", err);
       } finally {
-        setIsLoading(false);
+        clearTimeout(maxLoaderTimer);
+        if (active) setIsLoading(false);
       }
     }
     fetchProfile();
+
+    return () => {
+      active = false;
+      clearTimeout(maxLoaderTimer);
+    };
   }, []);
 
   useEffect(() => {
