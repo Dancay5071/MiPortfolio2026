@@ -247,12 +247,25 @@ function App() {
     if (typeof window === 'undefined') return;
     const STORAGE_KEY = 'portfolio_visited_v2';
 
+    const isLocalhost = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+    const isAutomated =
+      Boolean(navigator.webdriver) ||
+      /bot|crawler|spider|headless|puppeteer|playwright|lighthouse/i.test(navigator.userAgent || '');
+
     (async () => {
       try {
-        //Registra la visita solo si es nueva en este navegador
-        if (!localStorage.getItem(STORAGE_KEY)) {
-          await recordVisit();
-          localStorage.setItem(STORAGE_KEY, 'true');
+        // Solo registra visitas reales en producción (excluye localhost, agentes y bots)
+        if (!isLocalhost && !isAutomated) {
+          let alreadyVisited = true;
+          try {
+            alreadyVisited = Boolean(localStorage.getItem(STORAGE_KEY));
+            if (!alreadyVisited) {
+              await recordVisit();
+              localStorage.setItem(STORAGE_KEY, 'true');
+            }
+          } catch {
+            // Si localStorage está bloqueado (ej. Simple Browser / iframe), no duplicar visitas
+          }
         }
 
         // Consulta siempre el total para mostrarlo en el footer
