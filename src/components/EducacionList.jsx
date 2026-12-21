@@ -1,7 +1,11 @@
 import { useState, useEffect, useMemo } from 'react';
 import { getEducation, peekCache } from '../services/api';
 import LoadError from './LoadError';
-import ParchmentScroll from './ParchmentScroll';
+import {
+  WeatheredDiploma,
+  FormationCertificate,
+  CourseRegistryItem,
+} from './EducationArtifacts';
 
 const MESES = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
 
@@ -125,27 +129,42 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
     [data]
   );
 
-  // Skeletons de Carga estilo Pergamino
+  // Skeletons de Carga jerárquicos (Diploma + Cédulas + Registro)
   if (loading) {
     return (
-      <div className="w-full space-y-6 py-4">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="animate-pulse" style={{ animationDelay: `${i * 0.1}s` }} aria-hidden="true">
-            <div className="h-3 w-full rounded-full bg-grimoire-bronze-dark/45" />
-            <div className="mx-1.5 px-5 py-4 border-x border-grimoire-ornament/30 bg-grimoire-paper/65 dark:bg-grimoire-paper/20 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-4 flex-1">
-                <div className="w-11 h-11 rounded-full bg-grimoire-ornament/35 shrink-0" />
-                <div className="space-y-2 flex-1 max-w-md">
-                  <div className="h-2.5 w-24 bg-grimoire-ornament/30 rounded-full" />
-                  <div className="h-4 w-3/4 bg-grimoire-ornament/35 rounded" />
-                  <div className="h-3 w-1/2 bg-grimoire-ornament/25 rounded" />
-                </div>
+      <div className="w-full space-y-10 py-4 animate-pulse" aria-hidden="true">
+        {/* Skeleton Diploma */}
+        <div className="w-full rounded-lg border border-grimoire-ornament/35 bg-grimoire-paper/65 dark:bg-grimoire-paper/20 p-8 sm:p-10 flex flex-col items-center gap-3">
+          <div className="h-3 w-44 bg-grimoire-ornament/30 rounded-full" />
+          <div className="h-7 w-3/4 max-w-md bg-grimoire-ornament/35 rounded" />
+          <div className="h-3.5 w-2/3 max-w-sm bg-grimoire-ornament/25 rounded" />
+        </div>
+
+        {/* Skeleton Cédulas */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {Array.from({ length: 2 }).map((_, i) => (
+            <div
+              key={i}
+              className="rounded-2xl border border-grimoire-bronze/25 dark:border-grimoire-silver/20 bg-grimoire-ivory/65 dark:bg-grimoire-obsidian/65 p-5 flex items-center gap-3.5"
+            >
+              <div className="w-10 h-10 rounded-full bg-black/10 dark:bg-white/10 shrink-0" />
+              <div className="space-y-2 flex-1">
+                <div className="h-4 w-3/4 bg-black/10 dark:bg-white/10 rounded" />
+                <div className="h-3 w-1/2 bg-black/10 dark:bg-white/5 rounded" />
               </div>
-              <div className="h-6 w-24 rounded-full bg-grimoire-ornament/25 shrink-0" />
             </div>
-            <div className="h-3 w-full rounded-full bg-grimoire-bronze-dark/45" />
-          </div>
-        ))}
+          ))}
+        </div>
+
+        {/* Skeleton Registro de Cursos */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="border-b border-grimoire-bronze/20 dark:border-grimoire-gold/15 pb-3.5 space-y-2">
+              <div className="h-4 w-4/5 bg-black/10 dark:bg-white/10 rounded" />
+              <div className="h-3 w-1/2 bg-black/10 dark:bg-white/5 rounded" />
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
@@ -212,66 +231,59 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
     );
   }
 
-  // ─── MODO PÚBLICO ───
+  // ─── MODO PÚBLICO (Jerarquía en 3 niveles) ───
   return (
     <div className="w-full space-y-12">
-      {/* ─── SECCIÓN 1: CARRERAS TRONCALES ─── */}
+      {/* ─── NIVEL 1: CARRERAS (Diploma Antiguo Envejecido) ─── */}
       {carreras.length > 0 && (
-        <section aria-labelledby="heading-carreras" className="space-y-4">
+        <section aria-labelledby="heading-carreras" className="space-y-5">
           <div className="flex items-center gap-3">
-            <span className="text-violet-600 dark:text-violet-400 text-base dark:drop-shadow-[0_0_8px_rgba(139,92,246,0.6)]" aria-hidden="true">
+            <span className="text-grimoire-bronze-dark dark:text-grimoire-gold text-sm" aria-hidden="true">
               ◊
             </span>
-            <div>
-              <h3
-                id="heading-carreras"
-                className="font-serif text-lg md:text-xl text-stone-900 dark:text-white font-semibold tracking-wide uppercase"
-              >
-                Carreras
-              </h3>
-            </div>
-            <div className="flex-1 h-px bg-gradient-to-r from-violet-500/30 to-transparent ml-2" />
+            <h3
+              id="heading-carreras"
+              className="font-mono-hud text-xs md:text-sm text-stone-800 dark:text-grimoire-gold font-semibold tracking-[0.22em] uppercase"
+            >
+              Carreras
+            </h3>
+            <div className="flex-1 h-px bg-gradient-to-r from-grimoire-bronze/35 dark:from-grimoire-gold/30 to-transparent ml-2" />
           </div>
 
-          <div className="grid grid-cols-1 gap-5">
-            {carreras.map((carrera, idx) => (
-              <ParchmentScroll
+          <div className="grid grid-cols-1 gap-8">
+            {carreras.map((carrera) => (
+              <WeatheredDiploma
                 key={carrera.id}
-                tipo={carrera.tipo}
                 titulo={carrera.titulo}
                 institucion={carrera.institucion}
                 rango={carrera.rango}
                 descripcion={carrera.descripcion}
-                defaultOpen={idx === 0}
               />
             ))}
           </div>
         </section>
       )}
 
-      {/* ─── SECCIÓN 2: FORMACIÓN PROFESIONAL ─── */}
+      {/* ─── NIVEL 2: FORMACIÓN PROFESIONAL (Cédulas Editoriales) ─── */}
       {formacion.length > 0 && (
-        <section aria-labelledby="heading-formacion" className="space-y-4">
+        <section aria-labelledby="heading-formacion" className="space-y-5">
           <div className="flex items-center gap-3">
-            <span className="text-fuchsia-700 dark:text-fuchsia-400 text-base dark:drop-shadow-[0_0_8px_rgba(217,70,239,0.5)]" aria-hidden="true">
+            <span className="text-grimoire-slate-dark dark:text-grimoire-silver text-sm" aria-hidden="true">
               ◊
             </span>
-            <div>
-              <h3
-                id="heading-formacion"
-                className="font-serif text-lg md:text-xl text-stone-900 dark:text-white font-semibold tracking-wide uppercase"
-              >
-                Formación Profesional
-              </h3>
-            </div>
-            <div className="flex-1 h-px bg-gradient-to-r from-fuchsia-500/30 to-transparent ml-2" />
+            <h3
+              id="heading-formacion"
+              className="font-mono-hud text-xs md:text-sm text-stone-800 dark:text-grimoire-silver font-semibold tracking-[0.22em] uppercase"
+            >
+              Formación Profesional
+            </h3>
+            <div className="flex-1 h-px bg-gradient-to-r from-grimoire-slate/35 dark:from-grimoire-silver/30 to-transparent ml-2" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
             {formacion.map((fp) => (
-              <ParchmentScroll
+              <FormationCertificate
                 key={fp.id}
-                tipo={fp.tipo}
                 titulo={fp.titulo}
                 institucion={fp.institucion}
                 rango={fp.rango}
@@ -282,29 +294,26 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
         </section>
       )}
 
-      {/* ─── SECCIÓN 3: CURSOS Y CERTIFICACIONES─── */}
+      {/* ─── NIVEL 3: CURSOS Y CERTIFICACIONES (Registro de Sellos) ─── */}
       {cursos.length > 0 && (
         <section aria-labelledby="heading-cursos" className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="text-indigo-700 dark:text-indigo-400 text-base dark:drop-shadow-[0_0_8px_rgba(165,180,252,0.4)]" aria-hidden="true">
+            <span className="text-grimoire-bronze-dark dark:text-grimoire-gold text-sm" aria-hidden="true">
               ◊
             </span>
-            <div>
-              <h3
-                id="heading-cursos"
-                className="font-serif text-lg md:text-xl text-stone-900 dark:text-white font-semibold tracking-wide uppercase"
-              >
-                Cursos & Certificaciones
-              </h3>
-            </div>
-            <div className="flex-1 h-px bg-gradient-to-r from-indigo-500/30 to-transparent ml-2" />
+            <h3
+              id="heading-cursos"
+              className="font-mono-hud text-xs md:text-sm text-stone-800 dark:text-grimoire-gold font-semibold tracking-[0.22em] uppercase"
+            >
+              Cursos & Certificaciones
+            </h3>
+            <div className="flex-1 h-px bg-gradient-to-r from-grimoire-bronze/35 dark:from-grimoire-gold/30 to-transparent ml-2" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
             {cursos.map((curso) => (
-              <ParchmentScroll
+              <CourseRegistryItem
                 key={curso.id}
-                tipo={curso.tipo}
                 titulo={curso.titulo}
                 institucion={curso.institucion}
                 rango={curso.rango}
