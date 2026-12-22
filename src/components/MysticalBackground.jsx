@@ -7,9 +7,19 @@ export default function MysticalBackground() {
       aria-hidden="true"
     >
 
-      {/* Fallback para móviles */}
+      {/* Halo solar cálido exclusivo del Modo Claro (Manuscrito Solar) */}
       <div
-        className="absolute inset-0 md:hidden opacity-40 dark:opacity-100"
+        className="absolute inset-0 opacity-100 dark:opacity-0 transition-opacity duration-500"
+        style={{
+          background:
+            'radial-gradient(ellipse at 20% 10%, rgba(212, 180, 131, 0.16) 0%, transparent 55%), radial-gradient(ellipse at 85% 85%, rgba(180, 136, 68, 0.10) 0%, transparent 55%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Fallback para móviles (Modo Oscuro) */}
+      <div
+        className="absolute inset-0 md:hidden opacity-0 dark:opacity-100 transition-opacity duration-500"
         style={{
           background: 'radial-gradient(ellipse at top, rgba(109, 40, 217, 0.15) 0%, transparent 60%), radial-gradient(ellipse at bottom, rgba(30, 27, 75, 0.2) 0%, transparent 60%)'
         }}
@@ -17,7 +27,7 @@ export default function MysticalBackground() {
       />
 
       <div
-        className="hidden md:block absolute rounded-full opacity-25 dark:opacity-100 motion-reduce:animate-none"
+        className="hidden md:block absolute rounded-full opacity-0 dark:opacity-100 transition-opacity duration-500 motion-reduce:animate-none"
         style={{
           width: '65vw',
           height: '65vw',
@@ -33,7 +43,7 @@ export default function MysticalBackground() {
       />
 
       <div
-        className="hidden md:block absolute rounded-full opacity-25 dark:opacity-100 motion-reduce:animate-none"
+        className="hidden md:block absolute rounded-full opacity-0 dark:opacity-100 transition-opacity duration-500 motion-reduce:animate-none"
         style={{
           width: '70vw',
           height: '70vw',
@@ -49,7 +59,7 @@ export default function MysticalBackground() {
       />
 
       <div
-        className="hidden md:block absolute rounded-full motion-reduce:animate-none"
+        className="hidden md:block absolute rounded-full opacity-0 dark:opacity-100 transition-opacity duration-500 motion-reduce:animate-none"
         style={{
           width: '50vw',
           height: '50vw',
@@ -65,7 +75,7 @@ export default function MysticalBackground() {
       />
 
       <div
-        className="hidden md:block absolute rounded-full motion-reduce:animate-none"
+        className="hidden md:block absolute rounded-full opacity-0 dark:opacity-100 transition-opacity duration-500 motion-reduce:animate-none"
         style={{
           width: '80vw',
           height: '80vw',

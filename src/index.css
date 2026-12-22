@@ -26,6 +26,8 @@
     --book-page-edge: #C2AC84;
     --book-ink: #241A14;
     --book-ink-muted: #4A382B;
+    --mouse-glow-outer: radial-gradient(circle, rgba(109,40,217,0.13) 0%, rgba(139,92,246,0.07) 35%, rgba(165,180,252,0.04) 60%, transparent 75%);
+    --mouse-glow-core: radial-gradient(circle, rgba(196,181,253,0.10) 0%, rgba(165,180,252,0.05) 45%, transparent 75%);
 
     font-family: 'Inter', system-ui, sans-serif;
   }
@@ -51,6 +53,8 @@
     --book-page-edge: #E5D9C3;
     --book-ink: #241A14;
     --book-ink-muted: #4A382B;
+    --mouse-glow-outer: radial-gradient(circle, rgba(180,132,64,0.09) 0%, rgba(212,180,131,0.05) 40%, transparent 72%);
+    --mouse-glow-core: radial-gradient(circle, rgba(212,180,131,0.11) 0%, rgba(156,122,68,0.04) 45%, transparent 72%);
   }
 
   /* Mobile */
@@ -80,6 +84,28 @@
   background: var(--bg-surface);
   border: 1px solid rgba(156, 122, 68, 0.22);
   box-shadow: 0 10px 30px rgba(36, 26, 20, 0.08);
+}
+
+/* Halos cálidos dorados en Modo Claro (en vez de manchas violetas/fucsia) */
+[data-theme="light"] .ambient-orb--violet-main,
+[data-theme="light"] .ambient-orb--violet-soft,
+[data-theme="light"] .ambient-orb--fuchsia,
+[data-theme="light"] .ambient-orb--fuchsia-soft,
+[data-theme="light"] .ambient-orb--cyan {
+  background: radial-gradient(ellipse at center,
+      rgba(196, 152, 84, 0.09) 0%,
+      rgba(212, 180, 131, 0.04) 45%,
+      transparent 70%);
+}
+
+[data-theme="light"] .neon-orbit-line {
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(156, 122, 68, 0.35) 25%,
+      rgba(180, 136, 68, 0.65) 50%,
+      rgba(156, 122, 68, 0.35) 75%,
+      transparent);
+  filter: blur(0.3px) drop-shadow(0 0 3px rgba(156, 122, 68, 0.25));
 }
 
 .glass-panel-blur {

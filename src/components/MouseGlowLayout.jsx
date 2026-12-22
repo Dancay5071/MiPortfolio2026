@@ -99,7 +99,7 @@ export default function MouseGlowLayout({ children, className = '' }) {
               zIndex: -10,
               width: `${GLOW_SIZE}px`,
               height: `${GLOW_SIZE}px`,
-              background: 'radial-gradient(circle, rgba(109,40,217,0.13) 0%, rgba(139,92,246,0.07) 35%, rgba(165,180,252,0.04) 60%, transparent 75%)',
+              background: 'var(--mouse-glow-outer)',
               filter: 'blur(72px)',
               opacity: visible ? 1 : 0,
             }}
@@ -113,7 +113,7 @@ export default function MouseGlowLayout({ children, className = '' }) {
               zIndex: -9,
               width: `${CORE_SIZE}px`,
               height: `${CORE_SIZE}px`,
-              background: 'radial-gradient(circle, rgba(196,181,253,0.10) 0%, rgba(165,180,252,0.05) 45%, transparent 75%)',
+              background: 'var(--mouse-glow-core)',
               filter: 'blur(32px)',
               opacity: visible ? 1 : 0,
             }}
