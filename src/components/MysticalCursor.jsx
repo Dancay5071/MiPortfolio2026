@@ -85,15 +85,20 @@ export default function MysticalCursor() {
         style={{ opacity: isVisible && !isTextElement ? 1 : 0 }}
         aria-hidden="true"
       >
-        {/* Punto central con alta visibilidad y contraste */}
+        {/* Punto central con alta visibilidad y contraste en ambos modos */}
         <div
           ref={dotRef}
-          className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.9),0_0_15px_rgba(167,139,250,0.8)] will-change-transform"
+          className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-grimoire-ink shadow-[0_0_6px_rgba(36,26,20,0.35)] dark:bg-white dark:shadow-[0_0_8px_rgba(255,255,255,0.9),0_0_15px_rgba(167,139,250,0.8)] will-change-transform"
         />
 
         {/* Aura magnética exterior */}
         <motion.div
-          className="fixed top-0 left-0 rounded-full pointer-events-none will-change-transform"
+          className={[
+            'fixed top-0 left-0 rounded-full pointer-events-none will-change-transform border backdrop-blur-[1px] transition-[border-color,background-color,box-shadow] duration-200',
+            isHovering
+              ? 'border-grimoire-ink/80 bg-grimoire-bronze/20 shadow-[0_0_16px_rgba(156,122,68,0.28)] dark:border-violet-200/85 dark:bg-purple-500/15 dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]'
+              : 'border-grimoire-bronze/75 bg-grimoire-bronze/10 shadow-none dark:border-violet-300/45 dark:bg-purple-500/[0.04]',
+          ].join(' ')}
           style={{
             x: auraX,
             y: auraY,
@@ -101,18 +106,12 @@ export default function MysticalCursor() {
             translateY: '-50%',
             width: '2.2rem',
             height: '2.2rem',
-            border: '1px solid rgba(192, 132, 252, 0.45)',
-            backgroundColor: isHovering ? 'rgba(168, 85, 247, 0.12)' : 'rgba(168, 85, 247, 0.04)',
-            backdropFilter: 'blur(1px)',
           }}
           animate={{
             scale: isHovering ? 1.7 : 1,
-            borderColor: isHovering ? 'rgba(216, 180, 254, 0.85)' : 'rgba(192, 132, 252, 0.45)',
-            boxShadow: isHovering ? '0 0 20px rgba(168, 85, 247, 0.25)' : 'none',
           }}
           transition={{
             scale: { type: 'spring', stiffness: 260, damping: 20 },
-            borderColor: { duration: 0.2 }
           }}
         />
       </div>
