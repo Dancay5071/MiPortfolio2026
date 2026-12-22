@@ -145,12 +145,12 @@ export function MysticButton({
     ].join(' '),
 
     solid: [
-      'border border-violet-700/40 dark:border-violet-400/30',
-      'text-white dark:text-violet-100',
-      'bg-gradient-to-br from-violet-700 to-indigo-700 dark:from-violet-900/50 dark:to-indigo-900/40',
-      'hover:from-violet-800 hover:to-indigo-800 dark:hover:from-violet-800/60 dark:hover:to-indigo-800/50',
-      'hover:border-violet-500/60 dark:hover:border-violet-300/50',
-      'hover:shadow-[0_6px_20px_rgba(91,33,182,0.28)] dark:hover:shadow-[0_0_24px_rgba(139,92,246,0.22),0_0_50px_rgba(139,92,246,0.08)]',
+      'border border-grimoire-bronze/60 dark:border-violet-400/30',
+      'text-grimoire-ivory dark:text-violet-100',
+      'bg-grimoire-ink hover:bg-grimoire-ink-soft dark:bg-gradient-to-br dark:from-violet-900/50 dark:to-indigo-900/40',
+      'dark:hover:from-violet-800/60 dark:hover:to-indigo-800/50',
+      'hover:border-grimoire-gold dark:hover:border-violet-300/50',
+      'hover:shadow-[0_8px_22px_rgba(36,26,20,0.24)] dark:hover:shadow-[0_0_24px_rgba(139,92,246,0.22),0_0_50px_rgba(139,92,246,0.08)]',
     ].join(' '),
 
     danger: [

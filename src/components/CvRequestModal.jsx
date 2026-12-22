@@ -153,7 +153,7 @@ export default function CvRequestModal({ isOpen, onClose }) {
                       href={cvUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-violet-700 via-indigo-700 to-violet-800 dark:from-violet-900/60 dark:via-indigo-900/50 dark:to-violet-900/60 hover:from-violet-800 hover:to-indigo-800 border border-violet-600/40 dark:border-violet-400/40 hover:border-amber-300/60 text-xs font-semibold tracking-[0.2em] uppercase text-white shadow-[0_6px_20px_rgba(91,33,182,0.25)] dark:shadow-[0_0_20px_rgba(139,92,246,0.2)] transition-all duration-300"
+                      className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-grimoire-ink hover:bg-grimoire-ink-soft dark:bg-gradient-to-r dark:from-violet-900/60 dark:via-indigo-900/50 dark:to-violet-900/60 dark:hover:from-violet-800/80 dark:hover:to-indigo-800/70 border border-grimoire-bronze/60 dark:border-violet-400/40 hover:border-grimoire-gold dark:hover:border-amber-300/60 text-xs font-semibold tracking-[0.2em] uppercase text-grimoire-ivory dark:text-white shadow-[0_8px_22px_rgba(36,26,20,0.22)] dark:shadow-[0_0_20px_rgba(139,92,246,0.2)] transition-all duration-300"
                     >
                       <span>ABRIR CV AHORA</span>
                       <span className="text-amber-200 dark:text-amber-300 text-sm">↗</span>
@@ -258,7 +258,7 @@ export default function CvRequestModal({ isOpen, onClose }) {
                     <button
                       type="submit"
                       disabled={status === 'submitting'}
-                      className="mt-3 w-full bg-gradient-to-r from-violet-700 via-indigo-700 to-violet-800 dark:from-violet-900/50 dark:via-indigo-900/40 dark:to-violet-900/50 hover:from-violet-800 hover:to-indigo-800 border border-violet-600/40 dark:border-violet-400/35 hover:border-amber-300/60 text-xs tracking-[0.22em] text-white py-3.5 rounded-xl shadow-[0_6px_20px_rgba(91,33,182,0.22)] dark:shadow-[0_0_20px_rgba(139,92,246,0.15)] transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                      className="mt-3 w-full bg-grimoire-ink hover:bg-grimoire-ink-soft dark:bg-gradient-to-r dark:from-violet-900/50 dark:via-indigo-900/40 dark:to-violet-900/50 dark:hover:from-violet-800/60 dark:hover:to-indigo-800/50 border border-grimoire-bronze/60 dark:border-violet-400/35 hover:border-grimoire-gold dark:hover:border-amber-300/60 text-xs tracking-[0.22em] text-grimoire-ivory dark:text-white py-3.5 rounded-xl shadow-[0_8px_22px_rgba(36,26,20,0.22)] dark:shadow-[0_0_20px_rgba(139,92,246,0.15)] transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                     >
                       {status === 'submitting' ? (
                         <>

@@ -201,7 +201,6 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
                 description={p.description}
                 imageUrl={getImgUrl(p)}
                 tags={p.tech_stack}
-                hasDemo={Boolean(p.demo_url)}
                 onClick={() => setSelectedIndex(index)}
               />
             ))}
@@ -251,7 +250,7 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
 
           <div className="flex items-center gap-2.5 shrink-0">
             <button
-              className="px-3 py-1.5 text-[10px] font-sans-body tracking-[0.15em] uppercase text-violet-900 dark:text-indigo-200/90 bg-violet-700/10 dark:bg-indigo-950/40 hover:bg-violet-700/20 dark:hover:bg-indigo-900/50 border border-violet-700/30 dark:border-indigo-400/25 hover:border-violet-700/60 dark:hover:border-indigo-300/60 rounded-lg transition-all duration-150 active:scale-95 cursor-pointer shadow-sm"
+              className="px-3 py-1.5 text-[10px] font-sans-body tracking-[0.15em] uppercase text-grimoire-ink dark:text-indigo-200/90 bg-grimoire-bronze/15 dark:bg-indigo-950/40 hover:bg-grimoire-bronze/25 dark:hover:bg-indigo-900/50 border border-grimoire-bronze/40 dark:border-indigo-400/25 hover:border-grimoire-bronze/75 dark:hover:border-indigo-300/60 rounded-lg transition-all duration-150 active:scale-95 cursor-pointer shadow-sm"
               onClick={() => onEdit(p)}
               type="button"
             >

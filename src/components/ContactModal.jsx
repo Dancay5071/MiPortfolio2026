@@ -189,7 +189,7 @@ export default function ContactModal({ isOpen, onClose }) {
                     <button
                       type="submit"
                       disabled={status === 'submitting'}
-                      className="mt-4 w-full bg-violet-700 hover:bg-violet-800 dark:bg-white/10 dark:hover:bg-white/15 border border-violet-700/40 dark:border-white/20 hover:border-amber-300/60 text-xs tracking-[0.2em] text-white py-3.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                      className="mt-4 w-full bg-grimoire-ink hover:bg-grimoire-ink-soft dark:bg-white/10 dark:hover:bg-white/15 border border-grimoire-bronze/60 dark:border-white/20 hover:border-grimoire-gold dark:hover:border-amber-200/50 text-xs tracking-[0.2em] text-grimoire-ivory dark:text-white py-3.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                     >
                       {status === 'submitting' ? (
                         <>

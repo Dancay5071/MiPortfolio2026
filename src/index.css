@@ -149,21 +149,6 @@
   }
 }
 
-/* Chispas mágicas al hacer clic (MysticalCursor) */
-@keyframes mystic-spark-burst {
-  0% {
-    transform: translate3d(-50%, -50%, 0) scale(0.4) rotate(0deg);
-    opacity: 1;
-  }
-  70% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate3d(calc(-50% + var(--spark-dx, 0px)), calc(-50% + var(--spark-dy, 0px)), 0) scale(1.1) rotate(45deg);
-    opacity: 0;
-  }
-}
-
 /* Brillo metálico foil dorado al hacer hover en Cartas de Tarot y Diplomas */
 .mystic-foil-sheen {
   pointer-events: none;

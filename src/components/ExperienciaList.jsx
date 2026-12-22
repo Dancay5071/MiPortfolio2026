@@ -173,6 +173,9 @@ function GrimoireExperienceView({ data }) {
             const chapterNum = toRoman(data.length - index);
             const isCurrent = exp.rango.toLowerCase().includes('actualidad');
             const isFeatured = isCurrent || index === 0;
+            const displayPeriod = isCurrent
+              ? (exp.fecha_inicio ? String(exp.fecha_inicio).trim() : '')
+              : (exp.rango && exp.rango !== 'S/F' ? exp.rango : '');
 
             return (
               <li key={exp.id} className="group relative flex items-start gap-4 sm:gap-6">
@@ -203,17 +206,17 @@ function GrimoireExperienceView({ data }) {
                         ].join(' '),
                   ].join(' ')}
                 >
-                  {/* Cabecera: Capítulo + Fechas + Badge En Curso */}
+                  {/* Cabecera: Capítulo + Fechas + Badge Actualidad */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span className="font-mono-hud text-[11px] tracking-[0.18em] uppercase text-grimoire-bronze-dark dark:text-grimoire-gold">
                       Capítulo {chapterNum}
-                      {exp.rango && exp.rango !== 'S/F' ? ` · ${exp.rango}` : ''}
+                      {displayPeriod ? ` · ${displayPeriod}` : ''}
                     </span>
 
                     {isCurrent && (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono-hud text-[11px] tracking-[0.14em] uppercase border border-grimoire-bronze/45 dark:border-grimoire-gold/45 bg-grimoire-bronze/10 dark:bg-grimoire-gold/10 text-grimoire-bronze-dark dark:text-grimoire-gold">
                         <span aria-hidden="true">☉</span>
-                        En curso
+                        Actualidad
                       </span>
                     )}
                   </div>
@@ -369,7 +372,7 @@ export default function ExperienciaList({ isAdmin = false, onEdit, onDelete }) {
 
           <div className="flex items-center gap-2.5 shrink-0">
             <button
-              className="px-3 py-1.5 text-[10px] font-sans-body tracking-[0.15em] uppercase text-violet-900 dark:text-indigo-200/90 bg-violet-700/10 dark:bg-indigo-950/40 hover:bg-violet-700/20 dark:hover:bg-indigo-900/50 border border-violet-700/30 dark:border-indigo-400/25 hover:border-violet-700/60 dark:hover:border-indigo-300/60 rounded-lg transition-all duration-150 active:scale-95 cursor-pointer shadow-sm"
+              className="px-3 py-1.5 text-[10px] font-sans-body tracking-[0.15em] uppercase text-grimoire-ink dark:text-indigo-200/90 bg-grimoire-bronze/15 dark:bg-indigo-950/40 hover:bg-grimoire-bronze/25 dark:hover:bg-indigo-900/50 border border-grimoire-bronze/40 dark:border-indigo-400/25 hover:border-grimoire-bronze/75 dark:hover:border-indigo-300/60 rounded-lg transition-all duration-150 active:scale-95 cursor-pointer shadow-sm"
               onClick={() => onEdit(exp)}
               type="button"
             >

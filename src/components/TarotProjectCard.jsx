@@ -125,12 +125,6 @@ export function FeaturedTarotProject({
                     {glyph} {category}
                   </span>
                 )}
-                {demoUrl && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono-hud tracking-wider uppercase border border-emerald-700/30 dark:border-emerald-400/30 bg-emerald-700/10 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" aria-hidden="true" />
-                    En vivo
-                  </span>
-                )}
               </div>
             </div>
 
@@ -167,7 +161,7 @@ export function FeaturedTarotProject({
                   href={demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-violet-700 hover:bg-violet-800 dark:bg-grimoire-gold dark:hover:bg-grimoire-cream text-white dark:text-grimoire-obsidian transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-grimoire-ink hover:bg-grimoire-ink-soft dark:bg-grimoire-gold dark:hover:bg-grimoire-cream text-grimoire-ivory dark:text-grimoire-obsidian transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                 >
                   <span>Ver Demo</span>
                   <span aria-hidden="true">↗</span>
@@ -209,7 +203,6 @@ export default function TarotProjectCard({
   description,
   imageUrl,
   tags = [],
-  hasDemo = false,
   onClick,
 }) {
   const [imgLoaded, setImgLoaded] = useState(false);
@@ -241,21 +234,14 @@ export default function TarotProjectCard({
         <TarotCorner className="absolute bottom-1.5 left-1.5 -rotate-90" />
         <TarotCorner className="absolute bottom-1.5 right-1.5 rotate-180" />
 
-        {/* Encabezado: Cartela Romana centrada + indicador En vivo */}
+        {/* Encabezado: Cartela Romana + Categoría */}
         <div className="relative z-10 flex items-center justify-between gap-2 text-[11px] font-mono-hud tracking-[0.18em] uppercase px-2">
           <span className="text-grimoire-bronze-dark dark:text-grimoire-gold font-semibold">
             — {toRoman(index)} —
           </span>
-          {hasDemo ? (
-            <span className="inline-flex items-center gap-1.5 text-emerald-800 dark:text-emerald-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" aria-hidden="true" />
-              En vivo
-            </span>
-          ) : (
-            <span className="text-stone-600 dark:text-indigo-200/75 truncate">
-              {category}
-            </span>
-          )}
+          <span className="text-stone-600 dark:text-indigo-200/75 truncate">
+            {category}
+          </span>
         </div>
 
         {/* Ventana arqueada celestial */}

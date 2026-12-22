@@ -267,7 +267,7 @@ export default function TarotProjectModal({
                         rel="noopener noreferrer"
                         className={
                           i === 0
-                            ? 'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-[0.16em] uppercase bg-violet-700 hover:bg-violet-800 dark:bg-grimoire-gold dark:hover:bg-grimoire-cream text-white dark:text-grimoire-obsidian transition-colors'
+                            ? 'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-[0.16em] uppercase bg-grimoire-ink hover:bg-grimoire-ink-soft dark:bg-grimoire-gold dark:hover:bg-grimoire-cream text-grimoire-ivory dark:text-grimoire-obsidian transition-colors'
                             : 'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-[0.16em] uppercase border border-grimoire-bronze/45 dark:border-grimoire-gold/40 text-stone-900 dark:text-grimoire-starlight hover:bg-grimoire-bronze/15 dark:hover:bg-white/10 transition-colors'
                         }
                       >

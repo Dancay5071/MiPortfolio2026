@@ -61,12 +61,12 @@ const CX = {
   btnSave: [
     'font-sans-body font-medium text-[10px] tracking-[0.20em] uppercase',
     'px-6 py-2.5 rounded-none',
-    'border border-violet-700/40 dark:border-violet-400/30',
-    'text-white dark:text-violet-100',
-    'bg-gradient-to-br from-violet-700 to-indigo-700 dark:from-violet-900/50 dark:to-indigo-900/40',
-    'hover:from-violet-800 hover:to-indigo-800 dark:hover:from-violet-800/60 dark:hover:to-indigo-800/50',
-    'hover:border-violet-500/60 dark:hover:border-violet-300/50',
-    'hover:shadow-[0_6px_20px_rgba(91,33,182,0.28)] dark:hover:shadow-[0_0_24px_rgba(139,92,246,0.22),0_0_50px_rgba(139,92,246,0.08)]',
+    'border border-grimoire-bronze/60 dark:border-violet-400/30',
+    'text-grimoire-ivory dark:text-violet-100',
+    'bg-grimoire-ink hover:bg-grimoire-ink-soft dark:bg-gradient-to-br dark:from-violet-900/50 dark:to-indigo-900/40',
+    'dark:hover:from-violet-800/60 dark:hover:to-indigo-800/50',
+    'hover:border-grimoire-gold dark:hover:border-violet-300/50',
+    'hover:shadow-[0_8px_22px_rgba(36,26,20,0.24)] dark:hover:shadow-[0_0_24px_rgba(139,92,246,0.22),0_0_50px_rgba(139,92,246,0.08)]',
     'active:scale-[0.97] cursor-pointer',
     'transition-all duration-200 ease-out',
     'disabled:opacity-40 disabled:cursor-not-allowed',
@@ -92,10 +92,10 @@ const CX = {
   btnAdd: [
     'font-sans-body text-[10px] font-medium tracking-[0.20em] uppercase',
     'px-5 py-2 rounded-lg',
-    'border border-violet-700/35 dark:border-indigo-400/30',
-    'text-violet-900 dark:text-indigo-200',
-    'bg-violet-700/10 dark:bg-indigo-950/40 backdrop-blur-sm cursor-pointer',
-    'hover:bg-violet-700/20 hover:border-violet-700/60 dark:hover:bg-indigo-900/40 dark:hover:border-indigo-300/60 dark:hover:text-white',
+    'border border-grimoire-bronze/45 dark:border-indigo-400/30',
+    'text-grimoire-ink dark:text-indigo-200',
+    'bg-grimoire-bronze/15 dark:bg-indigo-950/40 backdrop-blur-sm cursor-pointer',
+    'hover:bg-grimoire-bronze/25 hover:border-grimoire-bronze/75 dark:hover:bg-indigo-900/40 dark:hover:border-indigo-300/60 dark:hover:text-white',
     'dark:hover:shadow-[0_0_20px_rgba(99,102,241,0.25)] hover:scale-[1.02]',
     'active:scale-[0.97]',
     'transition-all duration-150 ease-out',
@@ -115,8 +115,8 @@ const CX = {
   navActive: [
     'flex items-center justify-center md:justify-start gap-2.5',
     'px-4 py-2.5 text-[10px] font-sans-body font-medium tracking-[0.18em] uppercase',
-    'rounded-xl border border-violet-700/40 dark:border-violet-400/40 bg-gradient-to-r from-violet-700 to-indigo-700 dark:from-violet-900/40 dark:to-indigo-900/30 backdrop-blur-md',
-    'text-white dark:text-violet-100 shadow-[0_6px_18px_rgba(91,33,182,0.25)] dark:shadow-[0_0_16px_rgba(139,92,246,0.25)]',
+    'rounded-xl border border-grimoire-bronze/60 dark:border-violet-400/40 bg-grimoire-ink dark:bg-gradient-to-r dark:from-violet-900/40 dark:to-indigo-900/30 backdrop-blur-md',
+    'text-grimoire-ivory dark:text-violet-100 shadow-[0_6px_18px_rgba(36,26,20,0.20)] dark:shadow-[0_0_16px_rgba(139,92,246,0.25)]',
     'whitespace-nowrap cursor-pointer transition-all duration-200',
   ].join(' '),
 
@@ -250,12 +250,13 @@ function CatSaveButton({ isLoading, label, variant = 'violet', className = '' })
         type="submit"
         disabled={isLoading}
         className={[
-          'bg-gradient-to-br from-indigo-900/60 to-violet-900/60 backdrop-blur-md border border-indigo-400/40',
-          'font-serif text-xs uppercase tracking-[0.2em] text-indigo-100 shadow-[0_0_15px_rgba(99,102,241,0.2)]',
+          'bg-grimoire-ink hover:bg-grimoire-ink-soft border border-grimoire-bronze/60 hover:border-grimoire-gold',
+          'dark:bg-gradient-to-br dark:from-indigo-900/60 dark:to-violet-900/60 backdrop-blur-md dark:border-indigo-400/40',
+          'font-serif text-xs uppercase tracking-[0.2em] text-grimoire-ivory dark:text-indigo-100 shadow-[0_6px_18px_rgba(36,26,20,0.20)] dark:shadow-[0_0_15px_rgba(99,102,241,0.2)]',
           'rounded-xl px-7 py-2.5 w-auto md:w-fit cursor-pointer',
           'transition-all duration-200 ease-out hover:scale-[1.02] active:scale-[0.98]',
-          'hover:bg-gradient-to-br hover:from-indigo-800/70 hover:to-violet-800/70 hover:border-amber-300/60 hover:text-amber-100 hover:shadow-[0_0_25px_rgba(251,191,36,0.25)]',
-          'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:border-indigo-400/40 disabled:hover:shadow-none disabled:hover:text-indigo-100',
+          'dark:hover:bg-gradient-to-br dark:hover:from-indigo-800/70 dark:hover:to-violet-800/70 dark:hover:border-amber-300/60 hover:text-amber-100 dark:hover:shadow-[0_0_25px_rgba(251,191,36,0.25)]',
+          'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:border-grimoire-bronze/60 dark:disabled:hover:border-indigo-400/40 disabled:hover:shadow-none disabled:hover:text-grimoire-ivory dark:disabled:hover:text-indigo-100',
           'flex items-center justify-center gap-2',
           className
         ].join(' ')}
@@ -287,7 +288,7 @@ function CatSaveButton({ isLoading, label, variant = 'violet', className = '' })
   ].join(' ');
 
   const variants = {
-    violet: 'bg-violet-600/80 hover:bg-violet-500 text-white border-violet-500/50 hover:shadow-[0_0_16px_rgba(139,92,246,0.5)] hover:scale-[1.02]',
+    violet: 'bg-grimoire-ink hover:bg-grimoire-ink-soft text-grimoire-ivory border-grimoire-bronze/60 hover:border-grimoire-gold dark:bg-violet-600/80 dark:hover:bg-violet-500 dark:text-white dark:border-violet-500/50 dark:hover:shadow-[0_0_16px_rgba(139,92,246,0.5)] hover:scale-[1.02]',
   };
 
   return (
@@ -1197,7 +1198,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
                       className="w-14 h-14 rounded-xl object-cover border border-indigo-400/20 shadow-[0_0_12px_rgba(99,102,241,0.15)]"
                     />
                   )}
-                  <label className="cursor-pointer px-4 py-2 text-[10px] font-sans-body tracking-[0.18em] uppercase rounded-none border border-indigo-400/25 text-indigo-200/80 bg-indigo-900/20 hover:bg-indigo-900/40 hover:border-indigo-300/40 hover:text-indigo-100 hover:shadow-[0_0_15px_rgba(99,102,241,0.15)] transition-all duration-300">
+                  <label className="cursor-pointer px-4 py-2 text-[10px] font-sans-body tracking-[0.18em] uppercase rounded-none border border-grimoire-bronze/50 text-grimoire-ink bg-grimoire-bronze/15 hover:bg-grimoire-bronze/25 hover:border-grimoire-bronze dark:border-indigo-400/25 dark:text-indigo-200/80 dark:bg-indigo-900/20 dark:hover:bg-indigo-900/40 dark:hover:border-indigo-300/40 dark:hover:text-indigo-100 dark:hover:shadow-[0_0_15px_rgba(99,102,241,0.15)] transition-all duration-300">
                     Cambiar Avatar
                     <input
                       type="file"
@@ -1555,7 +1556,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
                           className="w-20 h-14 object-cover rounded-lg border border-indigo-400/20 shadow-[0_0_10px_rgba(99,102,241,0.12)]"
                         />
                       )}
-                      <label className="cursor-pointer px-4 py-2 text-[10px] font-sans-body tracking-[0.18em] uppercase rounded-none border border-indigo-400/25 text-indigo-200/80 bg-indigo-900/20 hover:bg-indigo-900/40 hover:border-indigo-300/40 hover:text-indigo-100 hover:shadow-[0_0_15px_rgba(99,102,241,0.15)] transition-all duration-300">
+                      <label className="cursor-pointer px-4 py-2 text-[10px] font-sans-body tracking-[0.18em] uppercase rounded-none border border-grimoire-bronze/50 text-grimoire-ink bg-grimoire-bronze/15 hover:bg-grimoire-bronze/25 hover:border-grimoire-bronze dark:border-indigo-400/25 dark:text-indigo-200/80 dark:bg-indigo-900/20 dark:hover:bg-indigo-900/40 dark:hover:border-indigo-300/40 dark:hover:text-indigo-100 dark:hover:shadow-[0_0_15px_rgba(99,102,241,0.15)] transition-all duration-300">
                         Cambiar Imagen
                         <input type="file" accept="image/*" onChange={handleProjFileChange} className="hidden" />
                       </label>
