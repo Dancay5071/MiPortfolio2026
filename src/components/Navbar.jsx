@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import MagneticButton from './MagneticButton';
 import { useTheme } from '../hooks/useTheme';
+import ThemeSmokeTransition from './ThemeSmokeTransition';
 
 const VEIL_VARIANTS = {
   hidden: { opacity: 0 },
@@ -338,7 +339,46 @@ function navBtnClass(isActive) {
 export default function Navbar({ activeTab, setActiveTab, session, onContactClick }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { isDark, toggleTheme } = useTheme();
+  const [smokeTransition, setSmokeTransition] = useState(null);
+  const switchTimerRef = useRef(null);
+  const clearTimerRef = useRef(null);
+  const { isDark, setTheme, toggleTheme } = useTheme();
+
+  useEffect(() => {
+    return () => {
+      if (switchTimerRef.current) clearTimeout(switchTimerRef.current);
+      if (clearTimerRef.current) clearTimeout(clearTimerRef.current);
+    };
+  }, []);
+
+  const handleThemeToggle = useCallback((e) => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      toggleTheme();
+      return;
+    }
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.round(rect.left + rect.width / 2);
+    const y = Math.round(rect.top + rect.height / 2);
+    const targetTheme = isDark ? 'light' : 'dark';
+
+    if (switchTimerRef.current) clearTimeout(switchTimerRef.current);
+    if (clearTimerRef.current) clearTimeout(clearTimerRef.current);
+
+    setSmokeTransition({ id: Date.now(), x, y, targetTheme });
+
+    switchTimerRef.current = setTimeout(() => {
+      setTheme(targetTheme);
+    }, 260);
+
+    clearTimerRef.current = setTimeout(() => {
+      setSmokeTransition(null);
+    }, 740);
+  }, [isDark, setTheme, toggleTheme]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -463,7 +503,7 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
             <MagneticButton strength={0.2}>
               <button
                 type="button"
-                onClick={toggleTheme}
+                onClick={handleThemeToggle}
                 aria-label={isDark ? 'Cambiar a Manuscrito Solar (modo claro)' : 'Cambiar a Noche Cósmica (modo oscuro)'}
                 title={isDark ? 'Modo Claro · Manuscrito Solar' : 'Modo Oscuro · Noche Cósmica'}
                 className={[
@@ -529,6 +569,8 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
         setActiveTab={setActiveTab}
         session={session}
       />
+
+      <ThemeSmokeTransition transition={smokeTransition} />
     </>
   );
 }
