@@ -57,6 +57,21 @@ function AmbientGlow({ variant = 'proyectos' }) {
   );
 }
 
+function SectionHeading({ children }) {
+  return (
+    <div className="mb-8 text-center">
+      <h2 className="font-serif-display text-2xl md:text-3xl font-semibold text-grimoire-ink dark:text-glow dark:text-white tracking-widest">
+        {children}
+      </h2>
+      <div className="mt-3 flex items-center justify-center gap-3" aria-hidden="true">
+        <span className="h-px w-16 bg-gradient-to-r from-transparent to-grimoire-bronze/60 dark:to-grimoire-gold/50" />
+        <span className="text-xs text-grimoire-bronze-dark dark:text-grimoire-gold">✧</span>
+        <span className="h-px w-16 bg-gradient-to-l from-transparent to-grimoire-bronze/60 dark:to-grimoire-gold/50" />
+      </div>
+    </div>
+  );
+}
+
 function TabPanel({ children, maxWidth = 'max-w-4xl', className = '', glow = null, padding = 'p-6 md:p-10' }) {
   return (
     <div
@@ -386,27 +401,21 @@ function App() {
 
                     {activeTab === 'experiencia' && (
                       <TabPanel key="experiencia" glow="experiencia">
-                        <h2 className="font-serif-display text-2xl md:text-3xl font-semibold mb-8 text-center text-stone-900 dark:text-glow dark:text-white tracking-widest">
-                          Experiencia Laboral
-                        </h2>
+                        <SectionHeading>Experiencia Laboral</SectionHeading>
                         <ExperienciaList isAdmin={false} />
                       </TabPanel>
                     )}
 
                     {activeTab === 'educacion' && (
                       <TabPanel key="educacion" maxWidth="max-w-6xl" glow="educacion">
-                        <h2 className="font-serif-display text-2xl md:text-3xl font-semibold mb-8 text-center text-stone-900 dark:text-glow dark:text-white tracking-widest">
-                          Educación y Títulos
-                        </h2>
+                        <SectionHeading>Educación y Títulos</SectionHeading>
                         <EducacionList isAdmin={false} />
                       </TabPanel>
                     )}
 
                     {activeTab === 'proyectos' && (
                       <TabPanel key="proyectos" maxWidth="max-w-5xl" glow="proyectos">
-                        <h2 className="font-serif-display text-2xl md:text-3xl font-semibold mb-8 text-center text-stone-900 dark:text-glow dark:text-white tracking-widest">
-                          Mis Proyectos
-                        </h2>
+                        <SectionHeading>Mis Proyectos</SectionHeading>
                         <ProjectList isAdmin={false} />
                       </TabPanel>
                     )}

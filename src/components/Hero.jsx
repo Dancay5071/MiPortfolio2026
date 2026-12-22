@@ -32,40 +32,40 @@ function AvatarFrame({ imgUrl, name }) {
       <div
         className={[
           'hidden md:block absolute rounded-full pointer-events-none',
-          'bg-fuchsia-900/20 blur-3xl',
+          'bg-grimoire-bronze/20 dark:bg-fuchsia-900/20 blur-3xl',
           'inset-[-20px]',
           'transition-[opacity,inset] duration-[2000ms] ease-in-out',
-          'group-hover:inset-[-36px] group-hover:bg-fuchsia-800/28',
+          'group-hover:inset-[-36px] group-hover:bg-grimoire-bronze/30 dark:group-hover:bg-fuchsia-800/28',
         ].join(' ')}
         aria-hidden="true"
       />
 
       <div
-        className="hidden md:block absolute inset-[-6px] rounded-full border border-indigo-300/10 animate-[glow-spin_24s_linear_infinite] motion-reduce:animate-none pointer-events-none transition-[border-color] duration-[2000ms] ease-in-out group-hover:border-indigo-300/28"
+        className="hidden md:block absolute inset-[-6px] rounded-full border border-grimoire-bronze/40 dark:border-indigo-300/10 animate-[glow-spin_24s_linear_infinite] motion-reduce:animate-none pointer-events-none transition-[border-color] duration-[2000ms] ease-in-out group-hover:border-grimoire-bronze/75 dark:group-hover:border-indigo-300/28"
         aria-hidden="true"
       />
 
       <div
         className={[
           'hidden md:block absolute inset-[-12px] rounded-full pointer-events-none',
-          'border border-indigo-400/0',
+          'border border-grimoire-bronze/0 dark:border-indigo-400/0',
           'transition-[border-color,transform,box-shadow] duration-[2000ms] ease-in-out motion-reduce:transition-none motion-reduce:transform-none',
-          'group-hover:border-indigo-300/16',
+          'group-hover:border-grimoire-bronze/35 dark:group-hover:border-indigo-300/16',
           'group-hover:rotate-180',
-          'group-hover:shadow-[0_0_20px_rgba(165,180,252,0.10)]',
+          'dark:group-hover:shadow-[0_0_20px_rgba(165,180,252,0.10)]',
         ].join(' ')}
         aria-hidden="true"
       />
 
       <div
         className={[
-          'relative rounded-full border border-indigo-300/30 overflow-hidden bg-[#0B0914]',
+          'relative rounded-full border border-grimoire-bronze/65 dark:border-indigo-300/30 overflow-hidden bg-grimoire-ivory dark:bg-[#0B0914]',
           'w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 lg:w-48 lg:h-48',
-          'shadow-[0_0_30px_rgba(165,180,252,0.10)]',
+          'shadow-[0_14px_34px_rgba(36,26,20,0.18)] dark:shadow-[0_0_30px_rgba(165,180,252,0.10)]',
           'transition-all duration-[1500ms] ease-in-out motion-reduce:transition-none motion-reduce:transform-none',
           'group-hover:-translate-y-2',
-          'group-hover:border-white/90',
-          'group-hover:shadow-[0_0_50px_rgba(192,132,252,0.40),0_12px_30px_rgba(0,0,0,0.30),0_0_25px_rgba(255,255,255,0.4),inset_0_0_15px_rgba(255,255,255,0.2)]',
+          'group-hover:border-grimoire-ink/80 dark:group-hover:border-white/90',
+          'group-hover:shadow-[0_18px_40px_rgba(36,26,20,0.25)] dark:group-hover:shadow-[0_0_50px_rgba(192,132,252,0.40),0_12px_30px_rgba(0,0,0,0.30),0_0_25px_rgba(255,255,255,0.4),inset_0_0_15px_rgba(255,255,255,0.2)]',
         ].join(' ')}
         id="hero-avatar"
       >
@@ -215,18 +215,18 @@ export default function Hero({ profile, onContactClick, onCvClick }) {
               onClick={onContactClick}
               className={[
                 'group relative flex items-center gap-3 px-6 py-3 rounded-xl',
-                'bg-gradient-to-r from-violet-700 via-indigo-700 to-violet-800',
-                'dark:from-violet-900/40 dark:via-indigo-900/30 dark:to-violet-900/40',
-                'backdrop-blur-md border border-violet-600/40 dark:border-violet-400/35',
-                'font-sans-body text-[11px] font-medium tracking-[0.25em] uppercase text-white dark:text-indigo-100',
-                'shadow-[0_6px_20px_rgba(91,33,182,0.22)] dark:shadow-[0_0_20px_rgba(139,92,246,0.15)]',
-                'hover:border-amber-300/60 hover:text-amber-100 hover:shadow-[0_8px_28px_rgba(91,33,182,0.32)] dark:hover:shadow-[0_0_30px_rgba(251,191,36,0.25)]',
+                'bg-grimoire-ink hover:bg-grimoire-ink-soft',
+                'dark:bg-gradient-to-r dark:from-violet-900/40 dark:via-indigo-900/30 dark:to-violet-900/40',
+                'backdrop-blur-md border border-grimoire-bronze/60 dark:border-violet-400/35',
+                'font-sans-body text-[11px] font-medium tracking-[0.25em] uppercase text-grimoire-ivory dark:text-indigo-100',
+                'shadow-[0_8px_22px_rgba(36,26,20,0.22)] dark:shadow-[0_0_20px_rgba(139,92,246,0.15)]',
+                'hover:border-grimoire-gold hover:text-grimoire-cream hover:shadow-[0_10px_28px_rgba(36,26,20,0.30)] dark:hover:border-amber-300/60 dark:hover:text-amber-100 dark:hover:shadow-[0_0_30px_rgba(251,191,36,0.25)]',
                 'hover:scale-[1.03] active:scale-[0.98]',
                 'transition-all duration-400 ease-out cursor-pointer',
               ].join(' ')}
               aria-label="Abrir formulario para iniciar contacto"
             >
-              <span className="text-amber-200 dark:text-amber-300/80 text-[10px] group-hover:text-amber-100 dark:group-hover:text-amber-200 group-hover:scale-125 group-hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.8)] transition-all duration-400">
+              <span className="text-grimoire-gold dark:text-amber-300/80 text-[10px] group-hover:text-grimoire-cream dark:group-hover:text-amber-200 group-hover:scale-125 group-hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.8)] transition-all duration-400">
                 ◊
               </span>
               <span className="relative font-semibold">
