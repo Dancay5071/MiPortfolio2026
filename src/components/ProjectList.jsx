@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getProjects, peekCache } from '../services/api';
 import LoadError from './LoadError';
-import TarotProjectCard, { FeaturedTarotProject } from './TarotProjectCard';
+import TarotProjectCard from './TarotProjectCard';
 import TarotProjectModal from './TarotProjectModal';
 
 //Mapeo de datos
@@ -42,46 +42,30 @@ const CATEGORY_GLYPHS = {
 
 function SkeletonGrid() {
   return (
-    <div className="w-full space-y-8 py-4 animate-pulse" aria-hidden="true">
-      {/* Skeleton Arcano Mayor */}
-      <div className="rounded-3xl p-2.5 border border-grimoire-bronze/25 dark:border-grimoire-gold/20 bg-grimoire-ivory/70 dark:bg-grimoire-obsidian/70">
-        <div className="rounded-2xl border border-grimoire-bronze/15 dark:border-grimoire-gold/15 p-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-6 aspect-[16/10] rounded-t-[2.25rem] rounded-b-xl bg-black/10 dark:bg-white/5" />
-          <div className="lg:col-span-6 space-y-3">
-            <div className="h-3 w-32 bg-black/10 dark:bg-white/10 rounded-full" />
-            <div className="h-7 w-3/4 bg-black/10 dark:bg-white/10 rounded" />
-            <div className="h-3.5 w-full bg-black/10 dark:bg-white/5 rounded" />
-            <div className="h-3.5 w-4/5 bg-black/10 dark:bg-white/5 rounded" />
-            <div className="flex gap-2 pt-3">
-              <div className="h-8 w-24 bg-black/10 dark:bg-white/10 rounded-xl" />
-              <div className="h-8 w-24 bg-black/10 dark:bg-white/10 rounded-xl" />
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full py-4 animate-pulse" aria-hidden="true">
+      {Array.from({ length: 3 }).map((_, i) => (
+        <div
+          key={i}
+          className="rounded-2xl p-2 border border-grimoire-bronze/25 dark:border-grimoire-gold/20 bg-grimoire-ivory/70 dark:bg-grimoire-obsidian/70"
+          style={{ animationDelay: `${i * 0.08}s` }}
+        >
+          <div className="rounded-xl border border-grimoire-bronze/15 dark:border-grimoire-gold/15 p-4 flex flex-col gap-3">
+            <div className="flex justify-between">
+              <div className="h-3 w-12 bg-black/10 dark:bg-white/10 rounded-full" />
+              <div className="h-3 w-16 bg-black/10 dark:bg-white/10 rounded-full" />
+            </div>
+            <div className="aspect-[4/3] rounded-t-[2.5rem] rounded-b-lg bg-black/10 dark:bg-white/5" />
+            <div className="space-y-2 px-2">
+              <div className="h-4 w-3/4 mx-auto bg-black/10 dark:bg-white/10 rounded" />
+              <div className="h-3 w-full bg-black/10 dark:bg-white/5 rounded" />
+            </div>
+            <div className="flex justify-center gap-1.5 pt-1">
+              <div className="h-4 w-12 bg-black/10 dark:bg-white/10 rounded-full" />
+              <div className="h-4 w-12 bg-black/10 dark:bg-white/10 rounded-full" />
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Skeleton Tirada de Cartas */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div
-            key={i}
-            className="rounded-2xl p-2 border border-grimoire-bronze/25 dark:border-grimoire-gold/20 bg-grimoire-ivory/70 dark:bg-grimoire-obsidian/70"
-            style={{ animationDelay: `${i * 0.08}s` }}
-          >
-            <div className="rounded-xl border border-grimoire-bronze/15 dark:border-grimoire-gold/15 p-4 flex flex-col gap-3">
-              <div className="flex justify-between">
-                <div className="h-3 w-12 bg-black/10 dark:bg-white/10 rounded-full" />
-                <div className="h-3 w-16 bg-black/10 dark:bg-white/10 rounded-full" />
-              </div>
-              <div className="aspect-[4/3] rounded-t-[2.5rem] rounded-b-lg bg-black/10 dark:bg-white/5" />
-              <div className="space-y-2 px-2">
-                <div className="h-4 w-3/4 mx-auto bg-black/10 dark:bg-white/10 rounded" />
-                <div className="h-3 w-full bg-black/10 dark:bg-white/5 rounded" />
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      ))}
     </div>
   );
 }
@@ -190,14 +174,6 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
         ].filter(Boolean)
       : [];
 
-    const showFeatured = activeFilter === 'all' && filteredData.length >= 2;
-    const featuredProject = showFeatured ? filteredData[0] : null;
-    const spreadProjects = showFeatured ? filteredData.slice(1) : filteredData;
-    const spreadGridCols =
-      spreadProjects.length === 2
-        ? 'grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto w-full'
-        : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full';
-
     return (
       <div className="flex-1 w-full flex flex-col">
         <FilterBar
@@ -215,40 +191,20 @@ export default function ProjectList({ isAdmin = false, onEdit, onDelete }) {
             Sin proyectos en esta categoría
           </div>
         ) : (
-          <div className="space-y-8 mt-1">
-            {featuredProject && (
-              <FeaturedTarotProject
-                category={featuredProject.category}
-                title={featuredProject.title}
-                description={featuredProject.description}
-                imageUrl={getImgUrl(featuredProject)}
-                tags={featuredProject.tech_stack}
-                demoUrl={featuredProject.demo_url}
-                githubUrl={featuredProject.github_url}
-                onOpenModal={() => setSelectedIndex(0)}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch mt-1">
+            {filteredData.map((p, index) => (
+              <TarotProjectCard
+                key={p.id}
+                index={index}
+                category={p.category}
+                title={p.title}
+                description={p.description}
+                imageUrl={getImgUrl(p)}
+                tags={p.tech_stack}
+                hasDemo={Boolean(p.demo_url)}
+                onClick={() => setSelectedIndex(index)}
               />
-            )}
-
-            {spreadProjects.length > 0 && (
-              <div className={`grid ${spreadGridCols} gap-6 items-stretch`}>
-                {spreadProjects.map((p, idx) => {
-                  const realIndex = showFeatured ? idx + 1 : idx;
-                  return (
-                    <TarotProjectCard
-                      key={p.id}
-                      index={realIndex}
-                      category={p.category}
-                      title={p.title}
-                      description={p.description}
-                      imageUrl={getImgUrl(p)}
-                      tags={p.tech_stack}
-                      hasDemo={Boolean(p.demo_url)}
-                      onClick={() => setSelectedIndex(realIndex)}
-                    />
-                  );
-                })}
-              </div>
-            )}
+            ))}
           </div>
         )}
 
