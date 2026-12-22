@@ -40,7 +40,7 @@ export default {
           'obsidian':    '#141022',
           'paper':       '#E6D5B8',
           'paper-edge':  '#D4BE98',
-          'ivory':       '#FAF5EB',
+          'ivory':       '#FCF9F2',
           'cream':       '#F7E7CE',
           'starlight':   '#F0E8FF',
           'ink':         '#241A14',

@@ -35,22 +35,22 @@
   [data-theme="light"] {
     --color-dark: #1F1829;
     --color-muted: rgba(55, 42, 74, 0.72);
-    --color-light: #F4EDE2;
-    --color-card: rgba(250, 245, 235, 0.82);
+    --color-light: #EDE3D2;
+    --color-card: rgba(252, 249, 242, 0.90);
 
-    /* Tokens semánticos de tema (Manuscrito Solar) */
-    --bg-canvas: #F4EDE2;
-    --bg-surface: rgba(250, 245, 235, 0.88);
+    /* Tokens semánticos de tema (Manuscrito Solar — capas lino / marfil / pergamino) */
+    --bg-canvas: #EDE3D2;
+    --bg-surface: rgba(252, 249, 242, 0.94);
     --text-main: #1F1829;
     --text-muted: rgba(55, 42, 74, 0.72);
     --accent-metal: #9C7A44;
-    --nav-scrolled-bg: rgba(244, 237, 226, 0.85);
-    --nav-border: rgba(156, 122, 68, 0.22);
+    --nav-scrolled-bg: rgba(237, 227, 210, 0.88);
+    --nav-border: rgba(156, 122, 68, 0.24);
     --book-cover-exp: #E3D5BC;
     --book-cover-edu: #DCE0EA;
     --book-cover-proj: #E5D7E1;
-    --book-page: #FAF5EB;
-    --book-page-edge: #E5D9C3;
+    --book-page: #EFE0C2;
+    --book-page-edge: #DFC9A1;
     --book-ink: #241A14;
     --book-ink-muted: #4A382B;
     --mouse-glow-outer: radial-gradient(circle, rgba(180,132,64,0.09) 0%, rgba(212,180,131,0.05) 40%, transparent 72%);

@@ -33,7 +33,7 @@ export function useTheme() {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#0B0914' : '#F4EDE2');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0B0914' : '#EDE3D2');
     }
   }, [theme]);
 
