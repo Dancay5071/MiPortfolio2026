@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { flushSync } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import MagneticButton from './MagneticButton';
 import { useTheme } from '../hooks/useTheme';
@@ -340,18 +341,18 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [smokeTransition, setSmokeTransition] = useState(null);
-  const switchTimerRef = useRef(null);
   const clearTimerRef = useRef(null);
+  const vtRef = useRef(null);
   const { isDark, setTheme, toggleTheme } = useTheme();
 
   useEffect(() => {
     return () => {
-      if (switchTimerRef.current) clearTimeout(switchTimerRef.current);
       if (clearTimerRef.current) clearTimeout(clearTimerRef.current);
+      vtRef.current?.skipTransition?.();
     };
   }, []);
 
-  const handleThemeToggle = useCallback(() => {
+  const handleThemeToggle = useCallback((e) => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -361,20 +362,71 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
       return;
     }
 
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.round(rect.left + rect.width / 2);
+    const y = Math.round(rect.top + rect.height / 2);
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const radius = Math.ceil(Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)));
     const targetTheme = isDark ? 'light' : 'dark';
 
-    if (switchTimerRef.current) clearTimeout(switchTimerRef.current);
     if (clearTimerRef.current) clearTimeout(clearTimerRef.current);
+    vtRef.current?.skipTransition?.();
 
-    setSmokeTransition({ id: Date.now(), targetTheme });
+    const root = document.documentElement;
+    root.style.setProperty('--vt-x', `${x}px`);
+    root.style.setProperty('--vt-y', `${y}px`);
+    root.style.setProperty('--vt-r', `${radius}px`);
 
-    switchTimerRef.current = setTimeout(() => {
-      setTheme(targetTheme);
-    }, 280);
+    const supportsVT = typeof document.startViewTransition === 'function';
 
+    if (supportsVT) {
+      const transition = document.startViewTransition(() => {
+        flushSync(() => {
+          setTheme(targetTheme);
+          setSmokeTransition({
+            id: Date.now(),
+            x,
+            y,
+            radius,
+            targetTheme,
+            useViewTransition: true,
+          });
+        });
+      });
+
+      vtRef.current = transition;
+      // Una vez capturada la instantánea del aro, limpiamos el nodo real para evitar
+      // cualquier destello de 1 frame al terminar la View Transition.
+      transition.ready
+        .then(() => {
+          if (vtRef.current === transition) {
+            setSmokeTransition(null);
+          }
+        })
+        .catch(() => {});
+      transition.finished.finally(() => {
+        if (vtRef.current === transition) {
+          vtRef.current = null;
+          setSmokeTransition(null);
+        }
+      });
+      return;
+    }
+
+    // Fallback sin View Transitions: cambia al instante y expande el aro de humo translúcido
+    setTheme(targetTheme);
+    setSmokeTransition({
+      id: Date.now(),
+      x,
+      y,
+      radius,
+      targetTheme,
+      useViewTransition: false,
+    });
     clearTimerRef.current = setTimeout(() => {
       setSmokeTransition(null);
-    }, 860);
+    }, 700);
   }, [isDark, setTheme, toggleTheme]);
 
   useEffect(() => {

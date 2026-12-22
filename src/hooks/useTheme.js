@@ -19,6 +19,18 @@ const getInitialTheme = () => {
   return 'dark';
 };
 
+export function applyThemeToDom(theme) {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  root.setAttribute('data-theme', theme);
+  root.classList.toggle('dark', theme === 'dark');
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', theme === 'dark' ? '#0B0914' : '#EDE3D2');
+  }
+}
+
 /**
  * Hook para alternar entre Modo Oscuro (Noche Cósmica) y Modo Claro (Manuscrito Solar).
  * Sincroniza `data-theme`, la clase `.dark` de Tailwind y `<meta name="theme-color">`.
@@ -27,21 +39,15 @@ export function useTheme() {
   const [theme, setThemeState] = useState(getInitialTheme);
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.setAttribute('data-theme', theme);
-    root.classList.toggle('dark', theme === 'dark');
-
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#0B0914' : '#EDE3D2');
-    }
+    applyThemeToDom(theme);
   }, [theme]);
 
-  // Solo se guarda cuando la persona elige un tema a mano. Mientras no elija,
-  // el sitio sigue la preferencia del sistema operativo en cada visita.
+  // Aplica al DOM de forma sincrónica además de actualizar React para que
+  // View Transitions capture el nuevo tema en el mismo frame sin parpadeos.
   const setTheme = useCallback((next) => {
     setThemeState((prev) => {
       const value = typeof next === 'function' ? next(prev) : next;
+      applyThemeToDom(value);
       try {
         window.localStorage.setItem(STORAGE_KEY, value);
       } catch {

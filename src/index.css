@@ -1106,131 +1106,78 @@
   }
 }
 
-/* ── Transición de humo de incienso ascendente al cambiar de tema ── */
-@keyframes theme-incense-veil {
+/* ── Transición radial desde el botón Sol/Luna con aro de humo translúcido ── */
+@keyframes theme-reveal-circle {
+  from {
+    clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+@keyframes theme-smoke-ring-expand {
   0% {
-    transform: translate3d(0, 18vh, 0);
-    opacity: 0;
+    transform: scale(0.03) rotate(-14deg);
+    opacity: 0.2;
   }
-  34% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0.90;
+  25% {
+    opacity: 0.92;
   }
-  52% {
-    transform: translate3d(0, -4vh, 0);
-    opacity: 0.80;
+  78% {
+    opacity: 0.58;
   }
   100% {
-    transform: translate3d(0, -18vh, 0);
+    transform: scale(1.14) rotate(12deg);
     opacity: 0;
   }
 }
 
-@keyframes theme-incense-left {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.85) rotate(-8deg);
-    opacity: 0.12;
-  }
-  32% {
-    transform: translate3d(8vw, -54vh, 0) scale(1.12) rotate(4deg);
-    opacity: 0.95;
-  }
-  68% {
-    transform: translate3d(14vw, -102vh, 0) scale(1.24) rotate(11deg);
-    opacity: 0.52;
-  }
-  100% {
-    transform: translate3d(20vw, -138vh, 0) scale(1.36) rotate(16deg);
-    opacity: 0;
-  }
+.theme-smoke-vt-layer {
+  view-transition-name: theme-smoke-ring;
 }
 
-@keyframes theme-incense-center {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.88) rotate(5deg);
-    opacity: 0.14;
-  }
-  35% {
-    transform: translate3d(-4vw, -60vh, 0) scale(1.18) rotate(-4deg);
-    opacity: 0.96;
-  }
-  70% {
-    transform: translate3d(4vw, -110vh, 0) scale(1.30) rotate(-10deg);
-    opacity: 0.48;
-  }
-  100% {
-    transform: translate3d(-2vw, -148vh, 0) scale(1.42) rotate(-14deg);
-    opacity: 0;
-  }
-}
-
-@keyframes theme-incense-right {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.84) rotate(10deg);
-    opacity: 0.10;
-  }
-  36% {
-    transform: translate3d(-8vw, -56vh, 0) scale(1.14) rotate(-3deg);
-    opacity: 0.90;
-  }
-  72% {
-    transform: translate3d(-15vw, -104vh, 0) scale(1.26) rotate(-12deg);
-    opacity: 0.44;
-  }
-  100% {
-    transform: translate3d(-22vw, -138vh, 0) scale(1.38) rotate(-18deg);
-    opacity: 0;
-  }
-}
-
-@keyframes theme-incense-wisp {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.75) rotate(-6deg);
-    opacity: 0;
-  }
-  30% {
-    transform: translate3d(-3vw, -50vh, 0) scale(1.08) rotate(6deg);
-    opacity: 0.88;
-  }
-  100% {
-    transform: translate3d(7vw, -135vh, 0) scale(1.34) rotate(14deg);
-    opacity: 0;
-  }
-}
-
-.theme-incense-veil {
-  animation: theme-incense-veil 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.theme-smoke-fallback-layer {
+  transform-origin: var(--vt-x, 50%) var(--vt-y, 50%);
+  animation: theme-smoke-ring-expand 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;
 }
 
-.theme-incense-left {
-  animation: theme-incense-left 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity;
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-.theme-incense-center {
-  animation: theme-incense-center 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity;
+::view-transition-old(root) {
+  z-index: 1;
 }
 
-.theme-incense-right {
-  animation: theme-incense-right 800ms cubic-bezier(0.22, 1, 0.36, 1) 45ms forwards;
-  opacity: 0;
-  will-change: transform, opacity;
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-reveal-circle 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.theme-incense-wisp {
-  animation: theme-incense-wisp 780ms cubic-bezier(0.16, 1, 0.3, 1) 25ms forwards;
-  opacity: 0;
-  will-change: transform, opacity;
+::view-transition-group(theme-smoke-ring) {
+  z-index: 3;
+  animation: none;
+}
+
+::view-transition-old(theme-smoke-ring) {
+  display: none;
+}
+
+::view-transition-new(theme-smoke-ring) {
+  transform-origin: var(--vt-x, 50%) var(--vt-y, 50%);
+  animation: theme-smoke-ring-expand 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-incense-veil,
-  .theme-incense-left,
-  .theme-incense-center,
-  .theme-incense-right,
-  .theme-incense-wisp {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-new(theme-smoke-ring),
+  .theme-smoke-fallback-layer {
     animation: none !important;
   }
 }
