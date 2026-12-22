@@ -1107,6 +1107,22 @@
 }
 
 /* ── Transición radial desde el botón Sol/Luna con aro de humo translúcido ── */
+/* Evita que las transiciones CSS de html/body retrasen la captura de View Transition */
+.theme-switching,
+.theme-switching body {
+  transition: none !important;
+}
+
+:root {
+  --vt-duration: 440ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --vt-duration: 620ms;
+  }
+}
+
 @keyframes theme-reveal-circle {
   from {
     clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
@@ -1122,10 +1138,10 @@
     opacity: 0.2;
   }
   25% {
-    opacity: 0.92;
+    opacity: 0.90;
   }
   78% {
-    opacity: 0.58;
+    opacity: 0.55;
   }
   100% {
     transform: scale(1.14) rotate(12deg);
@@ -1139,7 +1155,7 @@
 
 .theme-smoke-fallback-layer {
   transform-origin: var(--vt-x, 50%) var(--vt-y, 50%);
-  animation: theme-smoke-ring-expand 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: theme-smoke-ring-expand var(--vt-duration) cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;
 }
 
@@ -1155,7 +1171,7 @@
 
 ::view-transition-new(root) {
   z-index: 2;
-  animation: theme-reveal-circle 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: theme-reveal-circle var(--vt-duration) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 ::view-transition-group(theme-smoke-ring) {
@@ -1169,7 +1185,7 @@
 
 ::view-transition-new(theme-smoke-ring) {
   transform-origin: var(--vt-x, 50%) var(--vt-y, 50%);
-  animation: theme-smoke-ring-expand 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: theme-smoke-ring-expand var(--vt-duration) cubic-bezier(0.22, 1, 0.36, 1) forwards;
   mix-blend-mode: normal;
 }
 

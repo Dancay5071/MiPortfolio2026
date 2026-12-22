@@ -2,21 +2,20 @@ import { createPortal } from 'react-dom';
 
 const RING_PALETTES = {
   dark: {
-    ring: 'radial-gradient(circle, transparent 0%, transparent 68%, rgba(44, 30, 88, 0.52) 81%, rgba(167, 139, 250, 0.42) 89%, rgba(20, 14, 42, 0.36) 95%, transparent 100%)',
-    wisp: 'radial-gradient(ellipse 52% 48% at 50% 50%, transparent 0%, transparent 64%, rgba(212, 175, 55, 0.24) 80%, rgba(196, 181, 253, 0.34) 89%, transparent 100%)',
+    // Gradientes suaves multi-stop (sin filter: blur) para cero costo de rasterización en GPU
+    ring: 'radial-gradient(circle, transparent 0%, transparent 62%, rgba(44, 30, 88, 0.16) 72%, rgba(76, 56, 138, 0.44) 82%, rgba(167, 139, 250, 0.38) 88%, rgba(28, 20, 56, 0.24) 94%, transparent 100%)',
+    wisp: 'radial-gradient(ellipse 52% 48% at 50% 50%, transparent 0%, transparent 60%, rgba(212, 175, 55, 0.14) 74%, rgba(196, 181, 253, 0.28) 86%, rgba(112, 92, 168, 0.12) 94%, transparent 100%)',
   },
   light: {
-    ring: 'radial-gradient(circle, transparent 0%, transparent 68%, rgba(196, 158, 98, 0.48) 81%, rgba(212, 175, 55, 0.40) 89%, rgba(237, 227, 210, 0.38) 95%, transparent 100%)',
-    wisp: 'radial-gradient(ellipse 52% 48% at 50% 50%, transparent 0%, transparent 64%, rgba(212, 175, 55, 0.30) 80%, rgba(186, 144, 82, 0.34) 89%, transparent 100%)',
+    ring: 'radial-gradient(circle, transparent 0%, transparent 62%, rgba(196, 158, 98, 0.16) 72%, rgba(196, 158, 98, 0.42) 82%, rgba(212, 175, 55, 0.36) 88%, rgba(237, 227, 210, 0.22) 94%, transparent 100%)',
+    wisp: 'radial-gradient(ellipse 52% 48% at 50% 50%, transparent 0%, transparent 60%, rgba(212, 175, 55, 0.18) 74%, rgba(186, 144, 82, 0.28) 86%, rgba(237, 227, 210, 0.12) 94%, transparent 100%)',
   },
 };
 
 /**
  * Aro de humo translúcido con centro hueco que acompaña la expansión radial
  * desde el botón Sol/Luna sin tapar ni ocultar nunca el contenido de la pantalla.
- * - Cuando hay View Transitions API, se captura en su propia capa superior (`theme-smoke-ring`)
- *   y cabalga exactamente sobre el borde del círculo que revela el nuevo tema.
- * - Como fallback en navegadores sin View Transitions, se anima por CSS directamente.
+ * Usa únicamente gradientes radiales suaves (sin CSS filter: blur) para máxima fluidez.
  */
 export default function ThemeSmokeTransition({ transition }) {
   if (!transition || typeof document === 'undefined') return null;
@@ -49,7 +48,6 @@ export default function ThemeSmokeTransition({ transition }) {
           marginLeft: `${-diameter / 2}px`,
           marginTop: `${-diameter / 2}px`,
           background: palette.ring,
-          filter: 'blur(20px)',
         }}
       />
 
@@ -64,7 +62,6 @@ export default function ThemeSmokeTransition({ transition }) {
           marginLeft: `${-Math.ceil(diameter * 1.04) / 2}px`,
           marginTop: `${-Math.ceil(diameter * 0.96) / 2}px`,
           background: palette.wisp,
-          filter: 'blur(26px)',
           transform: 'rotate(-16deg)',
         }}
       />

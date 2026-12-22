@@ -349,6 +349,7 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
     return () => {
       if (clearTimerRef.current) clearTimeout(clearTimerRef.current);
       vtRef.current?.skipTransition?.();
+      document.documentElement.classList.remove('theme-switching');
     };
   }, []);
 
@@ -367,6 +368,7 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
     const y = Math.round(rect.top + rect.height / 2);
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+    const isMobile = vw < 768 || window.matchMedia?.('(pointer: coarse)').matches;
     const radius = Math.ceil(Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)));
     const targetTheme = isDark ? 'light' : 'dark';
 
@@ -381,41 +383,50 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
     const supportsVT = typeof document.startViewTransition === 'function';
 
     if (supportsVT) {
+      root.classList.add('theme-switching');
       const transition = document.startViewTransition(() => {
         flushSync(() => {
           setTheme(targetTheme);
-          setSmokeTransition({
-            id: Date.now(),
-            x,
-            y,
-            radius,
-            targetTheme,
-            useViewTransition: true,
-          });
+          // En mobile evitamos capturar una 2da capa fullscreen gigante para que arranque sin demora
+          if (!isMobile) {
+            setSmokeTransition({
+              id: Date.now(),
+              x,
+              y,
+              radius,
+              targetTheme,
+              useViewTransition: true,
+            });
+          }
         });
       });
 
       vtRef.current = transition;
-      // Una vez capturada la instantánea del aro, limpiamos el nodo real para evitar
-      // cualquier destello de 1 frame al terminar la View Transition.
       transition.ready
         .then(() => {
           if (vtRef.current === transition) {
             setSmokeTransition(null);
+            root.classList.remove('theme-switching');
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          root.classList.remove('theme-switching');
+        });
       transition.finished.finally(() => {
         if (vtRef.current === transition) {
           vtRef.current = null;
           setSmokeTransition(null);
         }
+        root.classList.remove('theme-switching');
       });
       return;
     }
 
-    // Fallback sin View Transitions: cambia al instante y expande el aro de humo translúcido
+    // Fallback sin View Transitions: cambio inmediato + aro translúcido liviano
+    root.classList.add('theme-switching');
     setTheme(targetTheme);
+    requestAnimationFrame(() => root.classList.remove('theme-switching'));
+
     setSmokeTransition({
       id: Date.now(),
       x,
@@ -426,7 +437,7 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
     });
     clearTimerRef.current = setTimeout(() => {
       setSmokeTransition(null);
-    }, 700);
+    }, isMobile ? 460 : 640);
   }, [isDark, setTheme, toggleTheme]);
 
   useEffect(() => {
@@ -556,7 +567,7 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
                 aria-label={isDark ? 'Cambiar a Manuscrito Solar (modo claro)' : 'Cambiar a Noche Cósmica (modo oscuro)'}
                 title={isDark ? 'Modo Claro · Manuscrito Solar' : 'Modo Oscuro · Noche Cósmica'}
                 className={[
-                  'w-8 h-8 rounded-full flex items-center justify-center cursor-pointer',
+                  'w-8 h-8 rounded-full flex items-center justify-center cursor-pointer touch-manipulation',
                   'border transition-all duration-300',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400',
                   isDark
