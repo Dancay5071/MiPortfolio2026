@@ -28,6 +28,8 @@
     --book-ink-muted: #4A382B;
     --mouse-glow-outer: radial-gradient(circle, rgba(109,40,217,0.13) 0%, rgba(139,92,246,0.07) 35%, rgba(165,180,252,0.04) 60%, transparent 75%);
     --mouse-glow-core: radial-gradient(circle, rgba(196,181,253,0.10) 0%, rgba(165,180,252,0.05) 45%, transparent 75%);
+    --smoke-primary: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(139,92,246,0.16) 0%, rgba(109,40,217,0.07) 45%, transparent 75%);
+    --smoke-secondary: radial-gradient(ellipse 55% 40% at 50% 50%, rgba(196,181,253,0.12) 0%, rgba(212,180,131,0.05) 50%, transparent 78%);
 
     font-family: 'Inter', system-ui, sans-serif;
   }
@@ -55,6 +57,8 @@
     --book-ink-muted: #4A382B;
     --mouse-glow-outer: radial-gradient(circle, rgba(180,132,64,0.09) 0%, rgba(212,180,131,0.05) 40%, transparent 72%);
     --mouse-glow-core: radial-gradient(circle, rgba(212,180,131,0.11) 0%, rgba(156,122,68,0.04) 45%, transparent 72%);
+    --smoke-primary: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(180,136,68,0.12) 0%, rgba(212,180,131,0.05) 48%, transparent 76%);
+    --smoke-secondary: radial-gradient(ellipse 55% 40% at 50% 50%, rgba(156,122,68,0.09) 0%, rgba(239,224,194,0.06) 50%, transparent 78%);
   }
 
   /* Mobile */
@@ -106,6 +110,53 @@
       rgba(156, 122, 68, 0.35) 75%,
       transparent);
   filter: blur(0.3px) drop-shadow(0 0 3px rgba(156, 122, 68, 0.25));
+}
+
+/* Atmósfera esotérica GPU: astrolabio, humo de incienso y polvo mágico */
+@keyframes astrolabe-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes astrolabe-spin-reverse {
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
+}
+
+@keyframes mystic-smoke-rise {
+  0% {
+    transform: translate3d(-4%, 14%, 0) scale(0.95) rotate(-4deg);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.9;
+  }
+  65% {
+    transform: translate3d(5%, -14%, 0) scale(1.12) rotate(5deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-2%, -34%, 0) scale(1.24) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes mystic-mote-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  65% {
+    transform: translate3d(var(--mote-dx, 14px), -72px, 0) scale(1.1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(calc(var(--mote-dx, 14px) * -0.5), -130px, 0) scale(0.4);
+    opacity: 0;
+  }
 }
 
 .glass-panel-blur {
