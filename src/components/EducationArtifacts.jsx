@@ -184,9 +184,6 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion, vari
           backgroundColor: '#D5BF94',
           color: 'var(--book-ink)',
           backgroundImage: [
-            // Fibras entrecruzadas finas típicas de papiro mate
-            'repeating-linear-gradient(0deg, rgba(96, 66, 30, 0.055) 0px, rgba(96, 66, 30, 0.055) 1px, transparent 1px, transparent 5px)',
-            'repeating-linear-gradient(90deg, rgba(112, 78, 36, 0.045) 0px, rgba(112, 78, 36, 0.045) 1px, transparent 1px, transparent 7px)',
             // Manchas secas y zonas tostadas de papiro envejecido opaco
             'radial-gradient(ellipse at 12% 16%, rgba(118, 82, 36, 0.30) 0%, transparent 46%)',
             'radial-gradient(ellipse at 88% 84%, rgba(108, 70, 28, 0.34) 0%, transparent 50%)',
