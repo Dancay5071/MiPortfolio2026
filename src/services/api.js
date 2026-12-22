@@ -1,18 +1,18 @@
 import { supabase } from '../supabaseClient';
 
-const rawApiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').trim();
+// En Vercel el backend corre en el mismo dominio bajo /api (Vercel Serverless Functions).
+// Si VITE_API_URL está definido (ej. otro entorno), se usa ese valor.
+const rawApiUrl = (import.meta.env.VITE_API_URL || '/api').trim();
 const API_URL = rawApiUrl.replace(/\/+$/, '');
 
 // ─── Caché en memoria + reintentos para lecturas públicas ───
 // Evita volver a pedir los datos en cada cambio de pestaña y tolera
-// el "arranque en frío" de Render (503 / 429 / errores de red).
+// errores transitorios de red o de arranque en frío.
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
-// Render en plan gratuito puede tardar 15-45 s en despertar de la hibernación.
-// Un timeout muy corto (ej. 8 s) aborta la petición antes de que el servidor termine de levantar.
-const REQUEST_TIMEOUT_MS = 45000;
+const REQUEST_TIMEOUT_MS = 15000;
 const PROFILE_FAST_TIMEOUT_MS = 5000;
-const RETRY_DELAYS_MS = [2000, 5000];
+const RETRY_DELAYS_MS = [1000, 2500];
 const RETRYABLE_STATUS = new Set([429, 502, 503, 504]);
 
 const cache = new Map();    // key -> { data, ts }
@@ -300,7 +300,7 @@ const authFetch = async (endpoint, options = {}, token) => {
     } catch {
         const stripped = text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
         if (res.status === 404) {
-            throw new Error(`Ruta ${path} no encontrada (HTTP 404). Verifica que el backend en Render esté actualizado con el último despliegue.`);
+            throw new Error(`Ruta ${path} no encontrada (HTTP 404). Verifica el despliegue de las funciones /api en Vercel.`);
         }
         throw new Error(`El servidor devolvió un error (HTTP ${res.status}): ${stripped.slice(0, 100)}`);
     }
