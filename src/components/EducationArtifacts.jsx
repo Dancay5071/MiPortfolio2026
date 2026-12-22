@@ -172,26 +172,31 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion, vari
 
   return (
     <div
-      className="group relative w-full h-full flex flex-col transition-transform duration-300 hover:-translate-y-0.5"
+      className="relative w-full h-full flex flex-col transition-transform duration-300 ease-out hover:-translate-y-1"
       style={{
-        filter: 'drop-shadow(0 14px 26px rgba(0, 0, 0, 0.30)) drop-shadow(0 2px 5px rgba(58, 36, 14, 0.25))',
+        filter: 'drop-shadow(0 12px 22px rgba(42, 26, 12, 0.28)) drop-shadow(0 2px 4px rgba(58, 36, 14, 0.24))',
       }}
     >
       <article
         className="relative w-full h-full flex-1 flex flex-col p-3.5 sm:p-4 overflow-hidden"
         style={{
           clipPath,
-          backgroundColor: 'var(--book-page)',
+          backgroundColor: '#D5BF94',
           color: 'var(--book-ink)',
           backgroundImage: [
-            'radial-gradient(ellipse at 12% 15%, rgba(112, 74, 30, 0.26) 0%, transparent 45%)',
-            'radial-gradient(ellipse at 88% 85%, rgba(102, 64, 24, 0.30) 0%, transparent 48%)',
-            'radial-gradient(ellipse at 85% 12%, rgba(132, 98, 56, 0.18) 0%, transparent 40%)',
-            'radial-gradient(ellipse at 35% 4%, rgba(92, 58, 22, 0.22) 0%, transparent 24%)',
-            'radial-gradient(ellipse at 65% 96%, rgba(92, 58, 22, 0.20) 0%, transparent 26%)',
+            // Fibras entrecruzadas finas típicas de papiro mate
+            'repeating-linear-gradient(0deg, rgba(96, 66, 30, 0.055) 0px, rgba(96, 66, 30, 0.055) 1px, transparent 1px, transparent 5px)',
+            'repeating-linear-gradient(90deg, rgba(112, 78, 36, 0.045) 0px, rgba(112, 78, 36, 0.045) 1px, transparent 1px, transparent 7px)',
+            // Manchas secas y zonas tostadas de papiro envejecido opaco
+            'radial-gradient(ellipse at 12% 16%, rgba(118, 82, 36, 0.30) 0%, transparent 46%)',
+            'radial-gradient(ellipse at 88% 84%, rgba(108, 70, 28, 0.34) 0%, transparent 50%)',
+            'radial-gradient(ellipse at 82% 14%, rgba(134, 96, 48, 0.22) 0%, transparent 42%)',
+            'radial-gradient(ellipse at 24% 82%, rgba(122, 86, 40, 0.20) 0%, transparent 40%)',
+            'radial-gradient(ellipse at 35% 4%, rgba(92, 58, 22, 0.24) 0%, transparent 24%)',
+            'radial-gradient(ellipse at 65% 96%, rgba(92, 58, 22, 0.22) 0%, transparent 26%)',
           ].join(', '),
           boxShadow:
-            'inset 0 0 42px rgba(84, 54, 22, 0.36), inset 0 0 12px rgba(58, 36, 14, 0.30)',
+            'inset 0 0 46px rgba(84, 54, 22, 0.42), inset 0 0 14px rgba(58, 36, 14, 0.34)',
         }}
       >
         {/* Rasgaduras finas sobre el papel envejecido */}
@@ -200,7 +205,6 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion, vari
         {/* Marco doble caligráfico */}
         <div className="relative flex-1 flex flex-col rounded-sm border border-grimoire-ornament/55 p-1.5">
           <div className="relative flex-1 flex flex-col justify-center border border-grimoire-ornament/30 px-5 py-5 sm:px-8 sm:py-5 text-center">
-            <span aria-hidden="true" className="mystic-foil-sheen" />
             {/* Esquinas caligráficas */}
             <DiplomaCorner className="absolute top-1.5 left-1.5" />
             <DiplomaCorner className="absolute top-1.5 right-1.5 rotate-90" />
