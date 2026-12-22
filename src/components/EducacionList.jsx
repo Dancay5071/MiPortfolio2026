@@ -257,13 +257,14 @@ export default function EducacionList({ isAdmin = false, onEdit, onDelete }) {
                 : 'grid grid-cols-1 gap-8'
             }
           >
-            {carreras.map((carrera) => (
+            {carreras.map((carrera, idx) => (
               <WeatheredDiploma
                 key={carrera.id}
                 titulo={carrera.titulo}
                 institucion={carrera.institucion}
                 rango={carrera.rango}
                 descripcion={carrera.descripcion}
+                variant={idx}
               />
             ))}
           </div>
