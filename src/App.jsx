@@ -85,7 +85,6 @@ function TabPanel({ children, maxWidth = 'max-w-4xl', className = '', glow = nul
     >
       {glow && <AmbientGlow variant={glow} />}
 
-      <div className="neon-orbit-line" aria-hidden="true" />
       <div className="relative z-10 w-full">
         {children}
       </div>

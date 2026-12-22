@@ -82,7 +82,7 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion }) {
 
   return (
     <article
-      className="relative w-full h-full flex flex-col p-2.5 sm:p-3 transition-shadow duration-300"
+      className="group relative w-full h-full flex flex-col p-2.5 sm:p-3 transition-shadow duration-300"
       style={{
         backgroundColor: 'var(--book-page)',
         color: 'var(--book-ink)',
@@ -100,6 +100,7 @@ export function WeatheredDiploma({ titulo, institucion, rango, descripcion }) {
       {/* Marco doble caligráfico */}
       <div className="relative flex-1 flex flex-col rounded-sm border border-grimoire-ornament/55 p-1.5">
         <div className="relative flex-1 flex flex-col justify-center border border-grimoire-ornament/30 px-5 py-5 sm:px-8 sm:py-5 text-center">
+          <span aria-hidden="true" className="mystic-foil-sheen" />
           {/* Esquinas caligráficas */}
           <DiplomaCorner className="absolute top-1.5 left-1.5" />
           <DiplomaCorner className="absolute top-1.5 right-1.5 rotate-90" />

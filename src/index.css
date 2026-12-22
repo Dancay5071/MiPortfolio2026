@@ -102,16 +102,6 @@
       transparent 70%);
 }
 
-[data-theme="light"] .neon-orbit-line {
-  background: linear-gradient(90deg,
-      transparent,
-      rgba(156, 122, 68, 0.35) 25%,
-      rgba(180, 136, 68, 0.65) 50%,
-      rgba(156, 122, 68, 0.35) 75%,
-      transparent);
-  filter: blur(0.3px) drop-shadow(0 0 3px rgba(156, 122, 68, 0.25));
-}
-
 /* Atmósfera esotérica GPU: astrolabio, humo de incienso y polvo mágico */
 @keyframes astrolabe-spin {
   from { transform: rotate(0deg); }
@@ -156,6 +146,60 @@
   100% {
     transform: translate3d(calc(var(--mote-dx, 14px) * -0.5), -130px, 0) scale(0.4);
     opacity: 0;
+  }
+}
+
+/* Chispas mágicas al hacer clic (MysticalCursor) */
+@keyframes mystic-spark-burst {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(calc(-50% + var(--spark-dx, 0px)), calc(-50% + var(--spark-dy, 0px)), 0) scale(1.1) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Brillo metálico foil dorado al hacer hover en Cartas de Tarot y Diplomas */
+.mystic-foil-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 20;
+}
+
+.mystic-foil-sheen::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 65%;
+  height: 140%;
+  transform: skewX(-24deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 180, 131, 0.08) 30%,
+    rgba(247, 231, 206, 0.24) 50%,
+    rgba(212, 180, 131, 0.08) 70%,
+    transparent 100%
+  );
+  transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .mystic-foil-sheen::after {
+  left: 150%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mystic-foil-sheen::after {
+    display: none;
   }
 }
 
@@ -430,45 +474,6 @@
 
   100% {
     transform: translate(2%, -7%) scale(1.02);
-  }
-}
-
-
-/*Hilo de luz borde del panel */
-.neon-orbit-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 140px;
-  height: 1px;
-  background: linear-gradient(90deg,
-      transparent,
-      rgba(196, 181, 253, 0.45) 25%,
-      rgba(226, 217, 254, 0.70) 50%,
-      rgba(196, 181, 253, 0.45) 75%,
-      transparent);
-  pointer-events: none;
-  z-index: 1;
-  filter: blur(0.5px) drop-shadow(0 0 4px rgba(196, 181, 253, 0.5));
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .neon-orbit-line {
-    display: block;
-    offset-path: rect(1px calc(100% - 1px) calc(100% - 1px) 1px round 1rem);
-    offset-rotate: auto;
-    animation: neon-orbit-anim 9s linear infinite;
-  }
-}
-
-@keyframes neon-orbit-anim {
-  0% {
-    offset-distance: 0%;
-  }
-
-  100% {
-    offset-distance: 100%;
   }
 }
 

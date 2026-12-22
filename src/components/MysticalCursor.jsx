@@ -1,8 +1,19 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, useSpring } from 'framer-motion';
 
+const SPARK_VECTORS = [
+  { dx: -24, dy: -20, glyph: '✦', size: 10 },
+  { dx: 22,  dy: -24, glyph: '✧', size: 9 },
+  { dx: 28,  dy: 6,   glyph: '✦', size: 8 },
+  { dx: -26, dy: 12,  glyph: '✧', size: 9 },
+  { dx: 4,   dy: -30, glyph: '·', size: 12 },
+  { dx: -6,  dy: 26,  glyph: '·', size: 12 },
+];
+
 export default function MysticalCursor() {
   const dotRef = useRef(null);
+  const sparkIdRef = useRef(0);
+  const [sparks, setSparks] = useState([]);
   const [isHovering, setIsHovering] = useState(false);
   const [isTextElement, setIsTextElement] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -50,14 +61,26 @@ export default function MysticalCursor() {
     const handleMouseLeave = () => setIsVisible(false);
     const handleMouseEnter = () => setIsVisible(true);
 
+    const handlePointerDown = (e) => {
+      if (e.target.closest('input, textarea, select')) return;
+      const burstId = ++sparkIdRef.current;
+      const burst = { id: burstId, x: e.clientX, y: e.clientY };
+      setSparks((prev) => [...prev.slice(-3), burst]);
+      setTimeout(() => {
+        setSparks((prev) => prev.filter((b) => b.id !== burstId));
+      }, 580);
+    };
+
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mouseover', handleMouseOver, { passive: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseover', handleMouseOver);
+      window.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('mouseenter', handleMouseEnter);
     };
@@ -114,6 +137,27 @@ export default function MysticalCursor() {
             scale: { type: 'spring', stiffness: 260, damping: 20 },
           }}
         />
+
+        {/* Chispas mágicas doradas al hacer clic */}
+        {sparks.map((burst) =>
+          SPARK_VECTORS.map((v, idx) => (
+            <span
+              key={`${burst.id}-${idx}`}
+              className="fixed top-0 left-0 pointer-events-none select-none text-grimoire-bronze-dark dark:text-grimoire-gold drop-shadow-[0_0_6px_rgba(212,180,131,0.75)]"
+              style={{
+                left: `${burst.x}px`,
+                top: `${burst.y}px`,
+                fontSize: `${v.size}px`,
+                lineHeight: 1,
+                '--spark-dx': `${v.dx}px`,
+                '--spark-dy': `${v.dy}px`,
+                animation: 'mystic-spark-burst 550ms cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              }}
+            >
+              {v.glyph}
+            </span>
+          ))
+        )}
       </div>
     </>
   );

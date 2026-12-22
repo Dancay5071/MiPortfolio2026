@@ -60,7 +60,8 @@ export function FeaturedTarotProject({
       ].join(' ')}
     >
       {/* Marco interior doble con esquinas filigrana */}
-      <div className="relative rounded-2xl border border-grimoire-bronze/30 dark:border-grimoire-gold/25 p-4 sm:p-6">
+      <div className="relative overflow-hidden rounded-2xl border border-grimoire-bronze/30 dark:border-grimoire-gold/25 p-4 sm:p-6">
+        <span aria-hidden="true" className="mystic-foil-sheen" />
         <TarotCorner className="absolute top-2 left-2" />
         <TarotCorner className="absolute top-2 right-2 rotate-90" />
         <TarotCorner className="absolute bottom-2 left-2 -rotate-90" />
@@ -233,7 +234,8 @@ export default function TarotProjectCard({
       ].join(' ')}
     >
       {/* Marco interior doble estilo naipe con esquinas ornamentales */}
-      <div className="relative h-full rounded-xl border border-grimoire-bronze/25 dark:border-grimoire-gold/20 p-4 flex flex-col justify-between gap-3.5">
+      <div className="relative h-full overflow-hidden rounded-xl border border-grimoire-bronze/25 dark:border-grimoire-gold/20 p-4 flex flex-col justify-between gap-3.5">
+        <span aria-hidden="true" className="mystic-foil-sheen" />
         <TarotCorner className="absolute top-1.5 left-1.5" />
         <TarotCorner className="absolute top-1.5 right-1.5 rotate-90" />
         <TarotCorner className="absolute bottom-1.5 left-1.5 -rotate-90" />
