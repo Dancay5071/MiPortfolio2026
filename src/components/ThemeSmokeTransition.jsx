@@ -2,99 +2,110 @@ import { createPortal } from 'react-dom';
 
 const PALETTES = {
   dark: {
-    veil: 'radial-gradient(circle at var(--smoke-x) var(--smoke-y), rgba(17, 13, 30, 0.94) 0%, rgba(11, 9, 20, 0.90) 58%, rgba(8, 6, 16, 0.84) 100%)',
-    plumeA:
-      'radial-gradient(ellipse 56% 48% at 46% 52%, rgba(36, 26, 68, 0.92) 0%, rgba(20, 15, 38, 0.78) 42%, rgba(11, 9, 20, 0.35) 70%, transparent 100%)',
-    plumeB:
-      'radial-gradient(ellipse 46% 58% at 55% 46%, rgba(112, 92, 168, 0.50) 0%, rgba(44, 32, 82, 0.62) 40%, rgba(15, 11, 28, 0.25) 68%, transparent 100%)',
-    halo:
-      'radial-gradient(circle, rgba(212, 175, 55, 0.36) 0%, rgba(196, 181, 253, 0.24) 36%, transparent 72%)',
+    veil: 'linear-gradient(to top, rgba(10, 8, 20, 0.96) 0%, rgba(17, 13, 32, 0.90) 55%, rgba(11, 9, 20, 0.72) 100%)',
+    plumeLeft:
+      'radial-gradient(ellipse 52% 48% at 45% 52%, rgba(34, 24, 66, 0.92) 0%, rgba(18, 13, 36, 0.78) 46%, rgba(11, 9, 20, 0.25) 74%, transparent 100%)',
+    plumeCenter:
+      'radial-gradient(ellipse 58% 52% at 50% 48%, rgba(48, 34, 92, 0.90) 0%, rgba(22, 16, 44, 0.80) 48%, rgba(11, 9, 20, 0.30) 76%, transparent 100%)',
+    plumeRight:
+      'radial-gradient(ellipse 50% 54% at 56% 50%, rgba(92, 74, 148, 0.62) 0%, rgba(30, 22, 58, 0.74) 44%, rgba(11, 9, 20, 0.22) 72%, transparent 100%)',
+    wispAccent:
+      'radial-gradient(ellipse 40% 55% at 50% 50%, rgba(212, 175, 55, 0.30) 0%, rgba(196, 181, 253, 0.26) 40%, transparent 74%)',
   },
   light: {
-    veil: 'radial-gradient(circle at var(--smoke-x) var(--smoke-y), rgba(237, 227, 210, 0.95) 0%, rgba(230, 216, 193, 0.90) 58%, rgba(220, 203, 175, 0.84) 100%)',
-    plumeA:
-      'radial-gradient(ellipse 56% 48% at 46% 52%, rgba(212, 182, 134, 0.88) 0%, rgba(232, 218, 194, 0.78) 44%, rgba(237, 227, 210, 0.36) 72%, transparent 100%)',
-    plumeB:
-      'radial-gradient(ellipse 46% 58% at 55% 46%, rgba(186, 144, 82, 0.48) 0%, rgba(222, 202, 168, 0.60) 42%, rgba(237, 227, 210, 0.24) 70%, transparent 100%)',
-    halo:
-      'radial-gradient(circle, rgba(212, 175, 55, 0.45) 0%, rgba(186, 144, 82, 0.24) 38%, transparent 72%)',
+    veil: 'linear-gradient(to top, rgba(232, 218, 194, 0.96) 0%, rgba(237, 227, 210, 0.90) 55%, rgba(244, 236, 222, 0.72) 100%)',
+    plumeLeft:
+      'radial-gradient(ellipse 52% 48% at 45% 52%, rgba(210, 178, 128, 0.90) 0%, rgba(232, 218, 194, 0.78) 48%, rgba(237, 227, 210, 0.28) 76%, transparent 100%)',
+    plumeCenter:
+      'radial-gradient(ellipse 58% 52% at 50% 48%, rgba(224, 196, 152, 0.92) 0%, rgba(237, 225, 204, 0.80) 48%, rgba(237, 227, 210, 0.30) 76%, transparent 100%)',
+    plumeRight:
+      'radial-gradient(ellipse 50% 54% at 56% 50%, rgba(186, 146, 86, 0.56) 0%, rgba(224, 204, 172, 0.72) 45%, rgba(237, 227, 210, 0.24) 74%, transparent 100%)',
+    wispAccent:
+      'radial-gradient(ellipse 40% 55% at 50% 50%, rgba(212, 175, 55, 0.42) 0%, rgba(186, 144, 82, 0.22) 42%, transparent 74%)',
   },
 };
 
 /**
- * Velo de Niebla Radial al cambiar de tema (Noche Cósmica <-> Manuscrito Solar).
- * Nace desde las coordenadas exactas del botón Sol/Luna, cubre suavemente la escena
- * en el pico (~270ms) donde ocurre el cambio de tema y se disipa en bruma (~720ms).
+ * Bocanada de Incienso Ascendente (Opción B) al cambiar de tema.
+ * Múltiples columnas suaves de humo suben en diagonal desde la base,
+ * cubren la escena en el pico (~290ms) donde ocurre el cambio de tema
+ * y se evaporan hacia arriba (~820ms).
  */
 export default function ThemeSmokeTransition({ transition }) {
   if (!transition || typeof document === 'undefined') return null;
 
-  const { id, x, y, targetTheme } = transition;
+  const { id, targetTheme } = transition;
   const palette = PALETTES[targetTheme] ?? PALETTES.dark;
-
-  const vw = typeof window !== 'undefined' ? window.innerWidth : 1440;
-  const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
-  const maxDist = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y));
-  const plumeDiameter = Math.ceil(maxDist * 2.5);
 
   return createPortal(
     <div
       key={id}
       aria-hidden="true"
       className="fixed inset-0 z-[9998] pointer-events-none overflow-hidden"
-      style={{
-        '--smoke-x': `${x}px`,
-        '--smoke-y': `${y}px`,
-      }}
     >
-      {/* Velo atmosférico suave */}
+      {/* Velo ascendente de incienso */}
       <div
-        className="absolute inset-0 theme-smoke-veil"
+        className="absolute inset-0 theme-incense-veil"
         style={{ background: palette.veil }}
       />
 
-      {/* Voluta principal de humo expandiéndose desde el botón */}
+      {/* Columna izquierda subiendo en diagonal hacia la derecha */}
       <div
-        className="absolute rounded-full theme-smoke-plume-a"
+        className="absolute rounded-full theme-incense-left"
         style={{
-          left: `${x}px`,
-          top: `${y}px`,
-          width: `${plumeDiameter}px`,
-          height: `${plumeDiameter}px`,
-          marginLeft: `${-plumeDiameter / 2}px`,
-          marginTop: `${-plumeDiameter / 2}px`,
-          background: palette.plumeA,
-          filter: 'blur(38px)',
+          bottom: '-42vh',
+          left: '-14vw',
+          width: '78vw',
+          height: '82vh',
+          minWidth: '420px',
+          minHeight: '420px',
+          background: palette.plumeLeft,
+          filter: 'blur(42px)',
         }}
       />
 
-      {/* Segunda voluta asimétrica en contra-giro para textura orgánica de incienso */}
+      {/* Voluta central principal */}
       <div
-        className="absolute rounded-full theme-smoke-plume-b"
+        className="absolute rounded-full theme-incense-center"
         style={{
-          left: `${x}px`,
-          top: `${y}px`,
-          width: `${Math.ceil(plumeDiameter * 1.08)}px`,
-          height: `${Math.ceil(plumeDiameter * 0.94)}px`,
-          marginLeft: `${-Math.ceil(plumeDiameter * 1.08) / 2}px`,
-          marginTop: `${-Math.ceil(plumeDiameter * 0.94) / 2}px`,
-          background: palette.plumeB,
+          bottom: '-48vh',
+          left: '12vw',
+          width: '82vw',
+          height: '90vh',
+          minWidth: '460px',
+          minHeight: '460px',
+          background: palette.plumeCenter,
           filter: 'blur(46px)',
         }}
       />
 
-      {/* Destello solar/lunar alrededor del botón origen */}
+      {/* Columna derecha subiendo en diagonal hacia la izquierda */}
       <div
-        className="absolute rounded-full theme-smoke-halo"
+        className="absolute rounded-full theme-incense-right"
         style={{
-          left: `${x}px`,
-          top: `${y}px`,
-          width: '420px',
-          height: '420px',
-          marginLeft: '-210px',
-          marginTop: '-210px',
-          background: palette.halo,
-          filter: 'blur(24px)',
+          bottom: '-38vh',
+          right: '-14vw',
+          width: '76vw',
+          height: '84vh',
+          minWidth: '420px',
+          minHeight: '420px',
+          background: palette.plumeRight,
+          filter: 'blur(44px)',
+        }}
+      />
+
+      {/* Bruma luminosa de sahumerio (oro solar / velo lunar) */}
+      <div
+        className="absolute rounded-full theme-incense-wisp"
+        style={{
+          bottom: '-34vh',
+          left: '26vw',
+          width: '52vw',
+          height: '76vh',
+          minWidth: '300px',
+          minHeight: '380px',
+          background: palette.wispAccent,
+          filter: 'blur(36px)',
         }}
       />
     </div>,

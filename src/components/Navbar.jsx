@@ -351,7 +351,7 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
     };
   }, []);
 
-  const handleThemeToggle = useCallback((e) => {
+  const handleThemeToggle = useCallback(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -361,23 +361,20 @@ export default function Navbar({ activeTab, setActiveTab, session, onContactClic
       return;
     }
 
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = Math.round(rect.left + rect.width / 2);
-    const y = Math.round(rect.top + rect.height / 2);
     const targetTheme = isDark ? 'light' : 'dark';
 
     if (switchTimerRef.current) clearTimeout(switchTimerRef.current);
     if (clearTimerRef.current) clearTimeout(clearTimerRef.current);
 
-    setSmokeTransition({ id: Date.now(), x, y, targetTheme });
+    setSmokeTransition({ id: Date.now(), targetTheme });
 
     switchTimerRef.current = setTimeout(() => {
       setTheme(targetTheme);
-    }, 260);
+    }, 280);
 
     clearTimerRef.current = setTimeout(() => {
       setSmokeTransition(null);
-    }, 740);
+    }, 860);
   }, [isDark, setTheme, toggleTheme]);
 
   useEffect(() => {
