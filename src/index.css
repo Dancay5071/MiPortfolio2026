@@ -720,24 +720,29 @@
   display: inline-block;
   flex-shrink: 0;
   animation: mystic-cat-float 4s ease-in-out infinite;
-  filter:
-    drop-shadow(0 0 4px rgba(196, 181, 253, 0.18)) drop-shadow(0 0 12px rgba(139, 92, 246, 0.10));
+  filter: drop-shadow(0 2px 6px rgba(138, 102, 50, 0.22));
   will-change: transform, filter;
+}
+
+.dark .mystic-cat-loader {
+  filter:
+    drop-shadow(0 0 5px rgba(212, 175, 55, 0.26))
+    drop-shadow(0 0 14px rgba(196, 181, 253, 0.14));
 }
 
 .mystic-cat-loader--sm {
   width: 20px;
-  height: 16px;
+  height: 20px;
 }
 
 .mystic-cat-loader--md {
-  width: 56px;
-  height: 45px;
+  width: 64px;
+  height: 64px;
 }
 
 .mystic-cat-loader--lg {
-  width: 112px;
-  height: 90px;
+  width: 132px;
+  height: 132px;
 }
 
 .mystic-cat-silhouette {
@@ -745,12 +750,12 @@
 }
 
 .mystic-cat-halo {
-  transform-origin: 40px 28px;
-  animation: mystic-halo-spin 20s linear infinite;
+  transform-origin: 44px 44px;
+  animation: mystic-halo-spin 22s linear infinite;
 }
 
 .mystic-cat-halo--inner {
-  animation: mystic-halo-counterspin 30s linear infinite;
+  animation: mystic-halo-counterspin 32s linear infinite;
 }
 
 .mystic-cat-star {

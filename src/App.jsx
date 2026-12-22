@@ -348,10 +348,12 @@ function App() {
     addToast('Modo Demo cerrado.', 'info');
   };
 
-  if (isLoading) return <LoaderGlobal />;
-
   return (
-    <MouseGlowLayout className={`w-full ${activeTab === 'inicio' ? 'h-screen max-h-screen md:overflow-hidden' : 'min-h-screen'}`}>
+    <>
+      <AnimatePresence>
+        {isLoading && <LoaderGlobal key="global-loader" />}
+      </AnimatePresence>
+      <MouseGlowLayout className={`w-full ${activeTab === 'inicio' ? 'h-screen max-h-screen md:overflow-hidden' : 'min-h-screen'}`}>
       <Suspense fallback={null}>
         {isContactOpen && <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />}
         {isCvModalOpen && <CvRequestModal isOpen={isCvModalOpen} onClose={() => setIsCvModalOpen(false)} />}
@@ -508,6 +510,7 @@ function App() {
         )}
       </div>
     </MouseGlowLayout>
+    </>
   );
 }
 
