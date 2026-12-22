@@ -96,7 +96,7 @@ export default function MouseGlowLayout({ children, className = '' }) {
             aria-hidden="true"
             style={{
               ...baseStyle,
-              zIndex: -10,
+              zIndex: 1,
               width: `${GLOW_SIZE}px`,
               height: `${GLOW_SIZE}px`,
               background: 'var(--mouse-glow-outer)',
@@ -110,7 +110,7 @@ export default function MouseGlowLayout({ children, className = '' }) {
             aria-hidden="true"
             style={{
               ...baseStyle,
-              zIndex: -9,
+              zIndex: 2,
               width: `${CORE_SIZE}px`,
               height: `${CORE_SIZE}px`,
               background: 'var(--mouse-glow-core)',

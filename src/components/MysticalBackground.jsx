@@ -26,7 +26,7 @@ function AstrolabeBackdrop() {
       <svg
         viewBox="0 0 600 600"
         fill="none"
-        className="w-[92vmin] h-[92vmin] max-w-[840px] max-h-[840px] text-grimoire-bronze/[0.13] dark:text-grimoire-gold/[0.085]"
+        className="w-[92vmin] h-[92vmin] max-w-[840px] max-h-[840px] text-grimoire-bronze/[0.16] dark:text-grimoire-gold/[0.12]"
       >
         {/* Anillo exterior rotando lentamente en sentido horario */}
         <g
@@ -100,8 +100,8 @@ function AstrolabeBackdrop() {
 export default function MysticalBackground() {
   return (
     <div
-      className="fixed inset-0 overflow-hidden pointer-events-none select-none transition-colors duration-300"
-      style={{ zIndex: -10, background: 'var(--bg-canvas)' }}
+      className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none transition-colors duration-300"
+      style={{ background: 'var(--bg-canvas)' }}
       aria-hidden="true"
     >
       {/* Halo solar cálido exclusivo del Modo Claro (Manuscrito Solar) */}
@@ -248,7 +248,7 @@ export default function MysticalBackground() {
         style={{
           position: 'fixed',
           inset: 0,
-          zIndex: -5,
+          zIndex: 1,
           pointerEvents: 'none',
           opacity: 0.035,
           mixBlendMode: 'soft-light',

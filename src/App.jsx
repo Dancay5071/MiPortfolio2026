@@ -358,7 +358,7 @@ function App() {
         {isCvModalOpen && <CvRequestModal isOpen={isCvModalOpen} onClose={() => setIsCvModalOpen(false)} />}
       </Suspense>
       <MysticalCursor />
-      <div className={`relative w-full flex flex-col font-sans bg-[var(--color-light)] text-[var(--color-dark)] ${activeTab === 'inicio' ? 'h-screen max-h-screen md:overflow-hidden' : 'min-h-screen overflow-x-hidden'}`}>
+      <div className={`relative w-full flex flex-col font-sans bg-transparent text-[var(--color-dark)] ${activeTab === 'inicio' ? 'h-screen max-h-screen md:overflow-hidden' : 'min-h-screen overflow-x-hidden'}`}>
 
         <MysticalBackground />
         <div className={`relative z-10 w-full max-w-6xl mx-auto px-2 md:px-8 flex flex-col bg-transparent ${activeTab === 'inicio' ? 'h-full justify-between' : 'min-h-screen'}`}>
