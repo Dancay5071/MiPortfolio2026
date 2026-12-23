@@ -4,11 +4,6 @@ import LoadError from './LoadError';
 import GrimoireModal from './GrimoireModal';
 import { splitDescription } from '../utils/text';
 
-const ROMAN_NUMERALS = [
-  'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X',
-  'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX',
-];
-const toRoman = (n) => ROMAN_NUMERALS[n - 1] || String(n);
 
 // Diccionario para interpretar meses en español
 const MESES = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
@@ -18,12 +13,12 @@ const parseFechaExperiencia = (fechaStr, esFin = false) => {
   if (!fechaStr) return esFin ? new Date(9999, 0, 1) : new Date(0);
   const s = String(fechaStr).toLowerCase().trim();
 
-  // Si dice Actualidad o Presente
+  
   if (s.includes('actual') || s.includes('presente')) {
     return new Date(9999, 0, 1);
   }
 
-  // Formato "Mes AAAA"
+  
   const matchMesAno = s.match(/([a-z]{3})[a-z]*[\s/-]+(\d{4})/i);
   if (matchMesAno) {
     const mes = MESES[matchMesAno[1].slice(0, 3)] ?? 0;
@@ -31,7 +26,7 @@ const parseFechaExperiencia = (fechaStr, esFin = false) => {
     return new Date(ano, mes, 1);
   }
 
-  // Formato solo año ej: "2024"
+  
   const matchAno = s.match(/(\d{4})/);
   if (matchAno) {
     const ano = parseInt(matchAno[1], 10);
@@ -41,7 +36,7 @@ const parseFechaExperiencia = (fechaStr, esFin = false) => {
   return new Date(0);
 };
 
-// Formatea el rango visualmente
+
 const formatRango = (inicio, fin) => {
   const i = inicio ? String(inicio).trim() : '';
   const f = fin ? String(fin).trim() : '';
@@ -71,7 +66,7 @@ const mapExperiencia = (data) => ({
 
 function CelestialNode({ isFeatured, index }) {
   if (isFeatured) {
-    // Sol radiante para el capítulo actual / destacado
+    
     return (
       <span
         aria-hidden="true"
@@ -91,7 +86,7 @@ function CelestialNode({ isFeatured, index }) {
     );
   }
 
-  // Fases lunares alternadas para capítulos anteriores
+  
   const isHalfMoon = index % 2 === 1;
   return (
     <span
@@ -158,7 +153,7 @@ function GrimoireExperienceView({ data }) {
   return (
     <div className="w-full max-w-3xl mx-auto px-3 sm:px-4">
       <div className="relative">
-        {/* Eje vertical alquímico */}
+        
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-[17px] top-5 bottom-5 w-px"
@@ -206,7 +201,7 @@ function GrimoireExperienceView({ data }) {
                         ].join(' '),
                   ].join(' ')}
                 >
-                  {/* Cabecera: Capítulo + Fechas + Badge Actualidad */}
+                 
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span className="font-mono-hud text-[11px] tracking-[0.18em] uppercase text-grimoire-bronze-dark dark:text-grimoire-gold">
                       Capítulo {chapterNum}
@@ -221,7 +216,7 @@ function GrimoireExperienceView({ data }) {
                     )}
                   </div>
 
-                  {/* Cargo (tipografía legible con minúsculas) */}
+                  
                   <h3
                     className={[
                       'font-sans-body font-semibold leading-snug tracking-tight transition-colors',
@@ -233,7 +228,7 @@ function GrimoireExperienceView({ data }) {
                     {exp.cargo}
                   </h3>
 
-                  {/* Institución + Acción Leer capítulo */}
+                 
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
                     <p className="text-sm text-stone-700 dark:text-indigo-200/80">
                       {exp.empresa}
@@ -248,7 +243,7 @@ function GrimoireExperienceView({ data }) {
                           : 'border-grimoire-bronze/25 dark:border-grimoire-gold/25 text-stone-700 dark:text-grimoire-gold/80 opacity-80 sm:opacity-65 group-hover:opacity-100 group-hover:border-grimoire-bronze/55 dark:group-hover:border-grimoire-gold/55',
                       ].join(' ')}
                     >
-                      Leer capítulo ✧
+                      Detalles 
                     </span>
                   </div>
 
@@ -307,7 +302,7 @@ const sortExperiencia = (resData) =>
   });
 
 export default function ExperienciaList({ isAdmin = false, onEdit, onDelete }) {
-  // Si ya hay datos en caché (visita previa a la pestaña), se muestran al instante.
+  
   const [data, setData] = useState(() => {
     const cached = peekCache('experience');
     return cached ? sortExperiencia(cached) : [];
@@ -342,7 +337,7 @@ export default function ExperienciaList({ isAdmin = false, onEdit, onDelete }) {
 
   if (data.length === 0) return (
     <div className="text-center text-indigo-400/30 text-sm py-10 tracking-widest">
-      ◊ Sin registros
+       Sin registros
     </div>
   );
 
