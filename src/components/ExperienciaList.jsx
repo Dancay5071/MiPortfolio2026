@@ -203,10 +203,7 @@ function GrimoireExperienceView({ data }) {
                 >
                  
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="font-mono-hud text-[11px] tracking-[0.18em] uppercase text-grimoire-bronze-dark dark:text-grimoire-gold">
-                      Capítulo {chapterNum}
-                      {displayPeriod ? ` · ${displayPeriod}` : ''}
-                    </span>
+                   
 
                     {isCurrent && (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono-hud text-[11px] tracking-[0.14em] uppercase border border-grimoire-bronze/45 dark:border-grimoire-gold/45 bg-grimoire-bronze/10 dark:bg-grimoire-gold/10 text-grimoire-bronze-dark dark:text-grimoire-gold">
@@ -247,7 +244,7 @@ function GrimoireExperienceView({ data }) {
                     </span>
                   </div>
 
-                  {/* Stack / etiquetas si existen */}
+                
                   {exp.tecnologias.length > 0 && (
                     <div className="mt-3 pt-2.5 border-t border-black/10 dark:border-white/10 flex flex-wrap gap-1.5">
                       {exp.tecnologias.slice(0, 4).map((tech) => (
