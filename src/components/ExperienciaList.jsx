@@ -147,8 +147,6 @@ function GrimoireExperienceView({ data }) {
   const selected = selectedIndex !== null ? data[selectedIndex] : null;
 
   const parsedDescription = splitDescription(selected?.descripcion);
-  const selectedChapter =
-    selectedIndex !== null ? `Capítulo ${toRoman(data.length - selectedIndex)}` : '';
 
   return (
     <div className="w-full max-w-3xl mx-auto px-3 sm:px-4">
@@ -165,7 +163,6 @@ function GrimoireExperienceView({ data }) {
 
         <ol className="space-y-4 sm:space-y-5">
           {data.map((exp, index) => {
-            const chapterNum = toRoman(data.length - index);
             const isCurrent = exp.rango.toLowerCase().includes('actualidad');
             const isFeatured = isCurrent || index === 0;
             const displayPeriod = isCurrent
@@ -181,7 +178,7 @@ function GrimoireExperienceView({ data }) {
                 <button
                   type="button"
                   onClick={() => setSelectedIndex(index)}
-                  aria-label={`Detalles ${chapterNum}: ${exp.cargo} en ${exp.empresa}`}
+                  aria-label={`Detalles: ${exp.cargo} en ${exp.empresa}`}
                   className={[
                     'flex-1 text-left cursor-pointer rounded-2xl transition-all duration-300',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500',
@@ -202,16 +199,22 @@ function GrimoireExperienceView({ data }) {
                   ].join(' ')}
                 >
                  
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                   
+                  {(displayPeriod || isCurrent) && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      {displayPeriod && (
+                        <p className="font-mono-hud text-[11px] tracking-[0.18em] uppercase text-grimoire-bronze-dark dark:text-grimoire-gold/90">
+                          {displayPeriod}
+                        </p>
+                      )}
 
-                    {isCurrent && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono-hud text-[11px] tracking-[0.14em] uppercase border border-grimoire-bronze/45 dark:border-grimoire-gold/45 bg-grimoire-bronze/10 dark:bg-grimoire-gold/10 text-grimoire-bronze-dark dark:text-grimoire-gold">
-                        <span aria-hidden="true">☉</span>
-                        Actualidad
-                      </span>
-                    )}
-                  </div>
+                      {isCurrent && (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono-hud text-[11px] tracking-[0.14em] uppercase border border-grimoire-bronze/45 dark:border-grimoire-gold/45 bg-grimoire-bronze/10 dark:bg-grimoire-gold/10 text-grimoire-bronze-dark dark:text-grimoire-gold">
+                          <span aria-hidden="true">☉</span>
+                          Actualidad
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   
                   <h3
@@ -276,7 +279,7 @@ function GrimoireExperienceView({ data }) {
         hasNext={selectedIndex !== null && selectedIndex < data.length - 1}
         onPrev={() => setSelectedIndex((i) => (i !== null && i > 0 ? i - 1 : i))}
         onNext={() => setSelectedIndex((i) => (i !== null && i < data.length - 1 ? i + 1 : i))}
-        categoryLabel={selectedChapter ? `${selectedChapter} · Experiencia Laboral` : 'Experiencia Laboral'}
+        categoryLabel="Experiencia Laboral"
         title={selected?.cargo}
         subtitle={selected?.empresa}
         period={selected?.rango}
