@@ -181,7 +181,7 @@ function GrimoireExperienceView({ data }) {
                 <button
                   type="button"
                   onClick={() => setSelectedIndex(index)}
-                  aria-label={`Leer Capítulo ${chapterNum}: ${exp.cargo} en ${exp.empresa}`}
+                  aria-label={`Detalles ${chapterNum}: ${exp.cargo} en ${exp.empresa}`}
                   className={[
                     'flex-1 text-left cursor-pointer rounded-2xl transition-all duration-300',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500',
