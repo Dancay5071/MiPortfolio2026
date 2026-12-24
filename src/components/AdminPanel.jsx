@@ -28,7 +28,7 @@ const CX = {
     'text-sm text-ink font-sans-body',
     'placeholder:text-stone-500 dark:placeholder:text-indigo-300/65 placeholder:font-light',
     'outline-none',
-    'focus:ring-2 focus:ring-violet-500/30 focus:border-violet-600/60 focus:bg-white dark:focus:ring-indigo-400/70 dark:focus:border-indigo-300/80 dark:focus:bg-white/10 dark:focus:shadow-[0_0_15px_rgba(99,102,241,0.25)]',
+    'focus:ring-2 focus:ring-grimoire-bronze/35 focus:border-grimoire-bronze focus:bg-white dark:focus:ring-indigo-400/70 dark:focus:border-indigo-300/80 dark:focus:bg-white/10 dark:focus:shadow-[0_0_15px_rgba(99,102,241,0.25)]',
     'transition-all duration-400 ease-out',
     'disabled:opacity-40 disabled:cursor-not-allowed',
   ].join(' '),
@@ -40,7 +40,7 @@ const CX = {
     'rounded-xl',
     'text-sm text-ink font-sans-body',
     'outline-none cursor-pointer',
-    'focus:ring-2 focus:ring-violet-500/30 focus:border-violet-600/60 focus:bg-white dark:focus:ring-indigo-400/60 dark:focus:border-indigo-300/70 dark:focus:bg-white/10 dark:focus:shadow-[0_0_15px_rgba(99,102,241,0.20)]',
+    'focus:ring-2 focus:ring-grimoire-bronze/35 focus:border-grimoire-bronze focus:bg-white dark:focus:ring-indigo-400/60 dark:focus:border-indigo-300/70 dark:focus:bg-white/10 dark:focus:shadow-[0_0_15px_rgba(99,102,241,0.20)]',
     'transition-all duration-300 ease-out',
   ].join(' '),
 
@@ -987,13 +987,13 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
               >
                 Modo Invitado
               </MysticButton>
-              <p className="text-center text-[9px] font-mono-hud tracking-widest text-indigo-300/30 uppercase">
+              <p className="text-center text-[9px] font-mono-hud tracking-widest text-stone-600 dark:text-indigo-300/30 uppercase">
                 Solo lectura
               </p>
             </div>
 
             {/* Footer del panel */}
-            <p className="text-center text-[9px] font-mono-hud text-violet-400/20 tracking-[0.2em] pt-2 border-t border-white/5">
+            <p className="text-center text-[9px] font-mono-hud text-stone-500 dark:text-violet-400/20 tracking-[0.2em] pt-2 border-t border-amber-900/15 dark:border-white/5">
               Sistema protegido
             </p>
           </MysticFormPanel>
@@ -1033,31 +1033,36 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
           </p>
           {/* DEMO badge */}
           {isDemoUser && (
-            <div className="mt-2.5 flex items-center gap-1.5 px-3 py-1 rounded-none border border-indigo-500/25 bg-indigo-900/20">
-              <span className="inline-block w-1.5 h-1.5 rounded-none bg-indigo-400 animate-pulse" />
-              <span className="text-[9px] text-indigo-300/70 tracking-widest uppercase">Demo</span>
+            <div className="mt-2.5 flex items-center gap-1.5 px-3 py-1 rounded-none border border-grimoire-bronze/40 bg-grimoire-bronze/15 dark:border-indigo-500/25 dark:bg-indigo-900/20">
+              <span className="inline-block w-1.5 h-1.5 rounded-none bg-grimoire-bronze-dark dark:bg-indigo-400 animate-pulse" />
+              <span className="text-[9px] text-grimoire-ink dark:text-indigo-300/70 tracking-widest uppercase">Demo</span>
             </div>
           )}
         </div>
 
         {/* Nav */}
         <nav className="flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-x-visible scrollbar-none">
-          {navItems.map(item => (
-            <button
-              key={item.id}
-              onClick={() => setActiveSubTab(item.id)}
-              className={currentTab === item.id ? CX.navActive : CX.navInactive}
-            >
-              <span className="text-indigo-400/60 text-[10px]">{item.icon}</span>
-              {item.label}
-            </button>
-          ))}
+          {navItems.map(item => {
+            const isActive = currentTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => setActiveSubTab(item.id)}
+                className={isActive ? CX.navActive : CX.navInactive}
+              >
+                <span className={`text-[10px] ${isActive ? 'text-grimoire-gold dark:text-indigo-300' : 'text-grimoire-bronze-dark dark:text-indigo-400/60'}`}>
+                  {item.icon}
+                </span>
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
 
         {/* Logout */}
         <button
           onClick={handleLogout}
-          className="mt-auto hidden md:flex items-center gap-2 px-4 py-2 text-[10px] tracking-widest text-rose-400/80 hover:text-rose-300 rounded-xl border border-transparent hover:border-rose-500/20 hover:bg-rose-900/15 hover:shadow-[0_0_15px_rgba(244,63,94,0.15)] transition-all duration-300"
+          className="mt-auto hidden md:flex items-center gap-2 px-4 py-2 text-[10px] tracking-widest text-rose-700 hover:text-rose-900 dark:text-rose-400/80 dark:hover:text-rose-300 rounded-xl border border-transparent hover:border-rose-700/25 dark:hover:border-rose-500/20 hover:bg-rose-700/10 dark:hover:bg-rose-900/15 dark:hover:shadow-[0_0_15px_rgba(244,63,94,0.15)] transition-all duration-300 cursor-pointer"
         >
           <span className="text-xs">◊</span> Cerrar sesión
         </button>
@@ -1071,7 +1076,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
         {currentTab === 'profile' && (
           <div>
             <h2 className={CX.sectionHead}>
-              <span className="text-indigo-400/60">◊</span> Perfil General
+              <span className="text-grimoire-bronze-dark dark:text-indigo-400/60">◊</span> Perfil General
             </h2>
             <form onSubmit={handleProfileSubmit} className="space-y-4">
               <Field label="NOMBRE MOSTRADO">
@@ -1162,7 +1167,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
                   </div>
 
                   {isDemoUser && (
-                    <p className="text-[10px] text-amber-300/60 font-mono tracking-wider flex items-center gap-1.5">
+                    <p className="text-[10px] text-amber-800 dark:text-amber-300/60 font-mono tracking-wider flex items-center gap-1.5">
                       <span>◊</span>
                       <span>Modo Invitado: La carga y edición del CV se encuentra en modo solo lectura.</span>
                     </p>
@@ -1170,7 +1175,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
 
                   {/* Campo opcional para pegar link externo si se prefiere */}
                   <div className="space-y-1">
-                    <label className="text-[9px] font-mono tracking-wider text-indigo-300/40 uppercase block">
+                    <label className="text-[9px] font-mono tracking-wider text-stone-600 dark:text-indigo-300/40 uppercase block">
                       O pegar enlace directo a un PDF externo (Google Drive, Dropbox, etc.):
                     </label>
                     <input
@@ -1218,13 +1223,13 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
         {/* SUB-TAB: MENSAJES DE CONTACTO */}
         {currentTab === 'messages' && (
           <div>
-            <div className="flex justify-between items-center mb-6 border-b border-indigo-400/8 pb-3">
+            <div className="flex justify-between items-center mb-6 border-b border-amber-900/15 dark:border-indigo-400/8 pb-3">
               <h2 className={CX.sectionHead}>
-                <span className="text-indigo-400/60">✉</span> Bandeja de Mensajes ({messages.length})
+                <span className="text-grimoire-bronze-dark dark:text-indigo-400/60">✉</span> Bandeja de Mensajes ({messages.length})
               </h2>
               <button
                 onClick={fetchMessages}
-                className="text-[10px] uppercase tracking-widest text-indigo-300/60 hover:text-indigo-100 flex items-center gap-1.5 cursor-pointer"
+                className="text-[10px] uppercase tracking-widest text-stone-700 hover:text-grimoire-ink dark:text-indigo-300/60 dark:hover:text-indigo-100 flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 Actualizar ◊
               </button>
@@ -1235,7 +1240,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
                 <CatHeadLoader size="md" />
               </div>
             ) : messages.length === 0 ? (
-              <div className="text-center py-12 text-xs font-mono-hud text-indigo-300/40 tracking-widest">
+              <div className="text-center py-12 text-xs font-mono-hud text-stone-600 dark:text-indigo-300/40 tracking-widest">
                 ◊ No hay mensajes recibidos aún ◊
               </div>
             ) : (
@@ -1243,27 +1248,27 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
                 {messages.map(msg => (
                   <div
                     key={msg.id}
-                    className="bg-white/4 border border-white/8 rounded-xl p-5 hover:border-violet-400/25 transition-all duration-300"
+                    className="bg-grimoire-ivory/90 dark:bg-white/4 border border-grimoire-bronze/35 dark:border-white/8 rounded-xl p-5 hover:border-grimoire-bronze/70 dark:hover:border-violet-400/25 shadow-[0_6px_20px_rgba(36,26,20,0.06)] dark:shadow-none transition-all duration-300"
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3 mb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-900/15 dark:border-white/5 pb-3 mb-3">
                       <div>
-                        <h3 className="font-semibold text-mystic-star text-sm">{msg.nombre}</h3>
+                        <h3 className="font-semibold text-grimoire-ink dark:text-mystic-star text-sm">{msg.nombre}</h3>
                         <a
                           href={`mailto:${msg.email}`}
-                          className="text-xs text-indigo-300/70 hover:text-amber-200 transition-colors"
+                          className="text-xs text-stone-700 hover:text-grimoire-bronze-dark dark:text-indigo-300/70 dark:hover:text-amber-200 transition-colors"
                         >
                           {msg.email}
                         </a>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] font-mono-hud text-indigo-300/40">
+                        <span className="text-[10px] font-mono-hud text-stone-600 dark:text-indigo-300/40">
                           {new Date(msg.created_at).toLocaleDateString('es-AR', {
                             day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
                           })}
                         </span>
                         <button
                           onClick={() => handleDeleteMsg(msg.id)}
-                          className="text-rose-400/60 hover:text-rose-300 text-xs px-2 py-1 rounded transition-colors"
+                          className="text-rose-700/75 hover:text-rose-900 hover:bg-rose-700/10 dark:text-rose-400/60 dark:hover:text-rose-300 dark:hover:bg-transparent text-xs px-2 py-1 rounded transition-colors cursor-pointer"
                           title="Eliminar mensaje"
                         >
                           ✕
@@ -1271,14 +1276,14 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
                       </div>
                     </div>
 
-                    <p className="text-sm text-indigo-100/90 leading-relaxed font-sans-body whitespace-pre-line bg-black/20 p-3 rounded-lg border border-white/5">
+                    <p className="text-sm text-stone-800 dark:text-indigo-100/90 leading-relaxed font-sans-body whitespace-pre-line bg-amber-950/[0.06] dark:bg-black/20 p-3.5 rounded-lg border border-grimoire-bronze/25 dark:border-white/5">
                       {msg.mensaje}
                     </p>
 
                     <div className="mt-3 flex justify-end">
                       <a
                         href={`mailto:${msg.email}?subject=Respuesta a tu mensaje en mi Portfolio`}
-                        className="text-[10px] uppercase tracking-widest font-mono-hud text-violet-300 hover:text-white flex items-center gap-1.5 transition-colors"
+                        className="text-[10px] uppercase tracking-widest font-mono-hud font-semibold text-grimoire-ink hover:text-grimoire-bronze-dark dark:font-normal dark:text-violet-300 dark:hover:text-white flex items-center gap-1.5 transition-colors"
                       >
                         Responder por mail →
                       </a>
@@ -1293,13 +1298,13 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
         {/* SUB-TAB: SOLICITUDES DE CV */}
         {currentTab === 'cv_requests' && (
           <div>
-            <div className="flex justify-between items-center mb-6 border-b border-indigo-400/8 pb-3">
+            <div className="flex justify-between items-center mb-6 border-b border-amber-900/15 dark:border-indigo-400/8 pb-3">
               <h2 className={CX.sectionHead}>
-                <span className="text-amber-300/80">◊</span> Descargas de CV ({cvRequests.length})
+                <span className="text-grimoire-bronze-dark dark:text-amber-300/80">◊</span> Descargas de CV ({cvRequests.length})
               </h2>
               <button
                 onClick={fetchCvRequests}
-                className="text-[10px] uppercase tracking-widest text-indigo-300/60 hover:text-indigo-100 flex items-center gap-1.5 cursor-pointer"
+                className="text-[10px] uppercase tracking-widest text-stone-700 hover:text-grimoire-ink dark:text-indigo-300/60 dark:hover:text-indigo-100 flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 Actualizar ◊
               </button>
@@ -1310,7 +1315,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
                 <CatHeadLoader size="md" />
               </div>
             ) : cvRequests.length === 0 ? (
-              <div className="text-center py-12 text-xs font-mono-hud text-indigo-300/40 tracking-widest">
+              <div className="text-center py-12 text-xs font-mono-hud text-stone-600 dark:text-indigo-300/40 tracking-widest">
                 ◊ Aún no hay solicitudes de CV registradas ◊
               </div>
             ) : (
@@ -1318,34 +1323,34 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
                 {cvRequests.map(req => (
                   <div
                     key={req.id}
-                    className="bg-white/4 border border-white/8 rounded-xl p-5 hover:border-amber-400/25 transition-all duration-300"
+                    className="bg-grimoire-ivory/90 dark:bg-white/4 border border-grimoire-bronze/35 dark:border-white/8 rounded-xl p-5 hover:border-grimoire-bronze/70 dark:hover:border-amber-400/25 shadow-[0_6px_20px_rgba(36,26,20,0.06)] dark:shadow-none transition-all duration-300"
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3 mb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-900/15 dark:border-white/5 pb-3 mb-3">
                       <div>
-                        <h3 className="font-semibold text-mystic-star text-sm flex items-center gap-2">
+                        <h3 className="font-semibold text-grimoire-ink dark:text-mystic-star text-sm flex items-center gap-2 flex-wrap">
                           <span>{req.nombre}</span>
                           {req.empresa && (
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-900/40 border border-violet-400/30 text-violet-200">
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-grimoire-bronze/15 border border-grimoire-bronze/40 text-grimoire-ink dark:bg-violet-900/40 dark:border-violet-400/30 dark:text-violet-200">
                               {req.empresa}
                             </span>
                           )}
                         </h3>
                         <a
                           href={`mailto:${req.email}`}
-                          className="text-xs text-indigo-300/70 hover:text-amber-200 transition-colors"
+                          className="text-xs text-stone-700 hover:text-grimoire-bronze-dark dark:text-indigo-300/70 dark:hover:text-amber-200 transition-colors"
                         >
                           {req.email}
                         </a>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] font-mono-hud text-indigo-300/40">
+                        <span className="text-[10px] font-mono-hud text-stone-600 dark:text-indigo-300/40">
                           {req.created_at ? new Date(req.created_at).toLocaleDateString('es-AR', {
                             day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
                           }) : ''}
                         </span>
                         <button
                           onClick={() => handleDeleteCvRequest(req.id)}
-                          className="text-rose-400/60 hover:text-rose-300 text-xs px-2 py-1 rounded transition-colors"
+                          className="text-rose-700/75 hover:text-rose-900 hover:bg-rose-700/10 dark:text-rose-400/60 dark:hover:text-rose-300 dark:hover:bg-transparent text-xs px-2 py-1 rounded transition-colors cursor-pointer"
                           title="Eliminar registro"
                         >
                           ✕
@@ -1353,11 +1358,11 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-indigo-300/50 font-mono-hud">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-stone-600 dark:text-indigo-300/50 font-mono-hud">
                       {req.ip_origen && <span>IP: {req.ip_origen}</span>}
                       <a
                         href={`mailto:${req.email}?subject=Contacto por tu interés en mi CV - Daniela Cabrera`}
-                        className="text-[10px] uppercase tracking-widest text-violet-300 hover:text-white flex items-center gap-1.5 transition-colors ml-auto"
+                        className="text-[10px] uppercase tracking-widest font-semibold text-grimoire-ink hover:text-grimoire-bronze-dark dark:font-normal dark:text-violet-300 dark:hover:text-white flex items-center gap-1.5 transition-colors ml-auto"
                       >
                         Enviar correo →
                       </a>
@@ -1373,9 +1378,9 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
         {/* SUB-TAB: EXPERIENCIAS */}
         {currentTab === 'experience' && (
           <div>
-            <div className="flex justify-between items-center mb-6 border-b border-indigo-400/8 pb-3">
+            <div className="flex justify-between items-center mb-6 border-b border-amber-900/15 dark:border-indigo-400/8 pb-3">
               <h2 className={CX.sectionHead}>
-                <span className="text-indigo-400/60">◊</span> Experiencia Laboral
+                <span className="text-grimoire-bronze-dark dark:text-indigo-400/60">◊</span> Experiencia Laboral
               </h2>
               {!isExpFormOpen && (
                 <button onClick={() => { resetExpForm(); setIsExpFormOpen(true); }} className={CX.btnAdd}>
@@ -1386,7 +1391,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
 
             {isExpFormOpen && (
               <div className={CX.formPanel}>
-                <h3 className="text-xs font-serif text-indigo-300/70 tracking-widest mb-3">
+                <h3 className="text-xs font-serif text-stone-700 dark:text-indigo-300/70 tracking-widest mb-3">
                   {expId ? 'Editar registro' : 'Nuevo registro'}
                 </h3>
                 <form onSubmit={handleExpSubmit} className="space-y-4 relative z-10">
@@ -1427,9 +1432,9 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
         {/* SUB-TAB: EDUCACIÓN */}
         {currentTab === 'education' && (
           <div>
-            <div className="flex justify-between items-center mb-6 border-b border-indigo-400/8 pb-3">
+            <div className="flex justify-between items-center mb-6 border-b border-amber-900/15 dark:border-indigo-400/8 pb-3">
               <h2 className={CX.sectionHead}>
-                <span className="text-indigo-400/60">◊</span> Educación
+                <span className="text-grimoire-bronze-dark dark:text-indigo-400/60">◊</span> Educación
               </h2>
               {!isEduFormOpen && (
                 <button onClick={() => { resetEduForm(); setIsEduFormOpen(true); }} className={CX.btnAdd}>
@@ -1440,7 +1445,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
 
             {isEduFormOpen && (
               <div className={CX.formPanel}>
-                <h3 className="text-xs font-serif text-indigo-300/70 tracking-widest mb-3">
+                <h3 className="text-xs font-serif text-stone-700 dark:text-indigo-300/70 tracking-widest mb-3">
                   {eduId ? 'Editar registro' : 'Nuevo registro'}
                 </h3>
                 <form onSubmit={handleEduSubmit} className="space-y-4 relative z-10">
@@ -1498,9 +1503,9 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
         {/* PROYECTOS */}
         {currentTab === 'projects' && (
           <div>
-            <div className="flex justify-between items-center mb-6 border-b border-indigo-400/8 pb-3">
+            <div className="flex justify-between items-center mb-6 border-b border-amber-900/15 dark:border-indigo-400/8 pb-3">
               <h2 className={CX.sectionHead}>
-                <span className="text-indigo-400/60">◊</span> Proyectos
+                <span className="text-grimoire-bronze-dark dark:text-indigo-400/60">◊</span> Proyectos
               </h2>
               {!isProjFormOpen && (
                 <button onClick={() => { resetProjForm(); setIsProjFormOpen(true); }} className={CX.btnAdd}>
@@ -1511,7 +1516,7 @@ export default function AdminPanel({ session, addToast, onGuestLogin, onDemoLogo
 
             {isProjFormOpen && (
               <div className={CX.formPanel}>
-                <h3 className="text-xs font-serif text-indigo-300/70 tracking-widest mb-3">
+                <h3 className="text-xs font-serif text-stone-700 dark:text-indigo-300/70 tracking-widest mb-3">
                   {projId ? 'Editar proyecto' : 'Nuevo proyecto'}
                 </h3>
                 <form onSubmit={handleProjSubmit} className="space-y-4 relative z-10">
