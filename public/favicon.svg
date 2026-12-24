@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Medallón circular en obsidiana mate sólido -->
+  <circle cx="32" cy="32" r="30.5" fill="#100C1C" />
+
+  <!-- Doble aro en oro antiguo mate plano -->
+  <circle cx="32" cy="32" r="28.5" stroke="#C9A44C" stroke-width="2.4" />
+  <circle cx="32" cy="32" r="24.8" stroke="#C9A44C" stroke-opacity="0.38" stroke-width="0.95" />
+
+  <!-- Monograma serif DC centrado verticalmente (color plano opaco, sin gradientes) -->
+  <!-- Letra D -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M12.6 20.8 H22.0 C28.0 20.8 31.5 25.0 31.5 32.0 C31.5 39.0 28.0 43.2 22.0 43.2 H12.6 V41.4 H15.1 V22.6 H12.6 Z
+       M18.8 23.5 V40.5 H21.6 C25.6 40.5 27.6 37.3 27.6 32.0 C27.6 26.7 25.6 23.5 21.6 23.5 Z"
+    fill="#C9A44C"
+  />
+
+  <!-- Letra C -->
+  <path
+    d="M50.0 22.4 L50.3 26.9 H48.5 C47.5 24.4 45.9 23.2 43.6 23.2 C39.5 23.2 37.2 26.5 37.2 32.0 C37.2 37.5 39.6 40.8 43.8 40.8 C46.4 40.8 48.3 39.5 49.8 37.2 L51.3 38.5 C49.5 41.9 46.8 43.6 43.1 43.6 C37.0 43.6 33.1 39.0 33.1 32.0 C33.1 25.0 37.1 20.4 43.3 20.4 C45.6 20.4 47.4 21.0 48.7 22.0 L49.4 20.8 H50.4 Z"
+    fill="#C9A44C"
+  />
+</svg>
